@@ -1,7 +1,7 @@
 # Claude Sonnet 4.5
 
-Dataset entry: [`dataset/models/claude-sonnet-4-5.yaml`](../../dataset/models/claude-sonnet-4-5.yaml)
-Last verified: 2026-08-10 (objective fields); lifecycle updated 2026-10-05
+Dataset entry: removed on its shutdown date, 2026-11-30 (Iteration #48). The last version of `dataset/models/claude-sonnet-4-5.yaml` and its four access routes is at commit `33bb978`.
+Last verified: 2026-08-10 (objective fields); lifecycle updated 2026-10-05; shutdown date re-checked 2026-11-29
 
 See [README.md](README.md) for what this document is (and isn't), and
 `claude-opus-4-8.md` for why this and its sibling legacy Claude entries
@@ -32,6 +32,10 @@ retirement or an explicit remove decision, with lifecycle recorded here.
 `legacy`/`deprecated` enum value.
 
 **2026-10-14, `lifecycle` block (Iteration #28):** the policy above is decided. The YAML now records `status: deprecated`, `shutdown_date: "2026-11-30"`, `replacement: claude-sonnet-5-5`, re-checked on Anthropic's deprecations page the same day; `maturity` stays an editorial call and no longer has to carry this. The Decision Engine never recommends a `deprecated` model; this one is listed among the exclusions with its date and successor. The YAML and its access routes are removed on the shutdown date (`tests/test_catalog_dates.py` fails from that day).
+
+**2026-11-29, shutdown confirmed and entry removed (Iteration #48):** Anthropic's deprecations page (https://platform.claude.com/docs/en/about-claude/model-deprecations, read as raw HTML on 2026-11-29) still lists `claude-sonnet-4-5-20250929` as Deprecated, deprecated September 30, 2026, retired November 30, 2026 on the Claude API, replacement `claude-sonnet-5-5`, and says the retirement includes the dateless `claude-sonnet-4-5`. The YAML and all four access routes (direct API, Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry) leave the dataset on that date; this note stays as the model's history.
+
+Amazon Bedrock keeps the model longer: its model card, read on 2026-11-24, puts end of life on 2027-04-08 (2027-04-27 in AWS GovCloud (US)). The Bedrock route is removed anyway, by the owner's decision of 2026-11-29 to apply Iteration #28 as written: a `deprecated` model never qualifies, so a route that outlived the API date could not reach a recommendation. Microsoft Foundry and Vertex AI follow Anthropic's date, per the 2026-11-24 reading recorded in Iteration #47.
 
 ---
 

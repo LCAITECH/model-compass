@@ -107,7 +107,6 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
         "gpt-5-6-terra",
         "gpt-5-6-luna",
         "claude-sonnet-5",
-        "claude-sonnet-4-5",
         "deepseek-v4-flash",
         "deepseek-v4-pro",
         "gpt-5",

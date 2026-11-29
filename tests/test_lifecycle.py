@@ -142,12 +142,12 @@ def test_the_real_dataset_marks_exactly_the_provider_deprecated_models(models):
     # Verified 2026-10-14 against each provider's own deprecations page
     # (sources in each YAML's lifecycle comment); Gemini 2.5 Pro and 2.5
     # Flash added 2026-11-03 (Iteration #41); Claude Opus 4.5 added
-    # 2026-11-24 (Iteration #47).
+    # 2026-11-24 (Iteration #47); Claude Sonnet 4.5 removed on its shutdown
+    # date, 2026-11-30 (Iteration #48).
     deprecated = {m.id for m in models if m.lifecycle.deprecated}
 
     assert deprecated == {
         "claude-opus-4-5",
-        "claude-sonnet-4-5",
         "gemini-2.5-flash",
         "gemini-2.5-pro",
         "gemini-3.5-flash",
@@ -186,7 +186,9 @@ def test_result_page_lists_deprecated_models_with_their_successor(client):
     )
 
     assert response.status_code == 200
-    assert "deprecated by its provider (shuts down 2026-11-30; replacement: claude-sonnet-5-5)" in response.text
+    # 2026-11-30: claude-sonnet-4-5 left the dataset; mistral-large-3 has
+    # the latest dated shutdown, so this check outlives the next removals.
+    assert "deprecated by its provider (shuts down 2027-04-30; replacement: mistral-large-4)" in response.text
 
 
 def test_every_model_in_the_real_dataset_has_a_sourced_release_date(models):

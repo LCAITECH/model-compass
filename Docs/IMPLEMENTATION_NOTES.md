@@ -2445,3 +2445,53 @@ and Mistral Large 3, 100 days from the pinned date), the "11 models
 deprecated" copy, and 34 qualifying instead of 35 at a high budget (30
 outranked, ranks 5 to 34). No winner changed and no assertion was
 weakened. 365 pass.
+
+## Iteration #48
+
+**Observation**
+Claude Sonnet 4.5 reached its shutdown date, the first model to do so
+since the `lifecycle` block exists (Iteration #28). Anthropic's
+deprecations page, read as raw HTML on 2026-11-29
+(https://platform.claude.com/docs/en/about-claude/model-deprecations),
+still gives November 30, 2026 as the retirement of
+`claude-sonnet-4-5-20250929` on the Claude API, including the dateless
+`claude-sonnet-4-5`, with `claude-sonnet-5-5` as the replacement.
+
+Iteration #47 left one question open for the owner: what to do with a
+route whose platform keeps the model after the model's
+`shutdown_date`. Two independent cases: Sonnet 4.5 on Amazon Bedrock
+(end of life 2027-04-08, 2027-04-27 in AWS GovCloud (US), model card
+read 2026-11-24) and Claude Opus 4.5 on Bedrock (2027-05-23) and
+Microsoft Foundry (2027-02-22) after Anthropic's 2027-01-22. That met
+the two-to-three-case threshold for proposing a schema change.
+
+**Current decision**
+Owner decision (2026-11-29): Iteration #28 applies as written. On
+`shutdown_date` the YAML and every one of its access routes leave the
+dataset, including a cloud route whose platform still serves the model.
+No change to `SCHEMA.md` and no route-level shutdown field. The reason:
+a `deprecated` model is a hard filter in the evaluator, so a route that
+outlives the API date could never reach a recommendation; keeping it
+would only keep the model in the exclusions, the comparator and the
+catalog notices. A platform's later date goes in `Docs/models/{id}.md`,
+which stays as the model's history (`CATALOG_BOT.md`, section 4). Claude
+Opus 4.5 follows the same rule on 2027-01-22.
+
+Removed: `dataset/models/claude-sonnet-4-5.yaml` and its four routes
+(direct API, Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry).
+`Docs/models/claude-sonnet-4-5.md` gets a dated note with the Bedrock
+date and a pointer to the last commit that held the entry.
+
+**Status**
+Closed. 49 models (10 deprecated, 1 restricted, 38 active), 117 routes,
+11 plans. Tests re-derived from engine runs: model count 50 to 49, route
+count 121 to 117, models with a direct-API route 50 to 49, the
+deprecated set, the retiring list (`gemini-2.5-flash` leads at 48 days
+from the pinned date, replacement Gemini 3.5 Flash-Lite), the "10
+models deprecated" copy and the Korean cost-first excluded set; the
+result-page successor check now uses `mistral-large-3` (2027-04-30, the
+latest dated shutdown), so it outlives the next removals. One
+parametrized loader case went with the model. A sweep of 432 engine
+contexts (four budgets, one or two priorities, `en`, `ko` and `es`) with
+and without the entry gave the same winner, alternatives, also-strong
+options and qualifying set in every one. 364 pass.

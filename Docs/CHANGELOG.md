@@ -19,6 +19,17 @@ public release to version against.
 
 ---
 
+## 2026-11-30 — Claude Sonnet 4.5 retires and leaves the catalog
+
+**Dataset and docs. No change to the engine or the schema.**
+
+- **What changed at Anthropic.** Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929` and the dateless alias `claude-sonnet-4-5`) retires on the Claude API on 30 November 2026, as announced on 2026-09-30. The recommended replacement is Claude Sonnet 5.5, which is in this catalog. Source: https://platform.claude.com/docs/en/about-claude/model-deprecations (checked 2026-11-29).
+- **What changes here.** The model's entry and its four access routes (Claude API, Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry) are removed on that date, as the catalog's rule for shut-down models says. It had been deprecated since 2026-10-14, so it was no longer recommended and no result changes: the same winners and alternatives in 432 engine scenarios run with and without it.
+- **Amazon Bedrock keeps it longer.** AWS's model card gives end of life on 8 April 2027 (27 April 2027 in AWS GovCloud). The Bedrock route leaves too, by the owner's decision: a deprecated model never reaches a recommendation, so keeping one route would only keep a retired model on the page. The Bedrock date stays in the model note. Claude Opus 4.5 will follow the same rule on 22 January 2027.
+- **Tests:** 364 pass (one per-model test went with the entry). The expectations that pin the catalog were updated: 49 models, 117 routes, 10 deprecated models, the retiring list (Gemini 2.5 Flash now leads it) and the Korean exclusions.
+
+---
+
 ## 2026-11-24 — Claude Opus 4.5 is deprecated and retires on 22 January 2027
 
 **Dataset, docs and access-route caveats. No change to the engine or the schema.**
