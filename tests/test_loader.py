@@ -31,7 +31,6 @@ EXPECTED_IDS = {
     "gemini-3.1-flash-lite",
     "gemini-3.5-flash",
     "gpt-5-6-sol",
-    "claude-sonnet-4-5",
     "claude-opus-4-5",
     "gpt-6-astra",
     "qwen3.8-max",
@@ -59,7 +58,7 @@ EXPECTED_IDS = {
 def test_loads_all_real_models():
     models = load_dataset(DATASET_DIR)
 
-    assert len(models) == 48  # +muse-wonder-1.0, muse-spark-1.3, qwen3.8-flash, qwen3.7-plus (2026-10-15); +qwen3.7-flash (2026-10-22); +gpt-6-1-terra (2026-10-27); +claude-fable-5-2, gemini-4-carbon, muse-ember-1.0 (2026-11-10); +mistral-large-4 (2026-11-03); +gemini-4-hydrogen (2026-11-20); -gemini-2.5-pro, -gemini-2.5-flash (2026-12-01)
+    assert len(models) == 47  # +muse-wonder-1.0, muse-spark-1.3, qwen3.8-flash, qwen3.7-plus (2026-10-15); +qwen3.7-flash (2026-10-22); +gpt-6-1-terra (2026-10-27); +claude-fable-5-2, gemini-4-carbon, muse-ember-1.0 (2026-11-10); +mistral-large-4 (2026-11-03); +gemini-4-hydrogen (2026-11-20); -gemini-2.5-pro, -gemini-2.5-flash, -claude-sonnet-4-5 (2026-12-01)
     assert all(isinstance(model, AIModel) for model in models)
     assert {model.id for model in models} == EXPECTED_IDS
 

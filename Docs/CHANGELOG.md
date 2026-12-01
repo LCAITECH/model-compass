@@ -19,6 +19,17 @@ public release to version against.
 
 ---
 
+## 2026-12-01 — Claude Sonnet 4.5 is removed
+
+**Dataset, access catalog and docs. No change to the engine or the schema.**
+
+- **What was removed.** Claude Sonnet 4.5 (`claude-sonnet-4-5`) and its four access routes (Claude API, Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry). The shutdown date on the entry was 2026-11-30. Anthropic's deprecations page, re-read 2026-12-01, lists it as Retired on Anthropic-operated platforms, with `claude-sonnet-5-5` as the replacement (https://platform.claude.com/docs/en/about-claude/model-deprecations). Vertex AI and Microsoft Foundry also give 2026-11-30. The model note stays as the record.
+- **Bedrock still serves it.** Amazon Bedrock's model card puts it in the Legacy stage, with end of life on 2027-04-08 (2027-04-27 in AWS GovCloud (US)) (https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html). Anthropic's page also notes it remains available there as a deprecated model. The owner chose option (a): remove the entry and all four routes, following `CATALOG_BOT.md` section 4, even though that later Bedrock date is still in force. No other entry named this model as its replacement.
+- **Where it came from.** A second commit on the catalog bot's branch of 2026-12-01, after the owner reviewed the first commit's open question. No PR opened.
+- **Tests:** 20 failed, 342 passed. The catalog counts are now 47 models, 115 routes, 47 with a direct-API route. `test_catalog_dates` is green again. The rest of the red tests pin the catalog's earlier state and were not edited, per the bot's contract: see Iteration #48.
+
+---
+
 ## 2026-12-01 — Dates reached: Gemini 2.5 Pro and Flash leave, three introductory prices end
 
 **Dataset, access catalog and docs. No change to the engine or the schema.**

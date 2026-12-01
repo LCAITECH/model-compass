@@ -2528,3 +2528,23 @@ failures are not edited, per section 6 of `CATALOG_BOT.md`:
   `test_outranked_models_get_ranked_and_include_priority_dimensions`
   (29 instead of 30), `test_the_real_dataset_marks_exactly_the_provider_deprecated_models`
   and `test_headline_when_the_winner_changes_and_the_top_reshuffles`.
+
+**Update 2026-12-01:** the owner chose option (a). The YAML and all four
+access routes (Claude API, Amazon Bedrock, Vertex AI, Microsoft Foundry)
+are removed, following section 4 of `CATALOG_BOT.md`. Amazon Bedrock
+still serves the model as Legacy until 2027-04-08 (2027-04-27 in
+us-gov-east-1 and us-gov-west-1)
+(https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html),
+and Anthropic's deprecations page notes it remains available there as a
+deprecated model; that later date is recorded in the model note, but it
+does not keep the entry in the dataset. No other entry named
+`claude-sonnet-4-5` as its `replacement`. Counts are now 47 models, 115
+routes, 47 with a direct-API route. The model note stays. pytest after this
+commit: 20 failed, 342 passed. `test_catalog_dates` is green again (its
+only remaining dated fact was this shutdown). Two more tests that pinned
+this model are now red and were not edited: `test_landing_shows_the_ticker_and_the_radar`
+(expects "Gemini 4 Argon" and "47" on the landing page) and
+`test_result_page_lists_deprecated_models_with_their_successor` (expects
+the copy "deprecated by its provider (shuts down 2026-11-30; replacement:
+claude-sonnet-5-5)"). The other failures are the ones already listed
+above, minus the date test.

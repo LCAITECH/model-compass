@@ -70,10 +70,13 @@ def test_loads_all_real_access_routes():
     #   AI Studio, Gemini app, Antigravity, Vertex AI).
     # - 2 direct_api routes 2026-12-01: gemini-2.5-pro and gemini-2.5-flash,
     #   shut down 2026-12-01 (Iteration #48).
-    assert len(routes) == 119
+    # - 4 routes 2026-12-01: claude-sonnet-4-5 (direct API, Amazon Bedrock,
+    #   Vertex AI, Microsoft Foundry), shut down 2026-11-30; owner chose
+    #   option (a), remove all four (Iteration #48).
+    assert len(routes) == 115
     assert all(isinstance(route, AccessRoute) for route in routes)
     model_ids_with_direct_api = {route.model_id for route in routes if route.route_id.endswith("-direct-api")}
-    assert len(model_ids_with_direct_api) == 48
+    assert len(model_ids_with_direct_api) == 47
 
 
 def test_loads_all_real_subscriptions():
