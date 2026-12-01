@@ -2445,3 +2445,86 @@ and Mistral Large 3, 100 days from the pinned date), the "11 models
 deprecated" copy, and 34 qualifying instead of 35 at a high budget (30
 outranked, ranks 5 to 34). No winner changed and no assertion was
 weakened. 365 pass.
+
+---
+
+## Iteration #48
+
+**Observation**
+Four dates fell due on 2026-11-30 / 2026-12-01 and `tests/test_catalog_dates.py` flagged them.
+
+1. **Gemini 2.5 Pro and Flash.** Google's deprecations page
+   (https://aistudio.google.com/docs/deprecations, read 2026-12-01) lists
+   both with shutdown date "December 1, 2026" (replacements
+   `gemini-3.8-flash` and `gemini-3.5-flash-lite`) and says
+   `gemini-2.5-flash-lite` "is not deprecated and remains available
+   through the API until further notice". Both entries had only a
+   direct-API route. No entry names either as its `replacement`.
+2. **GPT-5.6 Sol.** The promotional pricing ended on 2026-11-30. The
+   pricing page and the model page (https://developers.openai.com/api/docs/pricing,
+   https://developers.openai.com/api/docs/models/gpt-5.6-sol, read
+   2026-12-01) list $5.00 input and $30.00 output.
+3. **Gemini 4 Argon and Carbon.** The introductory price ended on
+   2026-11-30. The pricing page (https://aistudio.google.com/docs/pricing,
+   read 2026-12-01) lists $4.00 / $20.00 for both in Paid Tier, Standard,
+   with no end date.
+4. **Claude Sonnet 4.5.** Shutdown date 2026-11-30 reached. Anthropic's
+   page (https://platform.claude.com/docs/en/about-claude/model-deprecations)
+   lists it as retired on its platforms and notes it is still available as
+   a deprecated model on Amazon Bedrock. Google's Vertex AI page says it
+   "will be shut down on November 30, 2026" and Microsoft's Foundry
+   retirement schedule lists 2026-11-30
+   (https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement).
+   AWS's model card says "Claude Sonnet 4.5 is in the Legacy stage in all
+   Regions. It has an upcoming end of life of April 8, 2027 (April 27,
+   2027 in us-gov-east-1 and us-gov-west-1)"
+   (https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-5.html).
+
+**Current decision**
+Points 1 to 3 are applied as section 4 of `CATALOG_BOT.md` describes: the
+Gemini 2.5 entries and routes are removed (their model notes stay), and
+`cost.effective_until`/`cost.reverts_to` are removed from the three
+others, with the price now in force. The direct-API caveats of Argon and
+Carbon drop their "introductory price" sentence.
+
+Point 4 is not applied. It is the case Iteration #47 said would come due
+first: the model's single `shutdown_date` (2026-11-30) is true for four of
+the five platforms, but removing the entry would also remove the Amazon
+Bedrock route, which AWS says works until 2027-04-08. The schema has no
+per-route shutdown field, and a change to it or to the removal rule is a
+proposal to the owner, not an edit made here. The entry and its four routes
+stay as they are, and `test_no_dated_fact_in_the_dataset_has_passed` stays
+red on it until the owner decides. Options for the owner: (a) remove the
+entry and all four routes, as the rule says; (b) remove the Claude API,
+Vertex AI and Foundry routes and keep the Bedrock one with the model, which
+needs the model's `shutdown_date` to move or the date test to change; (c)
+extend the schema with a route-level date.
+
+**Status**
+On `bot/catalog-2026-12-01`, no PR opened. Counts updated in
+`tests/test_loader.py` (48 models) and `tests/test_access_loader.py` (119
+routes, 48 with a direct-API route). pytest: 19 failed, 344 passed. The
+failures are not edited, per section 6 of `CATALOG_BOT.md`:
+
+- `test_catalog_dates`: Claude Sonnet 4.5 (point 4 above).
+- `test_loader::test_gemini_2_5_flash_has_free_access`: loads the removed
+  file.
+- Catalog notices and compare pages that use Argon, GPT-5.6 Sol or an
+  introductory price as their example: `test_argon_is_new_and_on_an_introductory_price`,
+  `test_catalog_lists_new_releases_and_promos_soonest_first`,
+  `test_result_page_dock_explains_the_winners_introductory_price`,
+  `test_compare_header_carries_the_badges`,
+  `test_introductory_price_is_noted_on_the_cell`,
+  `test_a_recent_release_is_marked_new_and_an_intro_price_counts_down`,
+  `test_monthly_amount_section_shows_both_bounds_and_the_price_to_come`,
+  `test_price_bars_and_ratios_compare_only_the_selected_models`. With the
+  introductory prices gone, Gemini 4 Argon and GPT-5.6 Sol no longer carry
+  a promo badge (Gemini 3.6, 3.7 and 3.8 Flash still do).
+- Scenario and count tests that depended on the two Gemini 2.5 models or
+  on GPT-5.6 Sol's old price: `test_retiring_lists_dated_shutdowns_first_then_routed_ones`,
+  the two `test_evaluator` tests, `test_also_strong_options_is_not_capped_at_max_alternatives`
+  (14 instead of 15), `test_excluded_models_carry_their_disqualification_reasons`,
+  `test_total_qualifying_and_alternative_ranks` (33 instead of 34),
+  `test_outranked_models_get_ranked_and_include_priority_dimensions`
+  (29 instead of 30), `test_the_real_dataset_marks_exactly_the_provider_deprecated_models`
+  and `test_headline_when_the_winner_changes_and_the_top_reshuffles`.

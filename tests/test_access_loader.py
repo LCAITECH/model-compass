@@ -68,10 +68,12 @@ def test_loads_all_real_access_routes():
     # + 2 routes: mistral-large-4, direct API and self-hosted (Iteration #45).
     # + 5 routes 2026-11-20 (Iteration #46): gemini-4-hydrogen (direct API,
     #   AI Studio, Gemini app, Antigravity, Vertex AI).
-    assert len(routes) == 121
+    # - 2 direct_api routes 2026-12-01: gemini-2.5-pro and gemini-2.5-flash,
+    #   shut down 2026-12-01 (Iteration #48).
+    assert len(routes) == 119
     assert all(isinstance(route, AccessRoute) for route in routes)
     model_ids_with_direct_api = {route.model_id for route in routes if route.route_id.endswith("-direct-api")}
-    assert len(model_ids_with_direct_api) == 50
+    assert len(model_ids_with_direct_api) == 48
 
 
 def test_loads_all_real_subscriptions():

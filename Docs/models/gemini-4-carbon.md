@@ -79,23 +79,22 @@ read this pass.
 ## Cost `[Objective]`
 
 Paid Tier, Standard, USD per 1M tokens
-(https://aistudio.google.com/docs/pricing):
+(https://aistudio.google.com/docs/pricing, re-read 2026-12-01):
 
-| Field                | Through 2026-11-30 | From 2026-12-01 |
-|----------------------|--------------------|-----------------|
-| `input_per_million`  | $2.00              | $4.00           |
-| `output_per_million` | $10.00             | $20.00          |
+| Field                | Value  |
+|----------------------|--------|
+| `input_per_million`  | $4.00  |
+| `output_per_million` | $20.00 |
 
-Quoted: "$2.00 through November 30, 2026. $4.00 starting December 1,
-2026." and "$10.00 through November 30, 2026. $20.00 starting December
-1, 2026." Output includes thinking tokens. The release notes say the
-same: "available at introductory pricing of $2.00 per 1M input tokens
-and $10.00 per 1M output tokens through November 30, 2026". The entry
-stores the current price with `effective_until: "2026-11-30"` and
-`reverts_to` $4.00 / $20.00. From 2026-12-01 `tests/test_catalog_dates.py`
-will flag it (`CATALOG_BOT.md`, section 4).
+**Introductory price ended, 2026-12-01.** The model launched at "$2.00
+through November 30, 2026. $4.00 starting December 1, 2026" (input) and
+"$10.00 ... $20.00" (output). The pricing page now shows $4.00 / $20.00
+with no end date and no introductory note, so `cost.effective_until` and
+`cost.reverts_to` are removed and `cost.*` holds the standard price
+(`CATALOG_BOT.md`, section 4). Output includes thinking tokens. The
+route's caveat no longer mentions the introductory price.
 
-Not in the schema: context caching $0.10 → $0.20 (implicit only), and
+Not in the schema: context caching $0.20 (implicit only; $0.10 during the introductory price), and
 Grounding with Google Search at 5,000 free requests a month shared
 across Gemini 3 and newer, then $14 per 1,000. The pricing page shows no
 long-context tier.

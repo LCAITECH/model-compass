@@ -161,6 +161,8 @@ the Paid Tier explicitly states the opposite).
 
 **2026-11-06, deprecated:** Google's deprecations page now says `gemini-2.5-flash` is deprecated, no longer selectable in AI Studio, and that on 2026-12-01 API requests route to `gemini-3.5-flash-lite` and are billed at that model's rates. The table's shutdown date is 2026-12-01 and its recommended replacement is `gemini-3.5-flash-lite`. `status` is `deprecated`, `shutdown_date` is that date, and `replacement` is `gemini-3.5-flash-lite`, replacing the 2026-10-15 owner pick.
 
+**2026-12-01, shut down and removed from the dataset:** Google's [deprecations page](https://aistudio.google.com/docs/deprecations), re-read 2026-12-01, lists `gemini-2.5-flash` with shutdown date "December 1, 2026" and recommended replacement `gemini-3.5-flash-lite`: "Effective December 1, 2026, the endpoint automatically routes API requests to `gemini-3.5-flash-lite`." The shutdown date has been reached, so `dataset/models/gemini-2.5-flash.yaml` and its access route (`gemini-2.5-flash-direct-api`) are removed (`CATALOG_BOT.md`, section 4). This page stays as the record of the entry; it is no longer loaded by the engine.
+
 ## Sources
 
 - [Gemini API pricing](https://aistudio.google.com/docs/pricing) — cost fields, free/paid tier data-policy distinction.

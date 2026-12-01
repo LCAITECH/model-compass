@@ -87,23 +87,25 @@ Rate limits: the rate-limits page lists no RPM/TPM/RPD for this model
 ## Cost `[Objective]`
 
 Paid Tier, Standard, USD per 1M tokens
-(https://aistudio.google.com/docs/pricing):
+(https://aistudio.google.com/docs/pricing, re-read 2026-12-01):
 
-| Field                | Through 2026-11-30 | From 2026-12-01 |
-|----------------------|--------------------|-----------------|
-| `input_per_million`  | $2.00              | $4.00           |
-| `output_per_million` | $10.00             | $20.00          |
+| Field                | Value  |
+|----------------------|--------|
+| `input_per_million`  | $4.00  |
+| `output_per_million` | $20.00 |
 
-Output includes thinking tokens. The dataset stores the current
-introductory price with `effective_until: "2026-11-30"` and
-`reverts_to` $4.00 / $20.00. **Reminder with a date: nothing in the
-engine flips this automatically; from 2026-12-01 the displayed price is
-stale until the entry is updated** (same class of reminder as
-`gpt-5-6-sol`).
+**Introductory price ended, 2026-12-01.** The introductory $2.00 / $10.00
+ran through 2026-11-30. The pricing page now shows $4.00 / $20.00 with no
+end date, so `cost.effective_until` and `cost.reverts_to` are removed and
+`cost.*` holds the standard price (`CATALOG_BOT.md`, section 4). Output
+includes thinking tokens. The route's caveat no longer mentions the
+introductory price.
 
-Not represented in the schema: context caching $0.10 → $0.20, Batch
-$1.00/$5.00 → $2.00/$10.00, Flex the same as Batch, Priority
-$3.60/$18.00 → $7.20/$36.00. No long-context tier is listed. Search
+Not represented in the schema: context caching $0.20 (implicit only; $0.10
+during the introductory price), Batch $2.00/$10.00, Flex the same as Batch,
+Priority $7.20/$36.00. A "Contributor" tab shows $2.00/$10.00 for Argon, but
+the page describes it as a private-preview tier offered on an invitation
+basis, so it is not the public price. No long-context tier is listed. Search
 grounding is 5,000 free requests per month (shared across Gemini 3 and
 newer), then $14 per 1,000.
 

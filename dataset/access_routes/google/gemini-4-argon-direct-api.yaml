@@ -16,6 +16,6 @@ economics:
   production_allowed: true
 evidence:
   source_url: https://aistudio.google.com/docs/pricing
-  consulted_at: "2026-10-17"
+  consulted_at: "2026-12-01"
   status: confirmed
-  caveat: "Not available on the Gemini API's free tier. The paid tier needs Cloud Billing linked to the project, with quota per project. Introductory price until 2026-11-30, then double."
+  caveat: "Not available on the Gemini API's free tier. The paid tier needs Cloud Billing linked to the project, with quota per project."

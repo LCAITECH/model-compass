@@ -19,6 +19,18 @@ public release to version against.
 
 ---
 
+## 2026-12-01 — Dates reached: Gemini 2.5 Pro and Flash leave, three introductory prices end
+
+**Dataset, access catalog and docs. No change to the engine or the schema.**
+
+- **Gemini 2.5 Pro and Gemini 2.5 Flash are removed.** Google's deprecations page (https://aistudio.google.com/docs/deprecations, read 2026-12-01) gives "December 1, 2026" as their shutdown date: from that day the endpoint routes requests to `gemini-3.8-flash` (Pro) and `gemini-3.5-flash-lite` (Flash). Their entries and their direct-API routes are gone, and their model notes stay as the record. Gemini 2.5 Flash-Lite stays: the same page says it is "not deprecated and remains available through the API until further notice". No other entry named either model as its replacement.
+- **GPT-5.6 Sol is now $5.00 / $30.00.** The promotional price ($4/$20) ended on 2026-11-30. OpenAI's pricing page and the model page, read 2026-12-01, list $5.00 input and $30.00 output; `effective_until` and `reverts_to` are removed. This also confirms the figure that, until now, followed only from the changelog's percentages.
+- **Gemini 4 Argon and Gemini 4 Carbon are now $4.00 / $20.00.** The introductory $2/$10 ended on 2026-11-30. Google's pricing page (https://aistudio.google.com/docs/pricing, read 2026-12-01) lists $4.00 input and $20.00 output with no end date. The direct-API caveats no longer say "introductory price".
+- **Not done: Claude Sonnet 4.5.** Its shutdown date (2026-11-30) has passed and the date test flags it, but the entry and its four routes are left as they are. Anthropic's page lists it as retired on the Claude API, Google's Vertex AI page and Microsoft's Foundry schedule give 2026-11-30, but Amazon Bedrock's model card puts its end of life on 2027-04-08 (2027-04-27 in AWS GovCloud (US)), and Anthropic's page says it is still available there as a deprecated model. Removing the entry would take that live route away; what to do is the owner's call (Iteration #47 anticipated this case).
+- **Tests:** 19 fail, 344 pass. The two catalog counts were updated (48 models, 119 routes, 48 with a direct-API route). The rest pin the catalog's earlier state and were not edited, per the bot's contract: see Iteration #48.
+
+---
+
 ## 2026-11-24 — Claude Opus 4.5 is deprecated and retires on 22 January 2027
 
 **Dataset, docs and access-route caveats. No change to the engine or the schema.**
