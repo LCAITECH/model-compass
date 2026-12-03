@@ -19,7 +19,18 @@ public release to version against.
 
 ---
 
-## 2026-12-03 — OpenAI names new replacements for GPT-5, GPT-5 Mini and GPT-5 Nano
+## 2026-12-03 — Antigravity plan access for Carbon, Hydrogen and Argon
+
+**Access catalog and docs. No change to the engine or the schema.**
+
+- **Gemini 4 Carbon in Antigravity now includes Google AI Pro.** Antigravity's models page (https://antigravity.google/docs/models, read 2026-12-03) lists Carbon on Google AI Pro with the note "Available with paid Google AI Pro plans or on trial with eligible premium devices", and still on Ultra and Enterprise. The plans page (https://antigravity.google/docs/plans) and the pricing page (https://antigravity.google/pricing/) say the same. The route, which listed only the two Ultra tiers, now also lists `google-ai-pro`. The Google One plans page (https://one.google.com/intl/en_us/about/google-ai-plans/), read the same day, still names only Neon under Pro for Antigravity, and Carbon and Neon under Ultra; the Antigravity product pages are the source for this route.
+- **Gemini 4 Hydrogen is on every Antigravity plan, including the free plan and Plus.** The same models page now shows Hydrogen available on Free & Google AI Plus, Pro, Ultra and Enterprise, and says it is the default model for Free, Plus and standard Pro trials. The plans and pricing pages agree. The route now lists Google AI Plus as well as Pro and both Ultra tiers; the free plan is named in the caveat, because it is not a plan in the catalog. The November 20 reading that excluded Free and Plus no longer matches the page.
+- **Gemini 4 Argon's Antigravity route is removed.** The models page now lists Argon on Enterprise only (not Free, Plus, Pro or Ultra). The pricing page lists it only under the Business plan via Google Cloud / Gemini Enterprise. Gemini Enterprise is not a consumer plan in this catalog, so the route is dropped. The model and its other routes stay.
+- **Not done: Gemini 4 Neon.** Antigravity also lists Neon on paid Pro (or a trial on eligible devices), Ultra and Enterprise, but Neon is not on this branch (it lives on `bot/catalog-2026-11-16`) and was not cherry-picked.
+- **Where it came from.** A further commit on the catalog bot's branch of 2026-12-01, after the owner approved updating the Antigravity Pro access. No PR opened.
+- **Tests:** 26 failed, 336 passed. The previous 24 red tests are unchanged. Two more are red because they still expect Argon's Antigravity route on Pro and Ultra: `test_a_plan_lists_every_surface_that_names_the_model` (Pro and both Ultra tiers now have 2 Argon routes, not 3) and `test_access_rows_group_routes_by_surface_and_name_the_plans` (the first chip is now the Gemini app, not Google Antigravity). They were not edited, per the bot's contract. Catalog counts are 47 models, 114 routes, 47 with a direct-API route. `test_catalog_dates` is green.
+
+
 
 **Dataset and docs. No change to the engine or the schema.**
 

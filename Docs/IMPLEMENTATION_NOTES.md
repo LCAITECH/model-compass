@@ -2570,3 +2570,26 @@ successor (`gpt-5-6-luna`) are newly red and were not edited:
 `test_no_swap_when_the_successor_is_already_selected` (expects no swap
 when `gpt-5-6-luna` is already selected; the successor is now
 `gpt-6-luna`). The other 20 failures are the ones already listed above.
+
+
+**Update 2026-12-03 (Antigravity plans):** Antigravity's models, plans
+and pricing pages (https://antigravity.google/docs/models,
+https://antigravity.google/docs/plans, https://antigravity.google/pricing/,
+read 2026-12-03) now give Gemini 4 Carbon to paid Google AI Pro (or a
+trial on eligible premium devices) as well as Ultra and Enterprise; give
+Gemini 4 Hydrogen to every plan, including the free plan and Google AI
+Plus; and give Gemini 4 Argon to Gemini Enterprise only. The Carbon
+route gains `google-ai-pro`. The Hydrogen route gains `google-ai-plus`
+(the free plan is named in the caveat). The Argon Antigravity route is
+removed, because Enterprise is not a consumer plan in this catalog.
+Counts are now 47 models, 114 routes, 47 with a direct-API route. Neon
+is also listed on Pro, but it is not on this branch and was not
+cherry-picked. The Google One plans page still only names Neon under
+Pro for Antigravity, and Carbon and Neon under Ultra; the Antigravity
+product pages are the source. pytest: 26 failed, 336 passed. Two
+tests that pinned Argon's Antigravity route are newly red and were
+not edited: `test_a_plan_lists_every_surface_that_names_the_model`
+(expects 3 Argon routes on Pro and both Ultra tiers, now 2) and
+`test_access_rows_group_routes_by_surface_and_name_the_plans` (expects
+Google Antigravity as Argon's first access chip). The other 24
+failures are the ones already listed above.

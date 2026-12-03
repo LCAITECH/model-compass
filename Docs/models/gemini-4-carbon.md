@@ -139,6 +139,20 @@ Four routes, each read on Google's own pages on 2026-11-10:
   Ultra and Enterprise. The Google One page adds "access to Gemini 4
   Carbon and Gemini 4 Argon in Google Antigravity" under AI Ultra.
 
+**2026-12-03, Antigravity plans.** Antigravity's models page, re-read
+2026-12-03, now lists Gemini 4 Carbon as available on Google AI Pro with
+the dagger note "Available with paid Google AI Pro plans or on trial with
+eligible premium devices", and still on Ultra and Enterprise; still not
+on the free plan or Google AI Plus. The plans page says paid Pro
+subscribers (and trials bundled with eligible premium devices) get
+"Access to frontier Gemini models—including Gemini 4 Neon, Gemini 4
+Carbon, and Gemini 4 Hydrogen". The pricing page lists Carbon under
+Google AI Pro (footnote 2, same paid-or-eligible-device rule). The route
+now includes `google-ai-pro` as well as both Ultra tiers. The Google One
+plans page, read the same day, still names only Neon under Pro for
+Antigravity, and Carbon and Neon under Ultra; the Antigravity product
+pages are the source for this route.
+
 The Google AI Ultra plans in the catalog are `google-ai-ultra-5x` and
 `google-ai-ultra-20x`. Google's pages say "AI Ultra" without separating
 the tiers, so both are listed. Vertex AI / Gemini Enterprise Agent

@@ -167,6 +167,17 @@ quoted above belongs to the Claude rows, and the "Not available in
 Antigravity IDE" sentence is not on the page. The route caveat and the
 `google#antigravity` guide no longer say either.
 
+**2026-12-03, Antigravity route removed.** Antigravity's models page,
+re-read 2026-12-03, now lists Gemini 4 Argon as available on Enterprise
+only: "❌" for Free & Google AI Plus, Google AI Pro and Google AI Ultra,
+"✅" for Enterprise. The pricing page lists Argon only under the
+Business plan via Google Cloud / Gemini Enterprise, not under Individual,
+Pro or Ultra. The plans page names Neon, Carbon and Hydrogen for paid
+Pro, and does not name Argon there. The Google One plans page, read the
+same day, no longer names Argon under Antigravity. Gemini Enterprise is
+not a consumer plan in this catalog, so the `gemini-4-argon-antigravity`
+route is removed. The model stays, with its other routes.
+
 ## Sources
 
 - https://aistudio.google.com/docs/models/gemini-4-argon — identity, modalities, token limits, capabilities, stability (page updated 2026-10-13 UTC).

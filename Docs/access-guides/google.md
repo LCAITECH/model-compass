@@ -59,13 +59,12 @@ and IDE extensions), signed in with a Google AI plan. Which models you
 can pick depends on the plan; usage draws from a quota refreshed every
 five hours and capped weekly, not published in tokens.
 
-1. Subscribe to Google AI Pro or one of the two Ultra tiers for models
-   such as Gemini 4 Argon; the free plan and Google AI Plus get a smaller
-   model set. On Pro, Google lists Argon for paid plans, or on trial with
-   eligible premium devices. Gemini 4 Carbon is on Google AI
-   Ultra (and Enterprise) only. Gemini 4 Hydrogen is on Google AI Pro
-   (non-trial subscriptions only), Google AI Ultra and Enterprise, and
-   not on the free plan or Google AI Plus.
+1. Subscribe to a Google AI plan. Which models you can pick depends on
+   the plan. Gemini 4 Hydrogen is on every plan, including the free plan
+   and Google AI Plus. Gemini 4 Carbon is on Google AI Pro (a paid plan,
+   or a trial on eligible premium devices), Google AI Ultra and
+   Enterprise; not on the free plan or Google AI Plus. Gemini 4 Argon is
+   on Gemini Enterprise only, not on the free plan, Plus, Pro or Ultra.
 2. Install Antigravity and sign in with that account
    ([Quickstart](https://antigravity.google/docs)).
 3. Pick the model in the model selector.
@@ -73,7 +72,7 @@ five hours and capped weekly, not published in tokens.
    credits. Antigravity offers no bring-your-own-key option, and its quota
    is not usable through the Gemini API.
 
-Sources: [Antigravity models](https://antigravity.google/docs/models) and [Antigravity plans](https://antigravity.google/docs/plans), consulted 2026-10-22 and 2026-10-27; Gemini 4 Carbon from the models page, consulted 2026-11-10; Gemini 4 Hydrogen from the same page, rendered in a browser on 2026-11-20.
+Sources: [Antigravity models](https://antigravity.google/docs/models), [Antigravity plans](https://antigravity.google/docs/plans) and [Antigravity pricing](https://antigravity.google/pricing/), consulted 2026-12-03.
 
 ## `google#gcp-vertex`
 
