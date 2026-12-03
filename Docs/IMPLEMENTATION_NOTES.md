@@ -2548,3 +2548,25 @@ this model are now red and were not edited: `test_landing_shows_the_ticker_and_t
 the copy "deprecated by its provider (shuts down 2026-11-30; replacement:
 claude-sonnet-5-5)"). The other failures are the ones already listed
 above, minus the date test.
+
+
+**Update 2026-12-03 (OpenAI replacements):** OpenAI's deprecations page
+(https://developers.openai.com/api/docs/deprecations, read 2026-12-03)
+still shuts down `gpt-5`, `gpt-5-mini` and `gpt-5-nano` on 2026-12-11,
+but the recommended replacements are now `gpt-6.2-sol`, `gpt-6.1-terra`
+and `gpt-6-luna`. `gpt-5-mini` now has `replacement: gpt-6-1-terra` and
+`gpt-5-nano` has `replacement: gpt-6-luna`, both already in this
+dataset. `gpt-5` cannot point at `gpt-6.2-sol`: that model is not in
+this catalog (it lives on `bot/catalog-2026-11-16` as `gpt-6-2-sol` and
+was not cherry-picked). Per `SCHEMA.md`, `lifecycle.replacement` is
+`null` and the official successor is named in the model note. The
+previous value `gpt-5-6-sol` is no longer what OpenAI names. pytest:
+24 failed, 338 passed. Four tests that pinned `gpt-5-nano`'s old
+successor (`gpt-5-6-luna`) are newly red and were not edited:
+`test_lifecycle_rows_show_status_shutdown_and_successor` (expects
+"GPT-5.6 Luna"), `test_context_fit_excludes_a_deprecated_model_and_names_its_successor`
+(expects `replacement: gpt-5-6-luna`), `test_swap_in_replaces_the_deprecated_model_and_keeps_the_context`
+(swap href still points at `gpt-5-6-luna`), and
+`test_no_swap_when_the_successor_is_already_selected` (expects no swap
+when `gpt-5-6-luna` is already selected; the successor is now
+`gpt-6-luna`). The other 20 failures are the ones already listed above.

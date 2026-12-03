@@ -19,7 +19,17 @@ public release to version against.
 
 ---
 
-## 2026-12-01 — Claude Sonnet 4.5 is removed
+## 2026-12-03 — OpenAI names new replacements for GPT-5, GPT-5 Mini and GPT-5 Nano
+
+**Dataset and docs. No change to the engine or the schema.**
+
+- **What changed at OpenAI.** The deprecations page (https://developers.openai.com/api/docs/deprecations, read 2026-12-03) still lists `gpt-5`, `gpt-5-mini` and `gpt-5-nano` as deprecated, with shutdown date 11 December 2026. The recommended replacements are now `gpt-6.2-sol`, `gpt-6.1-terra` and `gpt-6-luna`.
+- **What changes here.** GPT-5 Mini now names `gpt-6-1-terra` (official id `gpt-6.1-terra`) as its replacement, and GPT-5 Nano names `gpt-6-luna`. Both already have entries in this catalog.
+- **GPT-5's official successor is not in this catalog.** OpenAI now recommends `gpt-6.2-sol`. That model is not on this branch (it lives on `bot/catalog-2026-11-16` as `gpt-6-2-sol`). Per the schema, `lifecycle.replacement` is `null` when the provider's successor is not in the dataset, and the official name is recorded in the model note. The previous YAML value, `gpt-5-6-sol`, is no longer what OpenAI names. This commit does not add GPT-6.2 Sol from the other branch.
+- **Where it came from.** A further commit on the catalog bot's branch of 2026-12-01, after the owner approved loading the new replacements. No PR opened.
+- **Tests:** 24 failed, 338 passed. The previous 20 red tests are unchanged. Four more are red because they pin the old successors (`gpt-5-6-luna` / "GPT-5.6 Luna"): `test_lifecycle_rows_show_status_shutdown_and_successor`, `test_context_fit_excludes_a_deprecated_model_and_names_its_successor`, `test_swap_in_replaces_the_deprecated_model_and_keeps_the_context`, and `test_no_swap_when_the_successor_is_already_selected`. They were not edited, per the bot's contract.
+
+
 
 **Dataset, access catalog and docs. No change to the engine or the schema.**
 
