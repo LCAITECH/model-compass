@@ -16,7 +16,11 @@ economics:
   quota_scope: account
   production_allowed: false
 evidence:
-  source_url: https://aistudio.google.com/docs/google-ai-plans
-  consulted_at: "2026-10-17"
+  source_url: https://aistudio.google.com/docs/deprecations
+  consulted_at: "2026-12-03"
   status: confirmed
-  caveat: "Included with Google AI Pro and both Ultra tiers, with the highest limits on Ultra. Not available on the free plan. The plan's quota applies only in the AI Studio web interface; use through an API key, including one linked inside AI Studio, is billed separately as API usage."
+  caveat: "Included with Google AI Pro and both Ultra tiers, with the highest limits on Ultra. Not available on the free plan. The plan's quota applies only in the AI Studio web interface; use through an API key, including one linked inside AI Studio, is billed separately as API usage. From 15 December 2026, Google says this model will no longer be available to select in Google AI Studio."
+# Lifecycle, read 2026-12-03: https://aistudio.google.com/docs/deprecations
+# ("Effective December 15, 2026, it will no longer be available to select in
+# Google AI Studio"). Plan list still from
+# https://aistudio.google.com/docs/google-ai-plans (read 2026-10-17).

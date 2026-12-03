@@ -2593,3 +2593,34 @@ not edited: `test_a_plan_lists_every_surface_that_names_the_model`
 `test_access_rows_group_routes_by_surface_and_name_the_plans` (expects
 Google Antigravity as Argon's first access chip). The other 24
 failures are the ones already listed above.
+
+**Update 2026-12-03 (Gemini 4 Argon deprecation):** Google's deprecations
+page, model page and 1 December 2026 release notes
+(https://aistudio.google.com/docs/deprecations,
+https://aistudio.google.com/docs/models/gemini-4-argon,
+https://aistudio.google.com/docs/changelog, read 2026-12-03) deprecate
+`gemini-4-argon`. Effective 15 December 2026 it will no longer be
+available to select in Google AI Studio, and API requests automatically
+route to `gemini-4-carbon` at Carbon rates. The entry is now
+`deprecated`, `shutdown_date: "2026-12-15"`, `replacement: gemini-4-carbon`.
+This is not a literal endpoint shutdown, and the note and the API / AI
+Studio caveats say so. The Gemini app route is removed because official
+help pages no longer name Argon there (https://support.google.com/gemini/answer/18648722,
+https://support.google.com/googleone/answer/14534406,
+https://support.google.com/googleone/answer/16286513); no official app
+removal date is published. Agent Platform retirement is "October 13, 2027
+or later", a floor, and there is no Vertex route in this catalog
+(https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions).
+Counts are now 47 models, 113 routes, 47 with a direct-API route. pytest:
+29 failed, 333 passed. Three tests are newly red and were not edited:
+`test_dated_facts_become_marks_on_the_dot` (expects Argon among the
+new models), `test_context_fit_matches_the_engine_ranking_exactly`
+(KeyError: `gemini-4-argon`, because a deprecated model is no longer
+ranked) and `test_context_fit_flags_the_winner_and_an_over_budget_model`
+(the first reason is now the deprecation, not the cost-tier message).
+Already-red tests that mention Argon also moved: `test_argon_is_new_and_on_an_introductory_price`
+now fails on a missing new badge (`days_ago`), `test_catalog_lists_new_releases_and_promos_soonest_first`
+no longer finds Argon first among new releases, and
+`test_a_plan_lists_every_surface_that_names_the_model` now sees 1
+Argon route on Pro and both Ultra tiers, not 3. The other failures
+are the ones already listed above. `test_catalog_dates` is green.

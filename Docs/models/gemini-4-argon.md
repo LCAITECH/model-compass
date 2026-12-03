@@ -2,7 +2,7 @@
 
 Dataset entry: [`dataset/models/gemini-4-argon.yaml`](../../dataset/models/gemini-4-argon.yaml)
 Access route: [`dataset/access_routes/google/gemini-4-argon-direct-api.yaml`](../../dataset/access_routes/google/gemini-4-argon-direct-api.yaml)
-Last verified: 2026-10-14 (access routes re-read 2026-10-17)
+Last verified: 2026-10-14 (access routes re-read 2026-10-17); lifecycle updated 2026-12-03
 
 See [README.md](README.md) for what this document is (and isn't) and
 the sourcing rule it follows. Admitted from the bot's PR #6 note
@@ -13,6 +13,18 @@ pages (raw HTML, not a summarizer): the model page, the pricing page
 and the models index.
 
 ---
+
+## Lifecycle
+
+| Field | Value |
+|-------|--------|
+| Status | Deprecated |
+| Shutdown date | 2026-12-15 |
+| Recommended replacement | `gemini-4-carbon` (already in this catalog). Google also suggests `gemini-4-neon` for faster responses; Neon is not in this catalog. |
+
+Source: [Gemini deprecations](https://aistudio.google.com/docs/deprecations) (read 2026-12-03), the [model page](https://aistudio.google.com/docs/models/gemini-4-argon) and the [1 December 2026 release notes](https://aistudio.google.com/docs/changelog). Google's wording: "`gemini-4-argon` is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to `gemini-4-argon` will automatically route to `gemini-4-carbon` at Gemini 4 Carbon rates." The table lists shutdown date 15 December 2026 and recommended replacement `gemini-4-carbon`. This is not a literal endpoint shutdown: the id keeps accepting requests and is billed at Carbon rates. The Decision Engine never recommends a `deprecated` model; this one is listed among the exclusions with that date and successor. The YAML and its access routes are removed on the shutdown date (`tests/test_catalog_dates.py` fails from that day).
+
+**Other surfaces, checked 2026-12-03.** There is no Vertex / Gemini Enterprise Agent Platform route in this catalog. Google Cloud's model-versions page lists Argon's retirement there as "October 13, 2027 or later", a floor rather than a date, so it is not stored as `shutdown_date` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions). The Agent Platform model page was also read (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon); it does not publish a different fixed date.
 
 ## Naming note
 
@@ -178,6 +190,19 @@ same day, no longer names Argon under Antigravity. Gemini Enterprise is
 not a consumer plan in this catalog, so the `gemini-4-argon-antigravity`
 route is removed. The model stays, with its other routes.
 
+**2026-12-03, deprecation and Gemini app route.** Google's deprecations
+page, model page and 1 December 2026 release notes announce the
+deprecation described in Lifecycle above. The Gemini API and AI Studio
+routes stay until 2026-12-15, with caveats for the auto-route and the
+loss of the AI Studio selector. The Gemini app route is removed: the
+[About Gemini models](https://support.google.com/gemini/answer/18648722)
+help page, read 2026-12-03, lists Hydrogen, Neon and (on Ultra) Carbon,
+and does not name Argon; the [Google AI Pro](https://support.google.com/googleone/answer/14534406)
+page now says "Gemini app with Gemini 4 Neon and Veo", and the
+[Google AI Ultra](https://support.google.com/googleone/answer/16286513)
+page says "Gemini app with access to Gemini 4 Carbon". None of those
+official pages publishes a date for the app removal, so none is stored.
+
 ## Sources
 
 - https://aistudio.google.com/docs/models/gemini-4-argon — identity, modalities, token limits, capabilities, stability (page updated 2026-10-13 UTC).
@@ -189,6 +214,12 @@ route is removed. The model stays, with its other routes.
 - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/ — positioning, Ultra mention, Fairwind context (dated 2026-09-30).
 - https://antigravity.google/docs/models and https://antigravity.google/docs/plans — Antigravity availability by plan and quotas (read 2026-10-22).
 - https://one.google.com/intl/en_us/about/google-ai-plans/ — Argon in Antigravity on AI Pro and Ultra (read 2026-10-22).
+- https://aistudio.google.com/docs/deprecations — deprecation, 15 December 2026 date, Carbon replacement and auto-route wording (read 2026-12-03).
+- https://aistudio.google.com/docs/models/gemini-4-argon — same deprecation wording (read 2026-12-03).
+- https://aistudio.google.com/docs/changelog — 1 December 2026 release note (read 2026-12-03).
+- https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions — Agent Platform retirement "October 13, 2027 or later" (read 2026-12-03).
+- https://support.google.com/gemini/answer/18648722 — Gemini app model list, Argon not named (read 2026-12-03).
+- https://support.google.com/googleone/answer/14534406 and https://support.google.com/googleone/answer/16286513 — Pro and Ultra app wording, Argon not named (read 2026-12-03).
 
 All accessed 2026-10-14.
 

@@ -27,7 +27,10 @@ Ultra 20x give 5x or 20x the AI Pro quota.
    at [Google AI plans](https://one.google.com/intl/en_us/about/google-ai-plans/).
    Google AI Plus (US $4.99 a month) also includes the Gemini app, with
    Gemini 3.6 Flash and Gemini 4 Hydrogen but not Gemini 4 Argon.
-   Gemini 4 Carbon is on the Ultra tiers only, "in select countries".
+   Official Gemini Apps model lists (read 2026-12-03) name Hydrogen and
+   Neon on Google AI Pro, and Hydrogen, Neon and Carbon on Ultra; they
+   do not name Gemini 4 Argon. Gemini 4 Carbon is on the Ultra tiers
+   only, "in select countries".
    Google AI Pro and Ultra include everything in Plus, so they include
    Gemini 4 Hydrogen as well.
 2. Open the Gemini app with that account and pick the model.
@@ -35,13 +38,13 @@ Ultra 20x give 5x or 20x the AI Pro quota.
    separately (see `google#direct-api`), although the plans include
    Google Cloud credits that apply to it.
 
-Sources: [Google AI Pro](https://support.google.com/googleone/answer/14534406?hl=en) and [Google AI plans](https://one.google.com/intl/en_us/about/google-ai-plans/), consulted 2026-10-14; Google AI Plus from the same plans page and [Google AI Plus](https://support.google.com/googleone/answer/16548195), consulted 2026-10-22; Gemini 4 Carbon from the same plans page, consulted 2026-11-10; Gemini 4 Hydrogen from the same plans page, consulted 2026-11-13 and 2026-11-20.
+Sources: [Google AI Pro](https://support.google.com/googleone/answer/14534406?hl=en) and [Google AI plans](https://one.google.com/intl/en_us/about/google-ai-plans/), consulted 2026-10-14, Pro page re-read 2026-12-03; Google AI Plus from the same plans page and [Google AI Plus](https://support.google.com/googleone/answer/16548195), consulted 2026-10-22; Gemini 4 Carbon from the same plans page, consulted 2026-11-10; Gemini 4 Hydrogen from the same plans page, consulted 2026-11-13 and 2026-11-20; current Gemini app model list from [About Gemini models](https://support.google.com/gemini/answer/18648722) and [Google AI Ultra](https://support.google.com/googleone/answer/16286513), consulted 2026-12-03.
 
 ## `google#ai-studio`
 
 Currently listed as a Google AI Pro/Ultra benefit.
 
-1. Subscribe to Google AI Pro or one of the two Ultra tiers (Google One). Ultra has the highest limits for the newest models (for example Gemini 4 Argon); the free plan does not include them. Gemini 4 Carbon needs an Ultra plan in AI Studio; it is not on the Free or AI Pro plans. Gemini 4 Hydrogen is available on all plans in AI Studio, including the Free plan.
+1. Subscribe to Google AI Pro or one of the two Ultra tiers (Google One). Ultra has the highest limits for the newest models; the free plan does not include them. From 15 December 2026, Google says Gemini 4 Argon will no longer be available to select in Google AI Studio. Gemini 4 Carbon needs an Ultra plan in AI Studio; it is not on the Free or AI Pro plans. Gemini 4 Hydrogen is available on all plans in AI Studio, including the Free plan.
 2. Open Google AI Studio with that account.
 3. If you link a paid API key inside AI Studio, its usage is billed
    separately as API usage.
@@ -50,7 +53,7 @@ Currently listed as a Google AI Pro/Ultra benefit.
    Pro, 40 on Ultra 5x, 100 on Ultra 20x, through the Google Developer
    Program) that apply to Cloud services, including the Gemini API.
 
-Sources: [Google One restrictions](https://support.google.com/googleone/answer/16105039?hl=en-en), consulted 2026-08-11; [Google AI plans and the Gemini API](https://aistudio.google.com/docs/google-ai-plans), consulted 2026-10-17; the Carbon requirement from the same page, consulted 2026-11-10; Gemini 4 Hydrogen from the same page, consulted 2026-11-13 and 2026-11-20.
+Sources: [Google One restrictions](https://support.google.com/googleone/answer/16105039?hl=en-en), consulted 2026-08-11; [Google AI plans and the Gemini API](https://aistudio.google.com/docs/google-ai-plans), consulted 2026-10-17; the Carbon requirement from the same page, consulted 2026-11-10; Gemini 4 Hydrogen from the same page, consulted 2026-11-13 and 2026-11-20; Argon selector date from [Gemini deprecations](https://aistudio.google.com/docs/deprecations), consulted 2026-12-03.
 
 ## `google#antigravity`
 

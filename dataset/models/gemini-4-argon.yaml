@@ -53,11 +53,24 @@ ecosystem:
 access:
   has_free_access: false
 
-# Source: https://aistudio.google.com/docs/deprecations (checked 2026-10-14).
-# Not on the deprecations page (GA 2026-10-13).
+# Source: https://aistudio.google.com/docs/deprecations (checked 2026-12-03).
+# Callout and table: "gemini-4-argon is deprecated. Effective December 15, 2026,
+# it will no longer be available to select in Google AI Studio. API requests to
+# gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon
+# rates." Table shutdown date: December 15, 2026. Recommended replacement:
+# gemini-4-carbon (the page also says "Consider gemini-4-neon for faster
+# responses"; Neon is not in this catalog). This is not a literal endpoint
+# shutdown: the id keeps accepting requests and is billed at Carbon rates.
+# Same wording on the model page and the 2026-12-01 release notes
+# (https://aistudio.google.com/docs/models/gemini-4-argon,
+# https://aistudio.google.com/docs/changelog).
+# Google Cloud Gemini Enterprise Agent Platform lists retirement as
+# "October 13, 2027 or later", a floor rather than a date, so it is not stored
+# as shutdown_date (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions).
+# There is no Vertex / Agent Platform route in this catalog.
 # Release date: https://aistudio.google.com/docs/changelog (October 13, 2026: generally available).
 lifecycle:
-  status: active
+  status: deprecated
   release_date: "2026-10-13"
-  shutdown_date: null
-  replacement: null
+  shutdown_date: "2026-12-15"
+  replacement: gemini-4-carbon

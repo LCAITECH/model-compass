@@ -19,7 +19,18 @@ public release to version against.
 
 ---
 
-## 2026-12-03 — Antigravity plan access for Carbon, Hydrogen and Argon
+## 2026-12-03 — Gemini 4 Argon is deprecated, with auto-routing to Carbon from 15 December
+
+**Dataset, access catalog and docs. No change to the engine or the schema.**
+
+- **What changed at Google.** The deprecations page (https://aistudio.google.com/docs/deprecations, read 2026-12-03), the model page and the 1 December 2026 release notes say: "`gemini-4-argon` is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to `gemini-4-argon` will automatically route to `gemini-4-carbon` at Gemini 4 Carbon rates." The table lists shutdown date 15 December 2026 and recommended replacement `gemini-4-carbon`. Google also suggests `gemini-4-neon` for faster responses; Neon is not in this catalog.
+- **What changes here.** The entry is now `deprecated`, with shutdown 2026-12-15 and Gemini 4 Carbon as its replacement. This is not a literal endpoint shutdown: the id keeps accepting requests and is billed at Carbon rates, and that is recorded in the model note and in the Gemini API and AI Studio caveats. The engine will stop recommending it.
+- **Gemini app route removed.** Official help pages, read the same day, no longer name Argon in the Gemini app: [About Gemini models](https://support.google.com/gemini/answer/18648722) lists Hydrogen, Neon and (on Ultra) Carbon; the Pro page says "Gemini app with Gemini 4 Neon and Veo"; the Ultra page says "Gemini app with access to Gemini 4 Carbon". None of those pages publishes a date for the app removal, so none is stored. The API and AI Studio routes stay until 15 December.
+- **No Vertex date stored, and no Vertex route.** There is no Vertex / Agent Platform route in this catalog. Google Cloud's model-versions page lists retirement there as "October 13, 2027 or later", a floor rather than a date (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions).
+- **Where it came from.** A further commit on the catalog bot's branch of 2026-12-01, after the owner approved loading the deprecation. No PR opened.
+- **Tests:** 29 failed, 333 passed. The previous 26 red tests remain red (some assertions moved: Argon is no longer treated as new, and the plan-compare test now sees 1 Argon route on Pro and Ultra, not 3). Three more are red because the engine no longer recommends a deprecated model: `test_dated_facts_become_marks_on_the_dot` (expects Argon in the new set), `test_context_fit_matches_the_engine_ranking_exactly` (KeyError on `gemini-4-argon`) and `test_context_fit_flags_the_winner_and_an_over_budget_model` (now leads with the deprecation reason). They were not edited, per the bot's contract. Catalog counts are 47 models, 113 routes, 47 with a direct-API route. `test_catalog_dates` is green.
+
+
 
 **Access catalog and docs. No change to the engine or the schema.**
 

@@ -75,7 +75,9 @@ def test_loads_all_real_access_routes():
     #   option (a), remove all four (Iteration #48).
     # - 1 route 2026-12-03: gemini-4-argon-antigravity, because Antigravity
     #   now lists Argon on Gemini Enterprise only (Iteration #48).
-    assert len(routes) == 114
+    # - 1 route 2026-12-03: gemini-4-argon-gemini-app, because official
+    #   Gemini app model lists no longer name Argon (Iteration #48).
+    assert len(routes) == 113
     assert all(isinstance(route, AccessRoute) for route in routes)
     model_ids_with_direct_api = {route.model_id for route in routes if route.route_id.endswith("-direct-api")}
     assert len(model_ids_with_direct_api) == 47
