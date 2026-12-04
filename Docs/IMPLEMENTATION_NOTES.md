@@ -2624,3 +2624,31 @@ no longer finds Argon first among new releases, and
 `test_a_plan_lists_every_surface_that_names_the_model` now sees 1
 Argon route on Pro and both Ultra tiers, not 3. The other failures
 are the ones already listed above. `test_catalog_dates` is green.
+
+**Update 2026-12-04 (Qwen4-35B-A3B):** Alibaba Cloud Model Studio released
+`qwen4-35b-a3b` on 2026-12-04 (https://www.alibabacloud.com/help/en/model-studio/newly-released-models,
+https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b,
+https://www.alibabacloud.com/help/en/model-studio/model-pricing, read
+2026-12-04). It is admitted as a Model Studio API entry, International
+(Singapore) price $0.06 / $0.36, `license: open-source` from Alibaba's
+"open-source version" wording (the specific agreement is not named on
+the pages read, including the open-source terms table). No self-hosted
+route is added: `CATALOG_BOT.md`'s owner work-in-progress list covers
+self-hosted open-weights models and does not block an API entry for a
+catalog provider. `has_free_access` is `false` (90-day 1M-token Singapore
+quota). `max_output` is 128,000 from the page's "128K". Quality ratings
+are the bot's, pending the owner's review. Counts are now 48 models, 114
+routes, 48 with a direct-API route. pytest: 35 failed, 328 passed.
+Six tests are newly red and were not edited, because this model is
+cheap enough to qualify and to change some pinned rankings:
+`test_low_budget_only_admits_the_cheapest_cost_tier` (extra id),
+`test_cost_priority_picks_the_cheapest_qualifying_model` (displaces
+`gpt-6-luna`), `test_alternatives_get_honest_standout_reasons_or_none`
+(displaces `muse-ember-1.0`), `test_a_winner_that_scored_higher_is_not_called_a_tie_break`
+(the "Also strong options" sentence is gone),
+`test_a_new_winner_that_was_practically_tied_says_so` (headline names
+Qwen4-35B-A3B instead of Muse Ember) and
+`test_nearby_changes_that_give_a_different_winner` (instruction
+following as first priority now picks Qwen4-35B-A3B, not Claude Haiku
+5.5). The other 29 failures are the ones already listed above.
+`test_catalog_dates` is green.

@@ -19,7 +19,17 @@ public release to version against.
 
 ---
 
-## 2026-12-03 — Gemini 4 Argon is deprecated, with auto-routing to Carbon from 15 December
+## 2026-12-04 — Qwen4-35B-A3B joins the catalog
+
+**Dataset, access catalog and docs. No change to the engine or the schema.**
+
+- **What came in.** Qwen4-35B-A3B (`qwen4-35b-a3b`), the open-source version of the Qwen4 flagship series: a sparse MoE with 35 billion total parameters and about 3 billion active, 1 million token context, text, image and video in, text out. International (Singapore) price $0.06 / $0.36 per million tokens in the single 0–1M tier. One route: the Alibaba Cloud Model Studio API. Sources, read 2026-12-04: https://www.alibabacloud.com/help/en/model-studio/newly-released-models (released 2026-12-04), https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b and https://www.alibabacloud.com/help/en/model-studio/model-pricing.
+- **Scope choices.** Prices are the International (Singapore) tab, the same convention as the other Qwen entries. Global and other listed regions are $0.057 / $0.339. The 1 million token Singapore free quota lasts 90 days, so `has_free_access` is `false`. `max_output` is 128,000, from the model page's "128K" on a table that also prints 1,000,000; thinking-mode output is 256K and is recorded in the model note. Cache hit and write prices have no schema field and are recorded there too. `license` is `open-source`, from Alibaba's "open-source version" wording; the specific agreement is not named on the model, pricing or open-source-terms pages. No self-hosted route is added: that path is on the owner's work-in-progress list in `CATALOG_BOT.md`.
+- **Ratings.** The bot proposes `high` for reasoning and coding, `medium` for creative writing and `high` for instruction following. These are judgment, pending the owner's review, and sit below the `very_high` of Qwen3.8-Max because this is the smaller open-source MoE, not the Max flagship.
+- **Where it came from.** A further commit on the catalog bot's branch of 2026-12-01, after the owner approved adding the model. No PR opened.
+- **Tests:** 35 failed, 328 passed. The previous 29 red tests remain red. Six more are red because this cheap new model now qualifies and changes rankings: `test_low_budget_only_admits_the_cheapest_cost_tier` (extra `qwen4-35b-a3b`), `test_cost_priority_picks_the_cheapest_qualifying_model` (it displaces `gpt-6-luna` among the top cheap models), `test_alternatives_get_honest_standout_reasons_or_none` (it displaces `muse-ember-1.0`), `test_a_winner_that_scored_higher_is_not_called_a_tie_break` (no "Also strong options" sentence), `test_a_new_winner_that_was_practically_tied_says_so` (headline now names Qwen4-35B-A3B instead of Muse Ember) and `test_nearby_changes_that_give_a_different_winner` (instruction-following winner is now Qwen4-35B-A3B, not Claude Haiku 5.5). They were not edited, per the bot's contract. Catalog counts are 48 models, 114 routes, 48 with a direct-API route. `test_catalog_dates` is green.
+
+
 
 **Dataset, access catalog and docs. No change to the engine or the schema.**
 
