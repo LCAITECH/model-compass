@@ -8,7 +8,7 @@ access:
 eligibility:
   requirements:
     - kind: consumer_subscription
-      value: [google-ai-ultra-5x, google-ai-ultra-20x]
+      value: [google-ai-pro, google-ai-ultra-5x, google-ai-ultra-20x]
   region_scope: account_dependent
 economics:
   billing_owner: Google
@@ -17,10 +17,22 @@ economics:
   production_allowed: false
 evidence:
   source_url: https://antigravity.google/docs/models
-  consulted_at: "2026-11-10"
+  consulted_at: "2026-12-03"
   status: confirmed
-  caveat: "Included with Google AI Ultra only; not on the free plan, Google AI Plus or Google AI Pro. Use draws from a five-hour and weekly quota that Google does not publish in tokens. Google does not state that the model in Antigravity is the same snapshot as the API model; the match is by the exact name on its pages."
-# Source, read 2026-11-10 (raw HTML): "Reasoning model" table, "Gemini 4 Carbon ❌ ❌ ✅ ✅"
-# for Free & Google AI Plus, Google AI Pro, Google AI Ultra, Enterprise. Also
-# https://one.google.com/intl/en_us/about/google-ai-plans/: "access to Gemini 4 Carbon and
-# Gemini 4 Argon in Google Antigravity" (AI Ultra).
+  caveat: "Included with Google AI Pro (a paid plan, or a trial on eligible premium devices) and both Ultra tiers, and on Enterprise; not on the free plan or Google AI Plus. Use draws from a five-hour and weekly quota that Google does not publish in tokens; Pro and Ultra can buy AI credits for usage beyond it. Google does not state that the model in Antigravity is the same snapshot as the API model; the match is by the exact name on its pages."
+# Sources, read 2026-12-03:
+# - https://antigravity.google/docs/models, "Reasoning model" table: Gemini 4 Carbon
+#   "❌" for "Free & Google AI Plus", "✅" with the dagger note for Google AI Pro
+#   ("Available with paid Google AI Pro plans or on trial with eligible premium
+#   devices"), "✅" for Google AI Ultra and Enterprise.
+# - https://antigravity.google/docs/plans: paid Google AI Pro subscribers (and
+#   trials bundled with eligible premium devices) get "Access to frontier Gemini
+#   models—including Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Hydrogen".
+# - https://antigravity.google/pricing/: Google AI Pro "Models included" lists
+#   Gemini 4 Carbon with footnote 2 (paid Pro, or trial on eligible premium
+#   devices).
+# - https://one.google.com/intl/en_us/about/google-ai-plans/ (read 2026-12-03)
+#   still names only Neon under Pro for Antigravity, and Carbon and Neon under
+#   Ultra. The Antigravity product pages are the source for this route.
+# - Name match (Iteration #34): https://aistudio.google.com/docs/models gives the
+#   id gemini-4-carbon the name "Gemini 4 Carbon".

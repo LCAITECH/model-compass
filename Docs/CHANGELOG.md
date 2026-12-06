@@ -19,6 +19,20 @@ public release to version against.
 
 ---
 
+## 2026-12-06 — Gemini 2.5 Pro and Flash leave, three introductory prices end, Gemini 4 Argon is deprecated
+
+**Dataset, access routes, docs and tests. No change to the engine or the schema.**
+
+- **Gemini 2.5 Pro and 2.5 Flash leave the catalog.** Google shut both down on 1 December 2026; requests to them now go to Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. Their entries and their API routes are removed, as for any model past its shutdown date. Gemini 2.5 Flash-Lite stays.
+- **Introductory prices ended on 30 November.** Gemini 4 Argon and Gemini 4 Carbon are now $4 / $20 per million tokens (they were $2 / $10), and GPT-5.6 Sol is $5 / $30 (it was $4 / $20). At that price GPT-5.6 Sol is above the "high" budget band again. In a sweep of 432 engine scenarios it won 16 under a high budget, and GPT-6.1 Sol ($2 / $10) wins those now; it keeps its 12 wins under a very high budget, and no other winner changed. Sources: https://aistudio.google.com/docs/pricing and https://developers.openai.com/api/docs/pricing.
+- **Gemini 4 Argon is deprecated.** Google says that from 15 December 2026 it leaves the AI Studio model picker and API requests to it go to Gemini 4 Carbon, billed at Carbon's price. The catalog marks it deprecated with that date and Carbon as its successor, so it is no longer recommended. Its Gemini app route is removed (Google's plan pages no longer name it), and so is its Antigravity route (Antigravity now offers it on Gemini Enterprise only, which is not a plan in this catalog). Source: https://aistudio.google.com/docs/deprecations.
+- **Antigravity plans changed.** Gemini 4 Carbon is now included with Google AI Pro, not only Ultra. Gemini 4 Hydrogen is now on every plan, the free plan and Google AI Plus included. Source: https://antigravity.google/docs/models.
+- **New successors for the GPT-5 snapshots,** which shut down on 11 December 2026. OpenAI now recommends GPT-6.1 Terra for GPT-5 Mini and GPT-6 Luna for GPT-5 Nano, both in this catalog. For GPT-5 it recommends GPT-6.2 Sol, which is not in the catalog yet, so the entry names no successor. Source: https://developers.openai.com/api/docs/deprecations.
+- **Where it came from.** The catalog bot's branch of 2026-12-01, never opened as a PR. It was applied by hand rather than merged, because its commits say "DO NOT MERGE (bot)" and the branch also repeats the Claude Sonnet 4.5 removal already on `main`. Every value above was read again on the providers' own pages on 2026-12-06. The branch's last commit, Qwen4-35B-A3B, is not applied: its quality ratings wait for the owner.
+- **Tests:** 362 pass (two per-model tests went with the Gemini 2.5 entries). Pages and tests that used Gemini 4 Argon as their example of a new model on an introductory price now use Muse Wonder and Gemini 3.8 Flash.
+
+---
+
 ## 2026-11-30 — Claude Sonnet 4.5 retires and leaves the catalog
 
 **Dataset and docs. No change to the engine or the schema.**

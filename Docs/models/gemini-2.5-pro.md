@@ -103,6 +103,8 @@ input, not standard usage — confirmed directly against
 
 **2026-11-06, deprecated:** Google's deprecations page now says `gemini-2.5-pro` is deprecated, no longer selectable in AI Studio, and that on 2026-12-01 API requests route to `gemini-3.8-flash` and are billed at that model's rates. The table's shutdown date is 2026-12-01 and its recommended replacement is `gemini-3.8-flash`. `status` is `deprecated`, `shutdown_date` is that date, and `replacement` is `gemini-3.8-flash`.
 
+**2026-12-01, shut down and removed from the dataset:** Google's [deprecations page](https://aistudio.google.com/docs/deprecations), re-read 2026-12-01, lists `gemini-2.5-pro` with shutdown date "December 1, 2026" and recommended replacement `gemini-3.8-flash`: "Effective December 1, 2026, the endpoint automatically routes API requests to `gemini-3.8-flash`." The shutdown date has been reached, so `dataset/models/gemini-2.5-pro.yaml` and its access route (`gemini-2.5-pro-direct-api`) are removed (`CATALOG_BOT.md`, section 4). This page stays as the record of the entry; it is no longer loaded by the engine.
+
 ## Sources
 
 - [Gemini 2.5 Pro model card](https://aistudio.google.com/docs/models/gemini-2.5-pro) — capabilities, context window, max output, knowledge cutoff (January 2025).

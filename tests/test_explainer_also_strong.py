@@ -59,7 +59,9 @@ def test_also_strong_options_is_not_capped_at_max_alternatives(models):
     # joins this tie group.
     # 2026-11-20: gemini-4-hydrogen (very_high reasoning, $1.50/$7.50, score
     # 1.0 like the winner) joins it too: 15.
-    assert len(recommendation.also_strong_options) == 15
+    # 2026-12-01..03 (Iteration #49): gpt-5-6-sol is back at $5/$30, over
+    # the high band, and gemini-4-argon is deprecated, so both leave: 13.
+    assert len(recommendation.also_strong_options) == 13
     assert {a.model.id for a in recommendation.also_strong_options} == {
         "claude-opus-4-8",
         "claude-opus-5",
@@ -69,15 +71,13 @@ def test_also_strong_options_is_not_capped_at_max_alternatives(models):
         "deepseek-v4-pro",
         "gemini-3.1-pro-preview",
         "gemini-3.8-flash",
-        "gemini-4-argon",
         "gemini-4-carbon",
         "gemini-4-hydrogen",
-        "gpt-5-6-sol",
         "gpt-6-1-sol",
         "muse-wonder-1.0",
         "qwen3.8-max",
     }
-    assert [a.rank for a in recommendation.also_strong_options] == list(range(2, 17))  # score-sorted, contiguous
+    assert [a.rank for a in recommendation.also_strong_options] == list(range(2, 15))  # score-sorted, contiguous
 
 
 def test_also_strong_options_excludes_close_score_but_unfair_quality_gap(models):

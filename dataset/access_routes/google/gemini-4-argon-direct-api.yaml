@@ -15,7 +15,10 @@ economics:
   quota_scope: project
   production_allowed: true
 evidence:
-  source_url: https://aistudio.google.com/docs/pricing
-  consulted_at: "2026-10-17"
+  source_url: https://aistudio.google.com/docs/deprecations
+  consulted_at: "2026-12-03"
   status: confirmed
-  caveat: "Not available on the Gemini API's free tier. The paid tier needs Cloud Billing linked to the project, with quota per project. Introductory price until 2026-11-30, then double."
+  caveat: "Not available on the Gemini API's free tier. The paid tier needs Cloud Billing linked to the project, with quota per project. From 15 December 2026, Google will automatically route API requests to this id to gemini-4-carbon, billed at Gemini 4 Carbon rates; the endpoint is not turned off."
+# Lifecycle, read 2026-12-03: https://aistudio.google.com/docs/deprecations,
+# https://aistudio.google.com/docs/models/gemini-4-argon and
+# https://aistudio.google.com/docs/changelog (1 December 2026 entry).

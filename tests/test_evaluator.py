@@ -49,7 +49,8 @@ def test_disqualifies_models_that_dont_support_the_language(models):
         "qwen3.7-plus",
         "qwen3.7-flash",
     }
-    other = by_id(candidates, "gemini-2.5-flash")
+    # Was gemini-2.5-flash until it shut down on 2026-12-01 (Iteration #49).
+    other = by_id(candidates, "gemini-3.8-flash")
     assert not other.qualifies
     assert any("language" in reason for reason in other.disqualified_reasons)
 
@@ -124,7 +125,9 @@ def test_high_budget_excludes_the_very_high_cost_tier(models):
     over_budget = {c.model.id for c in candidates if not c.qualifies and c.model.lifecycle.status == LifecycleStatus.ACTIVE}
 
     # 2026-11-10: claude-fable-5-2 is $8/$40, still above the $30 ceiling.
-    assert over_budget == {"claude-fable-5", "claude-fable-5-1", "claude-fable-5-2", "gpt-6-astra"}
+    # 2026-12-01: gpt-5-6-sol's promotion ended; back at $5/$30 ($35
+    # blended), it is over the ceiling again (Iteration #49).
+    assert over_budget == {"claude-fable-5", "claude-fable-5-1", "claude-fable-5-2", "gpt-5-6-sol", "gpt-6-astra"}
 
 
 def test_very_high_budget_admits_every_language_qualifying_model(models):

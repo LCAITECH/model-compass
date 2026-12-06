@@ -88,10 +88,20 @@ same style of nuance already noted for `gpt-5`/`gpt-5-mini`'s
 
 ## Cost `[Objective]`
 
-| Field                    | Value (through 2026-11-30) | Reverts to |
-|----------------------------|------------------------------|----------------------------|
-| `input_per_million`         | $4.00                        | $5.00                      |
-| `output_per_million`        | $20.00                       | $30.00                     |
+| Field                    | Value                        |
+|----------------------------|------------------------------|
+| `input_per_million`         | $5.00                        |
+| `output_per_million`        | $30.00                       |
+
+**Promotional pricing ended, re-read 2026-12-01.** The promotional price
+($4.00/$20.00) ran through 2026-11-30. OpenAI's pricing page
+(`developers.openai.com/api/docs/pricing`, Standard, short context) now lists
+`gpt-5.6-sol` at $5.00 input, $0.50 cached input, $30.00 output, and the model
+page (`developers.openai.com/api/docs/models/gpt-5.6-sol`) shows $5.00 input,
+$0.50 cached input, $30.00 output. Neither page carries the promotional
+footnote any more. `cost.effective_until` and `cost.reverts_to` are removed and
+`cost.*` holds the standard price (`CATALOG_BOT.md`, section 4). The history
+below is kept as it was written.
 
 **Promotional pricing, re-confirmed 2026-08-27.** OpenAI dropped
 GPT-5.6 Sol's price on 2026-08-21; `developers.openai.com/api/docs/pricing`
@@ -117,9 +127,10 @@ standard $5.00/$30.00 in `cost.reverts_to` is unchanged: neither page prints
 it, and it follows from the changelog entry, which describes $4/$20 as
 "20% lower input pricing and 33% lower output pricing".
 
-Additional tiers not represented in the schema: cached input $0.40/M,
-cache writes $5.00/M, long-context (short vs. long context split, a
-different axis from the promo/standard split above) $8.00/$40.00 —
+Additional tiers not represented in the schema (pricing table read
+2026-12-01): cached input $0.50/M, 30-minute cache write $6.25/M, and
+long-context $10.00/$45.00 (through 2026-11-30 they were $0.40, $5.00 and
+$8.00/$40.00) —
 same tiered-pricing friction already logged in `IMPLEMENTATION_NOTES.md`
 Iteration #5, standard short-context tier used here consistent with
 every other entry in this catalog.

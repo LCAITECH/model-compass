@@ -79,23 +79,22 @@ read this pass.
 ## Cost `[Objective]`
 
 Paid Tier, Standard, USD per 1M tokens
-(https://aistudio.google.com/docs/pricing):
+(https://aistudio.google.com/docs/pricing, re-read 2026-12-01):
 
-| Field                | Through 2026-11-30 | From 2026-12-01 |
-|----------------------|--------------------|-----------------|
-| `input_per_million`  | $2.00              | $4.00           |
-| `output_per_million` | $10.00             | $20.00          |
+| Field                | Value  |
+|----------------------|--------|
+| `input_per_million`  | $4.00  |
+| `output_per_million` | $20.00 |
 
-Quoted: "$2.00 through November 30, 2026. $4.00 starting December 1,
-2026." and "$10.00 through November 30, 2026. $20.00 starting December
-1, 2026." Output includes thinking tokens. The release notes say the
-same: "available at introductory pricing of $2.00 per 1M input tokens
-and $10.00 per 1M output tokens through November 30, 2026". The entry
-stores the current price with `effective_until: "2026-11-30"` and
-`reverts_to` $4.00 / $20.00. From 2026-12-01 `tests/test_catalog_dates.py`
-will flag it (`CATALOG_BOT.md`, section 4).
+**Introductory price ended, 2026-12-01.** The model launched at "$2.00
+through November 30, 2026. $4.00 starting December 1, 2026" (input) and
+"$10.00 ... $20.00" (output). The pricing page now shows $4.00 / $20.00
+with no end date and no introductory note, so `cost.effective_until` and
+`cost.reverts_to` are removed and `cost.*` holds the standard price
+(`CATALOG_BOT.md`, section 4). Output includes thinking tokens. The
+route's caveat no longer mentions the introductory price.
 
-Not in the schema: context caching $0.10 → $0.20 (implicit only), and
+Not in the schema: context caching $0.20 (implicit only; $0.10 during the introductory price), and
 Grounding with Google Search at 5,000 free requests a month shared
 across Gemini 3 and newer, then $14 per 1,000. The pricing page shows no
 long-context tier.
@@ -139,6 +138,20 @@ Four routes, each read on Google's own pages on 2026-11-10:
   "❌" on Free & Google AI Plus, "❌" on Google AI Pro, "✅" on Google AI
   Ultra and Enterprise. The Google One page adds "access to Gemini 4
   Carbon and Gemini 4 Argon in Google Antigravity" under AI Ultra.
+
+**2026-12-03, Antigravity plans.** Antigravity's models page, re-read
+2026-12-03, now lists Gemini 4 Carbon as available on Google AI Pro with
+the dagger note "Available with paid Google AI Pro plans or on trial with
+eligible premium devices", and still on Ultra and Enterprise; still not
+on the free plan or Google AI Plus. The plans page says paid Pro
+subscribers (and trials bundled with eligible premium devices) get
+"Access to frontier Gemini models—including Gemini 4 Neon, Gemini 4
+Carbon, and Gemini 4 Hydrogen". The pricing page lists Carbon under
+Google AI Pro (footnote 2, same paid-or-eligible-device rule). The route
+now includes `google-ai-pro` as well as both Ultra tiers. The Google One
+plans page, read the same day, still names only Neon under Pro for
+Antigravity, and Carbon and Neon under Ultra; the Antigravity product
+pages are the source for this route.
 
 The Google AI Ultra plans in the catalog are `google-ai-ultra-5x` and
 `google-ai-ultra-20x`. Google's pages say "AI Ultra" without separating

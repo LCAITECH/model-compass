@@ -95,9 +95,10 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
     # 2026-11-19: mistral-large-4 qualifies for "ko" and takes the third slot from qwen3.8-max.
     assert [alt.model.id for alt in recommendation.alternatives] == ["qwen3.8-flash", "qwen3.7-plus", "mistral-large-4"]
     # 2026-11-20: gemini-4-hydrogen joins the excluded (curated Gemini list, no "ko").
+    # 2026-11-30 and 2026-12-01: claude-sonnet-4-5, gemini-2.5-pro and
+    # gemini-2.5-flash shut down and left the dataset (Iterations #48 and #49).
     assert {excl.model.id for excl in recommendation.excluded} == {
         "gemini-4-hydrogen",
-        "gemini-2.5-flash",
         "mistral-large-3",
         "gemini-2.5-flash-lite",
         "gemini-3.1-flash-lite",
@@ -110,7 +111,6 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
         "deepseek-v4-flash",
         "deepseek-v4-pro",
         "gpt-5",
-        "gemini-2.5-pro",
         "claude-opus-5",
         "claude-opus-5-5",
         "claude-sonnet-5-5",
@@ -193,7 +193,9 @@ def test_total_qualifying_and_alternative_ranks(models):
     # 2026-11-19: mistral-large-4 qualifies too (blended $2.80, the medium tier): 34.
     # 2026-11-20: gemini-4-hydrogen qualifies (blended $9.00, the high tier): 35.
     # 2026-11-24: claude-opus-4-5 is deprecated and stops qualifying: 34.
-    assert recommendation.total_qualifying == 34
+    # 2026-12-01..03 (Iteration #49): gpt-5-6-sol is back at $35 blended,
+    # over the high tier, and gemini-4-argon is deprecated: 32.
+    assert recommendation.total_qualifying == 32
     assert [alt.rank for alt in recommendation.alternatives] == [2, 3, 4]
 
 
@@ -219,8 +221,8 @@ def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
 
     recommendation = explain(context, candidates)
 
-    assert len(recommendation.outranked) == 30  # 34 - winner - 3 alternatives
-    assert [o.rank for o in recommendation.outranked] == list(range(5, 35))
+    assert len(recommendation.outranked) == 28  # 32 - winner - 3 alternatives
+    assert [o.rank for o in recommendation.outranked] == list(range(5, 33))
 
     first = recommendation.outranked[0]
     assert first.model.id == "qwen3.8-flash"

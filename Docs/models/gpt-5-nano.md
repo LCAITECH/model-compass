@@ -1,7 +1,7 @@
 # GPT-5 Nano
 
 Dataset entry: [`dataset/models/gpt-5-nano.yaml`](../../dataset/models/gpt-5-nano.yaml)
-Last verified: 2026-08-07 (objective fields); lifecycle updated 2026-10-07
+Last verified: 2026-08-07 (objective fields); lifecycle updated 2026-12-03
 
 See [README.md](README.md) for what this document is (and isn't) and
 the sourcing rule it follows.
@@ -16,11 +16,13 @@ the sourcing rule it follows.
 | Pinned snapshot | `gpt-5-nano-2025-08-07` |
 | Status | Scheduled shutdown |
 | Shutdown date | 2026-12-11 |
-| Recommended replacement | `gpt-5.6-luna` (catalog `gpt-5-6-luna`; newer Luna also in catalog: `gpt-6-luna`) |
+| Recommended replacement | `gpt-6-luna` (catalog `gpt-6-luna`) |
 
 Source: [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations) (fetched 2026-10-07). Per Iteration #22, YAML stays in the active dataset; lifecycle noted here only.
 
 **2026-10-14, `lifecycle` block (Iteration #28):** the policy above is decided. The YAML now records `status: deprecated`, `shutdown_date: "2026-12-11"`, `replacement: gpt-5-6-luna`, re-checked on OpenAI's deprecations page the same day. The Decision Engine never recommends a `deprecated` model; this one is listed among the exclusions with its date and successor. The YAML and its access routes are removed on the shutdown date (`tests/test_catalog_dates.py` fails from that day).
+
+**2026-12-03, recommended replacement.** OpenAI's deprecations page, re-read 2026-12-03, still lists `gpt-5-nano` and `gpt-5-nano-2025-08-07` as Deprecated, shutdown 11 December 2026, but the recommended replacement is now `gpt-6-luna`, already in this catalog. The YAML `replacement` is `gpt-6-luna`. The previous value was `gpt-5-6-luna`.
 
 
 ## Identity

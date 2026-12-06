@@ -2495,3 +2495,87 @@ parametrized loader case went with the model. A sweep of 432 engine
 contexts (four budgets, one or two priorities, `en`, `ko` and `es`) with
 and without the entry gave the same winner, alternatives, also-strong
 options and qualifying set in every one. 364 pass.
+
+## Iteration #49
+
+**Observation**
+The catalog bot pushed `bot/catalog-2026-12-01` (six commits from
+2026-12-01 to 2026-12-04, based on `33bb978`, no pull request, every
+title marked "DO NOT MERGE (bot)", 35 tests red at its tip). It filed all
+of them under an "Iteration #48", which `main` already uses for Claude
+Sonnet 4.5, and its second commit repeats that removal. What it records:
+
+1. **Dates reached on 2026-11-30 / 2026-12-01.** Gemini 2.5 Pro and 2.5
+   Flash shut down on 2026-12-01; Google now routes their requests to
+   `gemini-3.8-flash` and `gemini-3.5-flash-lite`. The introductory prices
+   of Gemini 4 Argon and Carbon ($2/$10) and the promotion of GPT-5.6 Sol
+   ($4/$20) ended on 2026-11-30.
+2. **OpenAI's successors for the GPT-5 snapshots** (shutdown 2026-12-11)
+   changed: `gpt-6.2-sol` for `gpt-5`, `gpt-6.1-terra` for `gpt-5-mini`,
+   `gpt-6-luna` for `gpt-5-nano`.
+3. **Antigravity plans:** Carbon gains Google AI Pro, Hydrogen is on every
+   plan (the free plan and Google AI Plus included) and Argon is on
+   Gemini Enterprise only.
+4. **Gemini 4 Argon deprecated** on 2026-12-01: from 2026-12-15 it leaves
+   the AI Studio picker and API requests to it route to `gemini-4-carbon`
+   at Carbon's price. Google's plan pages no longer name it in the Gemini
+   app.
+5. **Qwen4-35B-A3B**, a new Model Studio entry with the bot's own ratings.
+
+Re-read by the reviewer on 2026-12-06: Google's pricing page (raw HTML:
+Argon and Carbon $4.00 / $20.00, Paid Tier, Standard) and deprecations
+page (Argon "Effective December 15, 2026", replacement `gemini-4-carbon`;
+`gemini-2.5-pro` and `gemini-2.5-flash` shutdown December 1, 2026);
+OpenAI's pricing page (raw HTML, `gpt-5.6-sol` $5 / $0.50 cached / $30)
+and deprecations page (the three successors above); Antigravity's models
+page rendered in a browser in English (Carbon "❌ ✅† ✅ ✅", Hydrogen
+"✅ ✅ ✅ ✅", Argon "❌ ❌ ❌ ✅" for Free & Plus, Pro, Ultra, Enterprise);
+the Google AI Pro help page (raw HTML: "Gemini app with Gemini 4 Neon and
+Veo", no Argon); and Alibaba's Qwen4-35B-A3B page (raw HTML: 1,000,000
+context, 128K / 256K output, $0.06 / $0.36 International). Not re-read:
+the Gemini app model list and the Google AI Ultra help page, Google
+Cloud's Agent Platform pages, and the Gemini 2.5 model pages.
+
+The Hydrogen row also settles the open question of Iteration #46: on
+2026-11-20 the table showed "❌" on Free & Plus and a non-trial footnote on
+Pro; by 2026-12-03 it showed "✅" in all four columns. The page changed.
+
+**Current decision**
+Points 1 to 4 are applied by hand on `main`, not merged, as with the
+branches of 2026-11-13 and 2026-11-24: the dataset, route and model-doc
+files are the bot's as written (one sentence added to the Hydrogen note
+on the page change), and this iteration replaces the branch's. Gemini
+2.5 Pro and Flash leave with their API routes; their notes stay (Iteration
+#28). Argon is `deprecated`, `shutdown_date: "2026-12-15"`, `replacement:
+gemini-4-carbon`, the same reading of a routed shutdown as Gemini 2.5
+(Iteration #41); its Antigravity route goes because Enterprise is not a
+plan in the catalog, and its Gemini app route because no Google page
+names it there. `gpt-5` has `replacement: null`, since `gpt-6-2-sol` is
+not in the dataset (`SCHEMA.md`); it is on `bot/catalog-2026-11-16`,
+still unapplied.
+
+Point 5 is not applied: the editorial ratings (reasoning, coding and
+instruction following `high`, creative writing `medium`) wait for the
+owner, and so does `license: open-source`, which the bot took from
+Alibaba's "open-source version" wording; no license is named on the
+pages read, and the catalog's other open models are `open-weights`.
+
+**Status**
+Closed for points 1 to 4. 47 models (9 deprecated, 1 restricted, 37
+active), 113 routes, 11 plans. 30 failing tests re-derived from engine
+and app runs; none was weakened. Counts: 47 models, 113 routes, 47 with a
+direct-API route. The Korean cost-first exclusions lose the two Gemini
+2.5 entries. At a high budget 32 models qualify instead of 34 (GPT-5.6
+Sol back over the band at $35 blended, Argon deprecated), the reasoning
+"also strong" group is 13 instead of 15, and the what-if headline says
+32. The deprecated set swaps the two Gemini 2.5 entries for Argon (9
+deprecated models on the result page). Where Argon stood in as a new
+model on an introductory price (badges, ticker, compare header, Released
+and Price change rows, monthly amount) the tests use Muse Wonder
+(released 2026-10-12) and Gemini 3.8 Flash (introductory price through
+2026-12-31, which will move them again on 2027-01-01); the plan and
+access-row checks use Hydrogen, whose app and Antigravity routes share
+the same plans. A sweep of 432 contexts against `main` before this
+change: 16 winners change, all from `gpt-5-6-sol` to `gpt-6-1-sol` under
+a high budget; GPT-5.6 Sol keeps its 12 wins under a very high budget. 362
+pass on 3.11 and 3.13.

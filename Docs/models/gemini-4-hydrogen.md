@@ -163,6 +163,20 @@ again on 2026-11-20:
   notes also say it is "the default model for the Antigravity agent in
   Gemini Managed Agents".
 
+**2026-12-03, Antigravity plans.** Antigravity's models page, re-read
+2026-12-03, now lists Gemini 4 Hydrogen as available on every plan:
+"✅" for Free & Google AI Plus, Pro, Ultra and Enterprise. The same
+page says it "is available on all plans and is the default model for
+Free, Google AI Plus, and standard Google AI Pro trial accounts". The
+plans page and the pricing page (Individual at $0/month, Pro and Ultra)
+say the same. On this reading the "non-trial subscriptions only" footnote
+sits only on the Claude rows. The reading of 2026-11-20 had it on
+Hydrogen's Pro cell and "❌" on Free & Google AI Plus, so the page changed
+between 2026-11-20 and 2026-12-03 (re-read rendered in English on
+2026-12-06: still "✅" in all four columns). The route now lists Google AI
+Plus, Pro and both Ultra tiers; the free plan is named in the caveat,
+because it is not a plan in the catalog.
+
 - **Google Cloud Vertex AI** (`-gcp-vertex`), on Vertex AI / Model
   Garden (Gemini Enterprise Agent Platform). The Agent Platform
   pricing page lists Gemini 4 Hydrogen at $1.50 / $7.50 per million

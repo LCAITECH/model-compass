@@ -17,9 +17,13 @@ from interfaces.web.comparison import build_comparison, context_fit, row_counts,
 from tests.conftest import ACCESS_ROUTES_DIR, SUBSCRIPTIONS_DIR
 
 TODAY = date(2026, 10, 14)
-ARGON = "gemini-4-argon"  # released 2026-10-13, introductory price through 2026-11-30
+ARGON = "gemini-4-argon"  # released 2026-10-13; deprecated 2026-12-03, shutdown 2026-12-15
+# Argon was this file's new-and-on-a-promo example until Iteration #49; these stand in.
+WONDER = "muse-wonder-1.0"  # released 2026-10-12
+FLASH = "gemini-3.8-flash"  # introductory price through 2026-12-31
+HYDROGEN = "gemini-4-hydrogen"  # Gemini app and Antigravity on the same four plans
 HAIKU = "claude-haiku-5-5"
-NANO = "gpt-5-nano"  # deprecated, replacement gpt-5-6-luna
+NANO = "gpt-5-nano"  # deprecated, replacement gpt-6-luna (since 2026-12-03)
 FABLE = "claude-fable-5-1"  # Claude subscription route on Max only
 
 
@@ -57,15 +61,17 @@ def _context():
 
 
 def test_a_recent_release_is_marked_new_and_an_intro_price_counts_down(models, access_routes):
-    sections = _build(models, access_routes, ARGON, NANO)
+    sections = _build(models, access_routes, WONDER, FLASH, NANO)
 
-    argon, nano = _row(sections, "Released")["cells"]
-    assert (argon["text"], argon["tone"], argon["note"]) == ("Oct 13, 2026", "new", "New: 1 day ago")
+    wonder, flash, nano = _row(sections, "Released")["cells"]
+    assert (wonder["text"], wonder["tone"], wonder["note"]) == ("Oct 12, 2026", "new", "New: 2 days ago")
+    assert (flash["text"], flash["tone"]) == ("Sep 2, 2026", None)
     assert (nano["text"], nano["tone"]) == ("Aug 7, 2025", None)
 
-    argon, nano = _row(sections, "Price change")["cells"]
-    assert argon["text"] == "Intro price until Nov 30, 2026"
-    assert argon["note"] == "47 days left; then $4.00 / $20.00 from Dec 1, 2026"
+    wonder, flash, nano = _row(sections, "Price change")["cells"]
+    assert wonder["text"] == "None scheduled"
+    assert flash["text"] == "Intro price until Dec 31, 2026"
+    assert flash["note"] == "78 days left; then $1.50 / $7.50 from Jan 1, 2027"
     assert nano["text"] == "None scheduled"
 
 
@@ -77,12 +83,12 @@ def test_swap_in_replaces_the_deprecated_model_and_keeps_the_context(models, acc
     action = _row(sections, "Replacement")["cells"][0]["action"]
     assert action["label"] == "Swap in"
     assert action["href"] == (
-        "/compare?m=gpt-5-6-luna&m=claude-haiku-5-5&language=en&budget=high&priority_1=coding&monthly_budget_usd=20"
+        "/compare?m=gpt-6-luna&m=claude-haiku-5-5&language=en&budget=high&priority_1=coding&monthly_budget_usd=20"
     )
 
 
 def test_no_swap_when_the_successor_is_already_selected(models, access_routes):
-    sections = _build(models, access_routes, NANO, "gpt-5-6-luna")
+    sections = _build(models, access_routes, NANO, "gpt-6-luna")
 
     nano = _row(sections, "Replacement")["cells"][0]
     assert nano["action"] is None
@@ -90,15 +96,15 @@ def test_no_swap_when_the_successor_is_already_selected(models, access_routes):
 
 
 def test_monthly_amount_section_shows_both_bounds_and_the_price_to_come(models, access_routes):
-    sections = _build(models, access_routes, ARGON, HAIKU, budget_usd=20)
+    sections = _build(models, access_routes, FLASH, HAIKU, budget_usd=20)
 
     assert any(section["title"] == "What $20 a month buys" for section in sections)
-    argon, haiku = _row(sections, "All on input")["cells"]
-    assert argon["text"] == "10.0M tokens"  # $20 / $2.00 per 1M
-    assert argon["note"] == "From Dec 1, 2026: 5.00M tokens"  # $20 / $4.00 per 1M
+    flash, haiku = _row(sections, "All on input")["cells"]
+    assert flash["text"] == "26.7M tokens"  # $20 / $0.75 per 1M
+    assert flash["note"] == "From Jan 1, 2027: 13.3M tokens"  # $20 / $1.50 per 1M
     assert haiku["text"] == "200M tokens"  # $20 / $0.10 per 1M
     assert haiku["best"] and haiku["bar"] == 100
-    assert _row(sections, "All on output")["cells"][0]["text"] == "2.00M tokens"
+    assert _row(sections, "All on output")["cells"][0]["text"] == "5.33M tokens"  # $20 / $3.75 per 1M
 
 
 def test_no_monthly_amount_section_without_an_amount(models, access_routes):
@@ -111,28 +117,29 @@ def test_price_bars_and_ratios_compare_only_the_selected_models(models, access_r
     sections = _build(models, access_routes, ARGON, HAIKU)
 
     argon, haiku = _row(sections, "Input")["cells"]
-    assert (argon["bar"], argon["ratio"]) == (100, "20×")  # $2.00 vs $0.10
-    assert (haiku["bar"], haiku["ratio"], haiku["best"]) == (5, None, True)
+    assert (argon["bar"], argon["ratio"]) == (100, "40×")  # $4.00 vs $0.10 since 2026-12-01
+    assert (haiku["bar"], haiku["ratio"], haiku["best"]) == (2.5, None, True)
 
 
 def test_access_rows_group_routes_by_surface_and_name_the_plans(models, access_routes, plan_names):
-    sections = _build(models, access_routes, FABLE, ARGON, plan_names=plan_names)
+    sections = _build(models, access_routes, FABLE, HYDROGEN, plan_names=plan_names)
 
-    fable, argon = _row(sections, "Subscription apps")["cells"]
+    fable, hydrogen = _row(sections, "Subscription apps")["cells"]
     assert [chip["detail"] for chip in fable["chips"]] == ["Claude Max or Claude Ultra"]  # Pro pays Fable at API rates
-    # Antigravity joined the Gemini app on 2026-10-27; both sit on the same three plans.
-    plans_text = "Google AI Pro or Google AI Ultra 5x or Google AI Ultra 20x"
-    assert [(chip["label"], chip["detail"]) for chip in argon["chips"]] == [
+    # Was gemini-4-argon until it left Antigravity and the Gemini app (Iteration #49).
+    # Hydrogen's two app surfaces sit on the same four plans.
+    plans_text = "Google AI Plus or Google AI Pro or Google AI Ultra 5x or Google AI Ultra 20x"
+    assert [(chip["label"], chip["detail"]) for chip in hydrogen["chips"]] == [
         ("Google Antigravity", plans_text),
         ("Gemini app", plans_text),
     ]
-    fable_studio, argon_studio = _row(sections, "Studio")["cells"]
+    fable_studio, hydrogen_studio = _row(sections, "Studio")["cells"]
     assert (fable_studio["chips"], fable_studio["text"], fable_studio["tone"]) == ((), "Not documented", "muted")
-    assert [chip["detail"] for chip in argon_studio["chips"]] == [
+    assert [chip["detail"] for chip in hydrogen_studio["chips"]] == [
         "Google AI Pro or Google AI Ultra 5x or Google AI Ultra 20x"
     ]
-    fable_api, argon_api = _row(sections, "Direct API")["cells"]
-    assert [chip["label"] for chip in argon_api["chips"]] == ["Google API"]
+    fable_api, hydrogen_api = _row(sections, "Direct API")["cells"]
+    assert [chip["label"] for chip in hydrogen_api["chips"]] == ["Google API"]
     assert fable_api["chips"][0]["href"].endswith("anthropic.md#anthropicdirect-api")
 
 

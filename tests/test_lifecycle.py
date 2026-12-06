@@ -143,14 +143,14 @@ def test_the_real_dataset_marks_exactly_the_provider_deprecated_models(models):
     # (sources in each YAML's lifecycle comment); Gemini 2.5 Pro and 2.5
     # Flash added 2026-11-03 (Iteration #41); Claude Opus 4.5 added
     # 2026-11-24 (Iteration #47); Claude Sonnet 4.5 removed on its shutdown
-    # date, 2026-11-30 (Iteration #48).
+    # date, 2026-11-30 (Iteration #48); Gemini 2.5 Pro and 2.5 Flash removed
+    # on theirs, 2026-12-01, and Gemini 4 Argon added 2026-12-03 (Iteration #49).
     deprecated = {m.id for m in models if m.lifecycle.deprecated}
 
     assert deprecated == {
         "claude-opus-4-5",
-        "gemini-2.5-flash",
-        "gemini-2.5-pro",
         "gemini-3.5-flash",
+        "gemini-4-argon",
         "gemini-3.7-flash",
         "gpt-4o",
         "gpt-5",

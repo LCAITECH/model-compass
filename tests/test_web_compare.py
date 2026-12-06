@@ -13,6 +13,7 @@ from interfaces.web.comparison import MAX_COMPARED, build_comparison, context_fi
 from tests.conftest import ACCESS_ROUTES_DIR
 
 ARGON = "gemini-4-argon"
+CARBON = "gemini-4-carbon"
 HAIKU = "claude-haiku-5-5"
 NANO = "gpt-5-nano"
 LUNA = "gpt-6-luna"
@@ -97,7 +98,7 @@ def test_lifecycle_rows_show_status_shutdown_and_successor(models, access_routes
     assert haiku["text"] == "None announced"
 
     nano, flash_lite, haiku = _row(sections, "Replacement")["cells"]
-    assert nano["text"] == "GPT-5.6 Luna"
+    assert nano["text"] == "GPT-6 Luna"  # OpenAI's pick since 2026-12-03 (Iteration #49)
     assert flash_lite["text"] == "Gemini 3.5 Flash-Lite"
     assert (haiku["text"], haiku["action"]) == ("None named", None)
 
@@ -124,11 +125,12 @@ def test_unpublished_max_output_is_shown_as_such_and_never_best(models, access_r
 
 
 def test_introductory_price_is_noted_on_the_cell(models, access_routes):
-    sections = build_comparison(_by_id(models, ARGON, HAIKU), access_routes)
+    # Was gemini-4-argon until its introductory price ended (Iteration #49).
+    sections = build_comparison(_by_id(models, "gemini-3.8-flash", HAIKU), access_routes)
 
     note = _row(sections, "Input")["cells"][0]["note"]
 
-    assert note is not None and "Nov 30, 2026" in note and "$4.00" in note  # short_date since 2026-10-31
+    assert note is not None and "Dec 31, 2026" in note and "$1.50" in note  # short_date since 2026-10-31
 
 
 def test_result_page_links_to_a_prefilled_comparison(client):
@@ -158,7 +160,8 @@ def test_context_fit_matches_the_engine_ranking_exactly(models):
     for entry in (*recommendation.alternatives, *recommendation.outranked):
         expected[entry.model.id] = entry.rank
 
-    selected = _by_id(models, ARGON, HAIKU, LUNA)
+    # Carbon replaced Argon on 2026-12-03: a deprecated model is not ranked.
+    selected = _by_id(models, CARBON, HAIKU, LUNA)
     fit = context_fit(selected, models, context)
 
     assert fit["total"] == recommendation.total_qualifying
@@ -170,7 +173,7 @@ def test_context_fit_flags_the_winner_and_an_over_budget_model(models):
     context = _context(budget=BudgetLevel.LOW, priorities=(Priority.COST,), language="es")
     winner = explain(context, evaluate(context, models)).recommended
 
-    fit = context_fit(_by_id(models, winner.id, ARGON), models, context)
+    fit = context_fit(_by_id(models, winner.id, CARBON), models, context)
 
     assert fit["winner"].id == winner.id
     assert fit["cells"][0]["tone"] == "good" and "Best match" in fit["cells"][0]["text"]
@@ -185,7 +188,7 @@ def test_context_fit_excludes_a_deprecated_model_and_names_its_successor(models)
 
     assert fit["cells"][0]["text"] == "Excluded"
     assert fit["cells"][0]["reasons"] == (
-        "deprecated by its provider (shuts down 2026-12-11; replacement: gpt-5-6-luna)",
+        "deprecated by its provider (shuts down 2026-12-11; replacement: gpt-6-luna)",
     )
     assert fit["cells"][1]["text"].startswith("#")
 
