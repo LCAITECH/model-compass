@@ -2579,3 +2579,48 @@ the same plans. A sweep of 432 contexts against `main` before this
 change: 16 winners change, all from `gpt-5-6-sol` to `gpt-6-1-sol` under
 a high budget; GPT-5.6 Sol keeps its 12 wins under a very high budget. 362
 pass on 3.11 and 3.13.
+
+## Iteration #50
+
+**Observation**
+OpenAI shuts down `gpt-5`, `gpt-5-mini` and `gpt-5-nano` (and their
+dated snapshots `-2025-08-07`) on 2026-12-11. Its deprecations page,
+read as raw HTML on 2026-12-06
+(https://developers.openai.com/api/docs/deprecations), lists all three
+as Deprecated with that shutdown date; the replacements it names
+(`gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`) are those recorded in
+Iteration #49. No other entry names any of the three as its
+`replacement`, so the loader keeps passing without them.
+
+Removing them broke 18 test functions, almost all because the
+comparator's tests used `gpt-5-nano` as their example of a deprecated
+model with a successor, and other tests used `gpt-5-mini` or `gpt-5` as
+a convenient real model.
+
+**Current decision**
+Iteration #28 as written: on 2026-12-11 the three YAML files and their
+three direct-API routes leave the dataset, and their model notes stay
+with a dated line. The comparator's deprecated-model example moves to
+`mistral-large-3` (shutdown 2027-04-30, replacement `mistral-large-4`),
+the latest dated shutdown in the catalog, so those checks outlive the
+next removals (Argon on 2026-12-15, GPT-4o on 2027-01-14, Opus 4.5 on
+2027-01-22). The examples that were only a convenient real model move to
+active ones: `gpt-6-1-terra` for the advisor's empty-state check and for
+the claim that a newer, cheaper model dominates `gpt-4o` (it matches or
+beats it on all four quality dimensions at less than half the blended
+price, which `gpt-6-luna` does not, being `low` on creative writing).
+
+Prepared on 2026-12-06 on branch `catalog/retire-gpt-5-2026-12-11`, to be
+landed on `main` on the shutdown date: before that, the models are still
+served.
+
+**Status**
+Closed on the branch. 44 models (6 deprecated, 1 restricted, 37 active),
+110 routes, 11 plans. Tests re-derived from engine and app runs: counts
+(44 models, 110 routes, 44 with a direct-API route), the deprecated set,
+the Korean cost-first exclusions, the retiring list (`gemini-4-argon`
+leads at 62 days from the pinned date), the "6 models deprecated" copy,
+the graph's dated mark, and the comparator checks above. Three
+parametrized loader cases went with the models. A sweep of 432 engine
+contexts against `main` gave the same winner and alternatives in every
+one: the three were deprecated, so they never qualified. 359 pass.

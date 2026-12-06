@@ -15,7 +15,10 @@ from tests.conftest import ACCESS_ROUTES_DIR
 ARGON = "gemini-4-argon"
 CARBON = "gemini-4-carbon"
 HAIKU = "claude-haiku-5-5"
-NANO = "gpt-5-nano"
+# The catalog's latest dated deprecation (shutdown 2027-04-30, replacement
+# mistral-large-4), so the checks below outlive the next removals. Was
+# gpt-5-nano until it shut down on 2026-12-11 (Iteration #50).
+LARGE3 = "mistral-large-3"
 LUNA = "gpt-6-luna"
 
 
@@ -76,29 +79,29 @@ def test_parse_selection_dedupes_keeps_order_and_caps(models):
 
 
 def test_best_marks_the_lowest_price_only_when_prices_differ(models, access_routes):
-    sections = build_comparison(_by_id(models, ARGON, NANO), access_routes)
+    sections = build_comparison(_by_id(models, CARBON, LARGE3), access_routes)
 
     inputs = _row(sections, "Input")["cells"]
 
-    assert [cell["best"] for cell in inputs] == [False, True]  # gpt-5-nano is cheaper than Argon
+    assert [cell["best"] for cell in inputs] == [False, True]  # mistral-large-3 is cheaper than Carbon
 
 
 def test_lifecycle_rows_show_status_shutdown_and_successor(models, access_routes):
-    selected = _by_id(models, NANO, "gemini-3.1-flash-lite", HAIKU)
+    selected = _by_id(models, LARGE3, "gemini-3.1-flash-lite", HAIKU)
     sections = build_comparison(selected, access_routes, all_models=models, today=date(2026, 10, 14))
 
-    nano, flash_lite, haiku = _row(sections, "Status")["cells"]
-    assert (nano["text"], nano["tone"]) == ("Deprecated", "bad")
+    large3, flash_lite, haiku = _row(sections, "Status")["cells"]
+    assert (large3["text"], large3["tone"]) == ("Deprecated", "bad")
     assert (flash_lite["text"], flash_lite["tone"]) == ("Active", "caution")
     assert (haiku["text"], haiku["tone"]) == ("Active", None)
 
-    nano, flash_lite, haiku = _row(sections, "Shutdown")["cells"]
-    assert (nano["text"], nano["note"]) == ("Dec 11, 2026", "in 58 days")
+    large3, flash_lite, haiku = _row(sections, "Shutdown")["cells"]
+    assert (large3["text"], large3["note"]) == ("Apr 30, 2027", "in 198 days")
     assert (flash_lite["text"], flash_lite["note"]) == ("May 7, 2027", "in 205 days")
     assert haiku["text"] == "None announced"
 
-    nano, flash_lite, haiku = _row(sections, "Replacement")["cells"]
-    assert nano["text"] == "GPT-6 Luna"  # OpenAI's pick since 2026-12-03 (Iteration #49)
+    large3, flash_lite, haiku = _row(sections, "Replacement")["cells"]
+    assert large3["text"] == "Mistral Large 4"
     assert flash_lite["text"] == "Gemini 3.5 Flash-Lite"
     assert (haiku["text"], haiku["action"]) == ("None named", None)
 
@@ -182,13 +185,13 @@ def test_context_fit_flags_the_winner_and_an_over_budget_model(models):
 
 
 def test_context_fit_excludes_a_deprecated_model_and_names_its_successor(models):
-    # gpt-5-nano fits this context on language and budget; it is
-    # excluded only because OpenAI deprecated it (lifecycle.status).
-    fit = context_fit(_by_id(models, NANO, HAIKU), models, _context())
+    # mistral-large-3 fits this context on language and budget; it is
+    # excluded only because Mistral deprecated it (lifecycle.status).
+    fit = context_fit(_by_id(models, LARGE3, HAIKU), models, _context())
 
     assert fit["cells"][0]["text"] == "Excluded"
     assert fit["cells"][0]["reasons"] == (
-        "deprecated by its provider (shuts down 2026-12-11; replacement: gpt-6-luna)",
+        "deprecated by its provider (shuts down 2027-04-30; replacement: mistral-large-4)",
     )
     assert fit["cells"][1]["text"].startswith("#")
 

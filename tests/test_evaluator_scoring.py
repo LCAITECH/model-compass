@@ -211,17 +211,18 @@ def test_gpt_4o_is_dominated_by_a_newer_cheaper_model(models):
     # PoC for "legacy models, no schema change": gpt-4o was added
     # specifically to test whether the engine can surface "this is
     # outdated, consider migrating" from real data alone, with no
-    # `legacy` field anywhere in SCHEMA.md. It can: gpt-5-mini costs
-    # less than a fifth of gpt-4o's blended price while matching or
-    # beating it on every quality dimension this schema tracks. No
+    # `legacy` field anywhere in SCHEMA.md. It can: gpt-6-1-terra costs
+    # less than half of gpt-4o's blended price while matching or beating
+    # it on every quality dimension this schema tracks (gpt-5-mini made
+    # the same point until it shut down on 2026-12-11, Iteration #50). No
     # special-casing was needed to make that comparison possible -- it
     # falls out of rating gpt-4o honestly against today's landscape
     # (see Docs/models/gpt-4o.md for the reasoning behind each rating).
     gpt_4o = next(m for m in models if m.id == "gpt-4o")
-    gpt_5_mini = next(m for m in models if m.id == "gpt-5-mini")
+    newer = next(m for m in models if m.id == "gpt-6-1-terra")
 
-    assert gpt_5_mini.cost.blended < gpt_4o.cost.blended
-    assert gpt_5_mini.quality.reasoning.ordinal >= gpt_4o.quality.reasoning.ordinal
-    assert gpt_5_mini.quality.coding.ordinal >= gpt_4o.quality.coding.ordinal
-    assert gpt_5_mini.quality.creative_writing.ordinal >= gpt_4o.quality.creative_writing.ordinal
-    assert gpt_5_mini.quality.instruction_following.ordinal >= gpt_4o.quality.instruction_following.ordinal
+    assert newer.cost.blended < gpt_4o.cost.blended
+    assert newer.quality.reasoning.ordinal >= gpt_4o.quality.reasoning.ordinal
+    assert newer.quality.coding.ordinal >= gpt_4o.quality.coding.ordinal
+    assert newer.quality.creative_writing.ordinal >= gpt_4o.quality.creative_writing.ordinal
+    assert newer.quality.instruction_following.ordinal >= gpt_4o.quality.instruction_following.ordinal

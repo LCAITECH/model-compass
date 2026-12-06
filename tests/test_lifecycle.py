@@ -144,7 +144,8 @@ def test_the_real_dataset_marks_exactly_the_provider_deprecated_models(models):
     # Flash added 2026-11-03 (Iteration #41); Claude Opus 4.5 added
     # 2026-11-24 (Iteration #47); Claude Sonnet 4.5 removed on its shutdown
     # date, 2026-11-30 (Iteration #48); Gemini 2.5 Pro and 2.5 Flash removed
-    # on theirs, 2026-12-01, and Gemini 4 Argon added 2026-12-03 (Iteration #49).
+    # on theirs, 2026-12-01, and Gemini 4 Argon added 2026-12-03 (Iteration #49);
+    # GPT-5, GPT-5 Mini and GPT-5 Nano removed on 2026-12-11 (Iteration #50).
     deprecated = {m.id for m in models if m.lifecycle.deprecated}
 
     assert deprecated == {
@@ -153,9 +154,6 @@ def test_the_real_dataset_marks_exactly_the_provider_deprecated_models(models):
         "gemini-4-argon",
         "gemini-3.7-flash",
         "gpt-4o",
-        "gpt-5",
-        "gpt-5-mini",
-        "gpt-5-nano",
         "mistral-large-3",
     }
 

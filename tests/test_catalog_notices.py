@@ -84,8 +84,9 @@ def test_retiring_lists_dated_shutdowns_first_then_routed_ones(models):
     # dataset. 2026-12-01: so did gemini-2.5-flash and gemini-2.5-pro (48
     # days), and 2026-12-03 gemini-4-argon is deprecated with a shutdown on
     # 2026-12-15 (62 days), so the GPT-5 snapshots lead (Iteration #49).
+    # 2026-12-11: the GPT-5 snapshots (58 days) shut down and left the
+    # dataset, so gemini-4-argon leads (Iteration #50).
     assert [r.model.id for r in retiring] == [
-        "gpt-5", "gpt-5-mini", "gpt-5-nano",  # 58 days
         "gemini-4-argon",  # 62 days
         "gpt-4o",  # 92 days
         "claude-opus-4-5",  # 100 days
@@ -93,10 +94,9 @@ def test_retiring_lists_dated_shutdowns_first_then_routed_ones(models):
         "gemini-3.1-flash-lite",  # 205 days, active
         "gemini-3.5-flash", "gemini-3.7-flash",  # no date
     ]
-    # gpt-5's successor, gpt-6.2-sol, is not in the dataset, so it names none.
-    assert retiring[0].days_left == 58 and retiring[0].replacement is None
-    assert retiring[1].replacement.name == "GPT-6.1 Terra"
-    assert not retiring[7].deprecated
+    assert retiring[0].days_left == 62 and retiring[0].replacement.name == "Gemini 4 Carbon"
+    assert retiring[1].replacement.name == "GPT-6 Luna"
+    assert not retiring[4].deprecated
 
 
 def test_catalog_lists_new_releases_and_promos_soonest_first(models):
@@ -146,13 +146,15 @@ def test_result_page_dock_explains_the_winners_introductory_price(client, pinned
     # 2026-11-24: claude-opus-4-5 is deprecated too (10 before, 11 now).
     # 2026-11-30: claude-sonnet-4-5 shut down and left the dataset (10).
     # 2026-12-01..03: gemini-2.5-pro and -flash left, gemini-4-argon is deprecated (9).
-    assert "9 models deprecated by their providers" in html
+    # 2026-12-11: gpt-5, gpt-5-mini and gpt-5-nano left (6).
+    assert "6 models deprecated by their providers" in html
     assert 'data-promo="Dec 31, 2026"' in html
 
 
 def test_compare_header_carries_the_badges(client, pinned_today):
     # Was gemini-4-argon (new and on a promo) until Iteration #49.
-    html = client.get("/compare?m=muse-wonder-1.0&m=gemini-3.8-flash&m=gpt-5-nano").text
+    # gpt-5-nano was the deprecated model here until 2026-12-11 (Iteration #50).
+    html = client.get("/compare?m=muse-wonder-1.0&m=gemini-3.8-flash&m=mistral-large-3").text
 
     assert "mc-badge-new" in html and "mc-badge-promo" in html
     assert "mc-badge-retiring is-deprecated" in html

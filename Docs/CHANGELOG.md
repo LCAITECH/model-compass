@@ -19,6 +19,16 @@ public release to version against.
 
 ---
 
+## 2026-12-11 — GPT-5, GPT-5 Mini and GPT-5 Nano leave the catalog
+
+**Dataset, docs and tests. No change to the engine or the schema.**
+
+- **What changed at OpenAI.** GPT-5, GPT-5 Mini and GPT-5 Nano shut down on 11 December 2026, as announced on 11 June 2026. OpenAI recommends GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna instead; the last two are in this catalog. Source: https://developers.openai.com/api/docs/deprecations (checked 2026-12-06).
+- **What changes here.** The three entries and their API routes are removed on that date, as the catalog's rule for shut-down models says. All three were already deprecated, so none was recommended any more and no result changes: the same winners and alternatives in 432 engine scenarios run with and without them.
+- **Tests:** 359 pass (three per-model tests went with the entries). The comparator's tests now use Mistral Large 3, which retires on 30 April 2027, as their example of a deprecated model with a successor, so the next retirements do not move them again.
+
+---
+
 ## 2026-12-06 — Gemini 2.5 Pro and Flash leave, three introductory prices end, Gemini 4 Argon is deprecated
 
 **Dataset, access routes, docs and tests. No change to the engine or the schema.**

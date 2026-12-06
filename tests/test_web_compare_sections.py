@@ -22,8 +22,11 @@ ARGON = "gemini-4-argon"  # released 2026-10-13; deprecated 2026-12-03, shutdown
 WONDER = "muse-wonder-1.0"  # released 2026-10-12
 FLASH = "gemini-3.8-flash"  # introductory price through 2026-12-31
 HYDROGEN = "gemini-4-hydrogen"  # Gemini app and Antigravity on the same four plans
+CARBON = "gemini-4-carbon"  # active, no dated change announced
 HAIKU = "claude-haiku-5-5"
-NANO = "gpt-5-nano"  # deprecated, replacement gpt-6-luna (since 2026-12-03)
+# Latest dated deprecation (2027-04-30, replacement mistral-large-4); was
+# gpt-5-nano until it shut down on 2026-12-11 (Iteration #50).
+LARGE3 = "mistral-large-3"
 FABLE = "claude-fable-5-1"  # Claude subscription route on Max only
 
 
@@ -61,38 +64,38 @@ def _context():
 
 
 def test_a_recent_release_is_marked_new_and_an_intro_price_counts_down(models, access_routes):
-    sections = _build(models, access_routes, WONDER, FLASH, NANO)
+    sections = _build(models, access_routes, WONDER, FLASH, LARGE3)
 
-    wonder, flash, nano = _row(sections, "Released")["cells"]
+    wonder, flash, large3 = _row(sections, "Released")["cells"]
     assert (wonder["text"], wonder["tone"], wonder["note"]) == ("Oct 12, 2026", "new", "New: 2 days ago")
     assert (flash["text"], flash["tone"]) == ("Sep 2, 2026", None)
-    assert (nano["text"], nano["tone"]) == ("Aug 7, 2025", None)
+    assert (large3["text"], large3["tone"]) == ("Dec 2, 2025", None)
 
-    wonder, flash, nano = _row(sections, "Price change")["cells"]
+    wonder, flash, large3 = _row(sections, "Price change")["cells"]
     assert wonder["text"] == "None scheduled"
     assert flash["text"] == "Intro price until Dec 31, 2026"
     assert flash["note"] == "78 days left; then $1.50 / $7.50 from Jan 1, 2027"
-    assert nano["text"] == "None scheduled"
+    assert large3["text"] == "None scheduled"
 
 
 def test_swap_in_replaces_the_deprecated_model_and_keeps_the_context(models, access_routes):
     form = {"language": "en", "budget": "high", "priority_1": "coding", "monthly_budget_usd": "20"}
 
-    sections = _build(models, access_routes, NANO, HAIKU, form=form)
+    sections = _build(models, access_routes, LARGE3, HAIKU, form=form)
 
     action = _row(sections, "Replacement")["cells"][0]["action"]
     assert action["label"] == "Swap in"
     assert action["href"] == (
-        "/compare?m=gpt-6-luna&m=claude-haiku-5-5&language=en&budget=high&priority_1=coding&monthly_budget_usd=20"
+        "/compare?m=mistral-large-4&m=claude-haiku-5-5&language=en&budget=high&priority_1=coding&monthly_budget_usd=20"
     )
 
 
 def test_no_swap_when_the_successor_is_already_selected(models, access_routes):
-    sections = _build(models, access_routes, NANO, "gpt-6-luna")
+    sections = _build(models, access_routes, LARGE3, "mistral-large-4")
 
-    nano = _row(sections, "Replacement")["cells"][0]
-    assert nano["action"] is None
-    assert nano["note"] == "Already in this comparison"
+    large3 = _row(sections, "Replacement")["cells"][0]
+    assert large3["action"] is None
+    assert large3["note"] == "Already in this comparison"
 
 
 def test_monthly_amount_section_shows_both_bounds_and_the_price_to_come(models, access_routes):
@@ -178,19 +181,19 @@ def test_selection_links_remove_one_model_and_offer_the_engines_winner(models):
 
 
 def test_context_fit_places_every_catalog_model_on_one_ring(models):
-    selected = _by_id(models, ARGON, NANO)
+    selected = _by_id(models, CARBON, LARGE3)
 
     fit = context_fit(selected, models, _context())
 
     placed = [model.id for ring in fit["rings"].values() for model in ring]
     assert sorted(placed) == sorted(model.id for model in models)
     assert len(fit["rings"]["center"]) == 1
-    nano = fit["cells"][1]
-    assert (nano["ring"], nano["category"], nano["rank"]) == ("ex", "Excluded", None)
+    large3 = fit["cells"][1]
+    assert (large3["ring"], large3["category"], large3["rank"]) == ("ex", "Excluded", None)
 
 
 def test_orbit_lights_exactly_the_selected_models(models):
-    selected = _by_id(models, ARGON, NANO, HAIKU)
+    selected = _by_id(models, CARBON, LARGE3, HAIKU)
     fit = context_fit(selected, models, _context())
 
     drawing = orbit(fit, selected)
@@ -198,8 +201,8 @@ def test_orbit_lights_exactly_the_selected_models(models):
     assert len(drawing["nodes"]) == len(models)
     lit = {node["name"]: node for node in drawing["nodes"] if node["series"]}
     assert set(lit) == {model.name for model in selected}
-    assert lit["GPT-5 Nano"]["mark"] == "×"
-    assert [entry["model"].id for entry in podium(fit, selected)][-1] == NANO  # excluded last
+    assert lit["Mistral Large 3"]["mark"] == "×"
+    assert [entry["model"].id for entry in podium(fit, selected)][-1] == LARGE3  # excluded last
 
 
 def test_constellation_vertices_sit_on_the_fixed_rings(models):

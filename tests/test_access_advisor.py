@@ -138,11 +138,12 @@ def test_summary_shows_neutral_count_with_two_eligible_routes_neither_uniquely_d
 
 
 def test_no_routes_for_a_model_returns_explicit_empty_state():
-    # Every real model now has at least one route (26/26 coverage), so
-    # exclude gpt-5-mini's own routes from the catalog handed to the
-    # advisor -- still proves the empty-state path with real route data
-    # for other models present, not just an empty list.
-    model = MODELS["gpt-5-mini"]
+    # Every real model now has at least one route, so exclude
+    # gpt-6-1-terra's own routes from the catalog handed to the advisor --
+    # still proves the empty-state path with real route data for other
+    # models present, not just an empty list. (Was gpt-5-mini until it
+    # shut down on 2026-12-11, Iteration #50.)
+    model = MODELS["gpt-6-1-terra"]
     other_routes = [route for route in ROUTES if route.model_id != model.id]
     recommendation = recommend_access(model, _context(), other_routes)
 

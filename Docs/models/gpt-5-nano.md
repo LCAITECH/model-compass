@@ -1,6 +1,6 @@
 # GPT-5 Nano
 
-Dataset entry: [`dataset/models/gpt-5-nano.yaml`](../../dataset/models/gpt-5-nano.yaml)
+Dataset entry: removed on its shutdown date, 2026-12-11 (Iteration #50). The last version of `dataset/models/gpt-5-nano.yaml` and its access route is at commit `9a5aeac`.
 Last verified: 2026-08-07 (objective fields); lifecycle updated 2026-12-03
 
 See [README.md](README.md) for what this document is (and isn't) and
@@ -23,6 +23,8 @@ Source: [OpenAI deprecations](https://developers.openai.com/api/docs/deprecation
 **2026-10-14, `lifecycle` block (Iteration #28):** the policy above is decided. The YAML now records `status: deprecated`, `shutdown_date: "2026-12-11"`, `replacement: gpt-5-6-luna`, re-checked on OpenAI's deprecations page the same day. The Decision Engine never recommends a `deprecated` model; this one is listed among the exclusions with its date and successor. The YAML and its access routes are removed on the shutdown date (`tests/test_catalog_dates.py` fails from that day).
 
 **2026-12-03, recommended replacement.** OpenAI's deprecations page, re-read 2026-12-03, still lists `gpt-5-nano` and `gpt-5-nano-2025-08-07` as Deprecated, shutdown 11 December 2026, but the recommended replacement is now `gpt-6-luna`, already in this catalog. The YAML `replacement` is `gpt-6-luna`. The previous value was `gpt-5-6-luna`.
+
+**2026-12-11, shut down and removed from the dataset (Iteration #50):** OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations), read as raw HTML on 2026-12-06, lists `gpt-5-nano` and `gpt-5-nano-2025-08-07` as Deprecated with shutdown date Dec 11, 2026. The YAML and its direct-API route leave the dataset on that date (Iteration #28); this note stays as the model's history.
 
 
 ## Identity

@@ -96,27 +96,25 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
     assert [alt.model.id for alt in recommendation.alternatives] == ["qwen3.8-flash", "qwen3.7-plus", "mistral-large-4"]
     # 2026-11-20: gemini-4-hydrogen joins the excluded (curated Gemini list, no "ko").
     # 2026-11-30 and 2026-12-01: claude-sonnet-4-5, gemini-2.5-pro and
-    # gemini-2.5-flash shut down and left the dataset (Iterations #48 and #49).
+    # gemini-2.5-flash shut down and left the dataset (Iterations #48 and #49);
+    # 2026-12-11: so did gpt-5, gpt-5-mini and gpt-5-nano (Iteration #50).
     assert {excl.model.id for excl in recommendation.excluded} == {
         "gemini-4-hydrogen",
         "mistral-large-3",
         "gemini-2.5-flash-lite",
         "gemini-3.1-flash-lite",
         "gemini-3.5-flash",
-        "gpt-5-mini",
         "gpt-5-6-sol",
         "gpt-5-6-terra",
         "gpt-5-6-luna",
         "claude-sonnet-5",
         "deepseek-v4-flash",
         "deepseek-v4-pro",
-        "gpt-5",
         "claude-opus-5",
         "claude-opus-5-5",
         "claude-sonnet-5-5",
         "claude-opus-4-5",
         "gpt-4o",
-        "gpt-5-nano",
         "claude-haiku-4-5",
         "claude-haiku-5-5",
         "gemini-3.6-flash",
