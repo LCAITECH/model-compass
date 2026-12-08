@@ -63,6 +63,19 @@ SUBSCRIPTIONS_DIR = BASE_DIR.parent.parent / "dataset" / "subscriptions"
 
 app = FastAPI(title="Model Compass")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
+
+@app.middleware("http")
+async def revalidate_static_files(request: Request, call_next):
+    # Static URLs carry no version, so without this a returning visitor can
+    # run last deploy's JS/CSS against new HTML. "no-cache" still caches,
+    # but asks first; an unchanged file costs a 304.
+    response = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 templates.env.filters["language_name"] = language_name
 templates.env.filters["requirement_label"] = requirement_label

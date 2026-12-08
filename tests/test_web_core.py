@@ -78,3 +78,13 @@ def test_recommend_rejects_a_missing_priority(client):
 
     assert response.status_code == 422
     assert "Choose at least one priority" in response.text
+
+
+def test_static_files_are_revalidated_before_reuse(client):
+    response = client.get("/static/base.css")
+
+    assert response.headers["cache-control"] == "no-cache"
+    assert response.headers["etag"]
+    again = client.get("/static/base.css", headers={"If-None-Match": response.headers["etag"]})
+    assert again.status_code == 304
+    assert again.headers["cache-control"] == "no-cache"
