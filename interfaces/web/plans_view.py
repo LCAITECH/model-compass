@@ -51,12 +51,16 @@ def _use_mode(form: dict) -> UseMode:
         return UseMode.MANUAL
 
 
+def _tokens_or_free(count: int | None) -> str:
+    return "No per-token charge listed" if count is None else tokens(count)
+
+
 def _capacity(usd: float, model: AIModel) -> dict:
     input_count, output_count = estimated_input_capacity(usd, model), estimated_output_capacity(usd, model)
     input_bar, output_bar = capacity_bar_widths(input_count, output_count)
     capacity = {
-        "input": tokens(input_count),
-        "output": tokens(output_count),
+        "input": _tokens_or_free(input_count),
+        "output": _tokens_or_free(output_count),
         "input_bar": input_bar,
         "output_bar": output_bar,
         "after_promo": None,
@@ -86,8 +90,8 @@ def _option_card(option, comparison, form: dict, plan_names: dict[str, str]) -> 
     if option.credits_usd:
         credits = {
             "amount": dollars(option.credits_usd),
-            "input": tokens(estimated_input_capacity(option.credits_usd, model)),
-            "output": tokens(estimated_output_capacity(option.credits_usd, model)),
+            "input": _tokens_or_free(estimated_input_capacity(option.credits_usd, model)),
+            "output": _tokens_or_free(estimated_output_capacity(option.credits_usd, model)),
             "conditions": plan.api_credits.conditions,
         }
     params = {"model": model.id, "use": form.get("use") or "", "plan": plan.plan_id}

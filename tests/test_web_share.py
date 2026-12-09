@@ -4,8 +4,10 @@ import re
 
 # Cost-first at a low budget: Qwen3.7-Flash wins since 2026-10-27 (it was Claude Haiku 5.5). The
 # tests only compare the winner across the form, the link and the share URL, so the name just has
-# to be the real one.
-CONTEXT = {"use_case": "Customer support bot", "language": "en", "budget": "low", "priority_1": "cost"}
+# to be the real one. Japanese since 2026-12-09 (Iteration #51): in English muse-ember-1.1, free
+# through 2026-12-15, wins cost-first, and the winner would change again on 2026-12-16; Muse Ember
+# has no Japanese in its curated list, so this context does not depend on that date.
+CONTEXT = {"use_case": "Customer support bot", "language": "ja", "budget": "low", "priority_1": "cost"}
 
 
 def _winner(html):

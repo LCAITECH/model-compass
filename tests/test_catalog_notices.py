@@ -107,7 +107,8 @@ def test_catalog_lists_new_releases_and_promos_soonest_first(models):
     assert [n.model.id for n in notices.new][:3] == ["muse-wonder-1.0", "claude-haiku-5-5", "mistral-large-4"]
     # 2026-12-01: the introductory prices of gpt-5-6-sol, gemini-4-argon and
     # gemini-4-carbon ended (Iteration #49); the Gemini Flash ones run to 2026-12-31.
-    assert [p.model.id for p in notices.promos] == ["gemini-3.6-flash", "gemini-3.8-flash"]
+    # muse-ember-1.1 is free until 2026-12-15 (Iteration #51), so it ends first.
+    assert [p.model.id for p in notices.promos] == ["muse-ember-1.1", "gemini-3.6-flash", "gemini-3.8-flash"]
 
 
 def test_nothing_is_retiring_after_its_shutdown_date(make_model):

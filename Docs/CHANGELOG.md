@@ -19,6 +19,18 @@ public release to version against.
 
 ---
 
+## 2026-12-09 — Qwen4-35B-A3B and Muse Ember 1.1 join, and a free price no longer breaks the budget calculator
+
+**Dataset, access routes, docs, tests and one fix in the web interface. No change to the engine or the schema.**
+
+- **Qwen4-35B-A3B joins** (Alibaba Cloud, released 2026-12-04): $0.06 / $0.36 per million tokens at the International scope, 1,000,000-token context, 128K output, text, image and video in. Alibaba calls it "the open-source version of the flagship Tongyi Qianwen series" but names no license, so the catalog records `open-weights`, the value it uses for its other open models, instead of `open-source`. Ratings, accepted by the owner: reasoning, coding and instruction following high, creative writing medium, the same as Qwen3.8-Flash. Source: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b.
+- **Muse Ember 1.1 joins** (Meta, released 2026-12-08): free on the Model API until 11:59 pm Pacific on 2026-12-15, then $0.07 / $0.35 per million tokens at any context length (Muse Ember 1.0 is $0.10 / $0.50 and charges more above 200K tokens). 1,048,576-token context, 524,288 output, text, image, video, audio and PDF in. Meta says it improves agentic tasks, coding subtasks and document and image understanding over 1.0 and "costs less per token", but also sends hard single-shot coding to Muse Spark, so the owner kept all four ratings at 1.0's medium. Sources: https://dev.meta.ai/docs/muse-ember and https://dev.meta.ai/docs/pricing-rate-limits.
+- **Effect on recommendations,** measured over 1,872 contexts (every language, budget band and one or two priorities): the winner changes in 255 of them, 190 once Muse Ember 1.1's introductory price ends. Muse Ember 1.1 is the cheapest model until 15 December and wins cost-first contexts in the languages it covers; Qwen4-35B-A3B takes over many of the contexts that Claude Haiku 5.5 won with cost as a priority. Muse Ember 1.0 now loses to its successor on price in 45 of them, which is the engine's own way of telling someone to move up.
+- **Fixed: a model priced at $0 crashed the result page** when a monthly budget in dollars was entered (a division by zero in the token-capacity calculation, an HTTP 500). No catalog entry had a $0 price until this one. The capacity now reads "no per-token charge" and the bars, savings figures and plan cards handle it the way the comparison page already did.
+- **The date alarm** (`tests/test_catalog_dates.py`) will go red on 2026-12-16 for Muse Ember 1.1's price; the dataset then takes its post-promotion price. Tests that assert today's cost-first winners (listed in Iteration #51) change on that date; the web and what-if ones now run in Japanese, where Muse Ember is not offered, so they do not.
+
+---
+
 ## 2026-12-09 — The catalog bot hands in findings, and the public site updates with one command
 
 **Process and tooling. No change to the engine, the catalog or the schema.**

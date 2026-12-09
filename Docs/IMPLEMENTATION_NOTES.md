@@ -2612,3 +2612,60 @@ Open until the first branch with the new format arrives. `bot/catalog-2026-12-01
 (Qwen4-35B-A3B and Muse Ember 1.1, not applied yet) predates it and is
 applied as it comes. Deleting the old remote branches is the owner's; they
 are listed in the phase handoff, not touched here.
+
+## Iteration #51
+
+**Observation**
+The last two commits of `bot/catalog-2026-12-01` admit Qwen4-35B-A3B
+(2026-12-04) and Muse Ember 1.1 (2026-12-09). The rest of that branch was
+already on `main` (Iterations #48 and #49). Both entries' objective values
+match the providers' own pages, re-read in the browser pane on 2026-12-09
+(Alibaba Model Studio: model page and model-release notes; Meta Model API:
+Muse Ember and pricing pages). Three points were the owner's: the license of
+Qwen4-35B-A3B, its ratings, and Muse Ember 1.1's ratings.
+
+Applying Muse Ember 1.1 exposed a latent bug, not a data problem: a model
+priced at $0 (free launch window, until 2026-12-15) made the result page
+return HTTP 500 when a monthly budget in dollars was typed, because
+`estimated_input_capacity` and `estimated_output_capacity` divided the
+budget by the price. The comparison page and `price_ratio` already treated
+a $0 price as "nothing to state"; the result, savings and plans code did not.
+No catalog entry had been free before.
+
+**Current decision**
+- Qwen4-35B-A3B: `license: open-weights`, the catalog's value for its other
+  open models (DeepSeek, Mistral). The bot's `open-source` came from
+  Alibaba's wording; no page names a license. Ratings as proposed (high,
+  high, medium, high), equal to `qwen3.8-flash`. No self-hosted route, per
+  `CATALOG_BOT.md`'s open-weights item.
+- Muse Ember 1.1: all four ratings stay at Muse Ember 1.0's `medium`. Meta
+  says 1.1 improves agentic tasks, coding subtasks and document and image
+  understanding, but calls Muse Ember "the efficient execution model" and
+  sends hard single-shot coding to Muse Spark. At `high` it would tie
+  `muse-spark-1.3` on reasoning and coding at a fraction of its price. The
+  price is stored as the current one, $0.00 with `effective_until:
+  "2026-12-15"` and `reverts_to` $0.07 / $0.35, as for the Gemini
+  introductory prices.
+- The capacity functions return `None` for a $0 price; every caller handles it
+  (result page hides the capacity block, the savings figure leaves the cheaper
+  model's capacity out, the plans page prints "No per-token charge listed" as
+  the comparison page does).
+- 18 failing tests re-derived from engine and app runs; none was weakened.
+  Counts: 49 models (39 active, 9 deprecated, 1 restricted), 115 routes, 49
+  with a direct-API route, 11 plans. The winner changes in 255 of 1,872
+  contexts (every language, budget band, one or two priorities); 190 once Muse
+  Ember 1.1's price reverts. Tests that name a cost-first winner now name
+  `muse-ember-1.1` and flip back to `qwen3.7-flash` on 2026-12-16:
+  `test_evaluator_scoring.py::test_cost_priority_picks_the_cheapest_qualifying_model`,
+  `test_explainer_reasons.py::test_cost_priority_explains_the_cheapest_model_and_its_weaknesses`,
+  and in `test_explainer_alternatives_outranked.py` the standout-reasons,
+  total-qualifying and outranked tests, plus the promos list in
+  `test_catalog_notices.py`. The web and what-if tests (share link, tie-break
+  sentence, price multiple, headlines, neighbors) run in Japanese, where Muse
+  Ember is not offered, so they do not depend on that date.
+
+**Status**
+Closed for the two models. On 2026-12-16 `test_catalog_dates.py` fails for
+`muse-ember-1.1`: set `cost.*` to `cost.reverts_to`, drop `effective_until` and
+`reverts_to`, and re-derive the tests named above. Not tried: Python 3.11
+(the environment's `python` has FastAPI below the `pyproject` floor).

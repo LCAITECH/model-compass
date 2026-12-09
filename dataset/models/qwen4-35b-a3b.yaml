@@ -1,0 +1,96 @@
+id: qwen4-35b-a3b
+name: Qwen4-35B-A3B
+provider: Alibaba Cloud
+version: "4"
+# Alibaba's model page and release note call it "the open-source version of
+# the flagship Tongyi Qianwen series". The specific license agreement is not
+# named on the model page, the pricing page, or Model Studio's open-source
+# terms table (https://www.alibabacloud.com/help/en/model-studio/open-source-model-terms,
+# updated 2026-12-01, read 2026-12-04). No self-hosted route is added
+# (CATALOG_BOT.md, Owner work in progress: self-hosted open-weights models).
+# Sources: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+# and https://www.alibabacloud.com/help/en/model-studio/newly-released-models
+# (checked 2026-12-04).
+# Owner decision 2026-12-09: stored as `open-weights`, the catalog's value for
+# open models (DeepSeek, Mistral). `open-source` would state a license that no
+# page names.
+license: open-weights
+
+# Model page, Model Capabilities: Input Modality "Text, Image, Video";
+# Output Modality "Text"; Function Calling "Supported"; Structured output
+# "Supported". Sources: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+# (checked 2026-12-04).
+capabilities:
+  vision: true
+  audio: false
+  image_generation: false
+  tool_calling: true
+  structured_output: true
+  json_mode: true
+
+# Editorial (bot's judgment, 2026-12-04, accepted by the owner 2026-12-09);
+# reasoning in Docs/models/qwen4-35b-a3b.md.
+quality:
+  reasoning: high
+  coding: high
+  creative_writing: medium
+  instruction_following: high
+
+# Curated Qwen language set (same list as qwen3.8-max; Alibaba publishes no
+# per-model list).
+languages: [en, zh, es, fr, de, ja, ko, ar, ru, pt]
+language_quality:
+  en: very_high
+  zh: very_high
+  es: high
+  fr: high
+  de: high
+  ja: medium
+  ko: medium
+  ar: medium
+  ru: medium
+  pt: high
+
+# Context window is published as "1,000,000". Max output is published only
+# as "128K" (non-thinking) and "256K" (thinking), not as an integer; the
+# thinking figures are recorded in Docs/models/qwen4-35b-a3b.md. 128,000
+# follows the same table's 1,000,000 scale (K = 1,000), not 131,072.
+# Source: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+# (checked 2026-12-04).
+operational:
+  context_window: 1000000
+  max_output: 128000
+
+# International (Singapore) scope pricing, USD -- Alibaba Cloud Model
+# Studio prices per-region (other regional scopes are cheaper but are
+# not the International tab this catalog uses). Single published tier:
+# 0<Token≤1M. Source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# and https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+# (checked 2026-12-04): International "$0.06" / "$0.36". Cache (no schema
+# field): input/explicit hit $0.003, explicit create 5m $0.075, 1h $0.12.
+# Global and other listed regions: $0.057 / $0.339. Batch is half price
+# and, on the model page, "available only in Beijing".
+cost:
+  input_per_million: 0.06
+  output_per_million: 0.36
+
+ecosystem:
+  integration_ease: high
+  maturity: stable
+
+# The Singapore tab lists a 1 million token free quota, valid 90 days from
+# Model Studio activation, model release, or application approval. That is
+# a time-limited new-user quota, not a continuous free tier
+# (CATALOG_BOT.md §3, Iteration #32).
+access:
+  has_free_access: false
+
+# Source: https://www.alibabacloud.com/help/en/model-studio/newly-released-models
+# (checked 2026-12-04): "2026-12-04 / qwen4-35b-a3b / Service deployment
+# scope: International". The model page and pricing page list it as a
+# current (non-preview) model; no shutdown date is published.
+lifecycle:
+  status: active
+  release_date: "2026-12-04"
+  shutdown_date: null
+  replacement: null

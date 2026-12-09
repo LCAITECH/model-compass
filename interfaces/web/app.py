@@ -271,7 +271,11 @@ def _result_response(request: Request, form):
     if recommendation and budget_usd:
         input_capacity = estimated_input_capacity(budget_usd, recommendation.recommended)
         output_capacity = estimated_output_capacity(budget_usd, recommendation.recommended)
-        input_capacity_pct, output_capacity_pct = capacity_bar_widths(input_capacity, output_capacity)
+        if input_capacity is None or output_capacity is None:
+            # A free introductory price has no ceiling to show; the price row says it is free.
+            input_capacity = output_capacity = None
+        else:
+            input_capacity_pct, output_capacity_pct = capacity_bar_widths(input_capacity, output_capacity)
 
     savings = savings_summary(recommendation, candidates, budget_usd, context.priorities[0]) if recommendation else None
 

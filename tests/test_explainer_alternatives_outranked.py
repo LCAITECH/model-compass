@@ -46,11 +46,19 @@ def test_alternatives_get_honest_standout_reasons_or_none(models):
     # 2026-11-10: muse-ember-1.0 ($0.60 blended, medium on every quality
     # dimension) takes the third alternative. It has no standout, so its
     # reasons stay empty. qwen3.8-flash drops to the outranked group.
-    assert recommendation.recommended.id == "qwen3.7-flash"
-    assert set(by_id) == {"claude-haiku-5-5", "gpt-6-luna", "muse-ember-1.0"}
-    assert any("context window" in reason for reason in by_id["gpt-6-luna"].reasons)
+    # 2026-12-09 (Iteration #51): muse-ember-1.1, free until 2026-12-15, wins.
+    # qwen3.7-flash is the first alternative (nothing to stand out on),
+    # then qwen4-35b-a3b and claude-haiku-5-5, both standing out on
+    # instruction following. gpt-6-luna and muse-ember-1.0 drop to outranked.
+    assert recommendation.recommended.id == "muse-ember-1.1"
+    assert [alt.model.id for alt in recommendation.alternatives] == [
+        "qwen3.7-flash",
+        "qwen4-35b-a3b",
+        "claude-haiku-5-5",
+    ]
+    assert by_id["qwen3.7-flash"].reasons == ()
+    assert any("instruction following" in reason for reason in by_id["qwen4-35b-a3b"].reasons)
     assert any("instruction following" in reason for reason in by_id["claude-haiku-5-5"].reasons)
-    assert by_id["muse-ember-1.0"].reasons == ()
 
 
 def test_excluded_models_carry_their_disqualification_reasons(models):
@@ -93,7 +101,9 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
     assert recommendation.recommended.id == "qwen3.7-flash"
     # 2026-11-06: mistral-large-3 is deprecated and no longer an alternative.
     # 2026-11-19: mistral-large-4 qualifies for "ko" and takes the third slot from qwen3.8-max.
-    assert [alt.model.id for alt in recommendation.alternatives] == ["qwen3.8-flash", "qwen3.7-plus", "mistral-large-4"]
+    # 2026-12-09: qwen4-35b-a3b ($0.42 blended, the same curated Qwen list with
+    # "ko") takes the first slot; mistral-large-4 drops out of the top 3.
+    assert [alt.model.id for alt in recommendation.alternatives] == ["qwen4-35b-a3b", "qwen3.8-flash", "qwen3.7-plus"]
     # 2026-11-20: gemini-4-hydrogen joins the excluded (curated Gemini list, no "ko").
     # 2026-11-30 and 2026-12-01: claude-sonnet-4-5, gemini-2.5-pro and
     # gemini-2.5-flash shut down and left the dataset (Iterations #48 and #49).
@@ -140,6 +150,7 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
         "claude-fable-5-2",
         "gemini-4-carbon",
         "muse-ember-1.0",
+        "muse-ember-1.1",  # 2026-12-09: curated Meta list, no "ko"
     }
     # mistral-large-3 supports Korean and is excluded only because it is
     # deprecated (2026-11-06). Every other exclusion in this context is
@@ -195,16 +206,20 @@ def test_total_qualifying_and_alternative_ranks(models):
     # 2026-11-24: claude-opus-4-5 is deprecated and stops qualifying: 34.
     # 2026-12-01..03 (Iteration #49): gpt-5-6-sol is back at $35 blended,
     # over the high tier, and gemini-4-argon is deprecated: 32.
-    assert recommendation.total_qualifying == 32
+    # 2026-12-09 (Iteration #51): qwen4-35b-a3b and muse-ember-1.1 qualify: 34.
+    assert recommendation.total_qualifying == 34
     assert [alt.rank for alt in recommendation.alternatives] == [2, 3, 4]
 
 
 def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
-    # Same context as above (32 qualifying, see
+    # Same context as above (34 qualifying, see
     # test_total_qualifying_and_alternative_ranks). Since 2026-10-27 the
     # winner is qwen3.7-flash and the top-3 alternatives are
     # claude-haiku-5-5, gpt-6-luna and muse-ember-1.0, which leaves
     # qwen3.8-flash as the first model past them (rank 5 of 33).
+    # 2026-12-09 (Iteration #51): muse-ember-1.1 (free until 2026-12-15) wins,
+    # qwen3.7-flash, qwen4-35b-a3b and claude-haiku-5-5 are the alternatives,
+    # and gpt-6-luna is the first model past them (rank 5 of 34).
     # Unlike the winner's trade_offs, its reasons include "Not the
     # cheapest option" even though COST is the prioritized dimension,
     # because there's no positive "reasons" line for it to contradict;
@@ -221,11 +236,11 @@ def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
 
     recommendation = explain(context, candidates)
 
-    assert len(recommendation.outranked) == 28  # 32 - winner - 3 alternatives
-    assert [o.rank for o in recommendation.outranked] == list(range(5, 33))
+    assert len(recommendation.outranked) == 30  # 34 - winner - 3 alternatives
+    assert [o.rank for o in recommendation.outranked] == list(range(5, 35))
 
     first = recommendation.outranked[0]
-    assert first.model.id == "qwen3.8-flash"
+    assert first.model.id == "gpt-6-luna"
     assert any("Not the cheapest" in reason for reason in first.reasons)
 
 

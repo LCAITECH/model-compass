@@ -32,7 +32,14 @@ def test_the_scenario_is_the_same_result_the_normal_page_would_show(client):
 
 
 def test_headline_when_the_winner_changes_and_the_top_reshuffles(client):
-    data = _agent_low(client)
+    # Japanese since 2026-12-09 (Iteration #51): in Spanish muse-ember-1.1, free
+    # through 2026-12-15, is among the alternatives that move up, and the
+    # headline would change again on 2026-12-16.
+    data = _scenario(
+        client,
+        "/recommend?language=ja&budget=high&priority_1=reasoning&priority_2=cost",
+        language="ja", budget="low", priority_1="reasoning", priority_2="cost",
+    ).json()
 
     # 2026-10-27: qwen3.7-flash and gpt-6-1-terra joined the catalog, so 32
     # models qualify at a high budget (was 30) and 9 at a low one (was 8);
@@ -43,12 +50,14 @@ def test_headline_when_the_winner_changes_and_the_top_reshuffles(client):
     # 2026-11-24: claude-opus-4-5 is deprecated and stops qualifying (34).
     # 2026-12-01..03 (Iteration #49): gpt-5-6-sol is back over the high
     # tier and gemini-4-argon is deprecated (32). The top alternatives hold.
+    # 2026-12-09: qwen4-35b-a3b qualifies and wins at a low budget; in Japanese
+    # 30 models qualify at a high budget and 9 at a low one.
     assert data["headline"] == (
-        "Winner: Gemini 3.8 Flash → Claude Haiku 5.5. 9 models qualify instead of 32. "
-        "DeepSeek V4.1 Flash, Qwen3.7-Flash and Qwen3.8-Flash move into the top alternatives. "
+        "Winner: Gemini 3.8 Flash → Qwen4-35B-A3B. 9 models qualify instead of 30. "
+        "Claude Haiku 5.5, Qwen3.7-Flash and Qwen3.8-Flash move into the top alternatives. "
         "DeepSeek V4 Pro, Gemini 4 Hydrogen and Qwen3.8-Max drop out of the top alternatives."
     )
-    assert data["diff"]["qualifying"] == {"from": 32, "to": 9}
+    assert data["diff"]["qualifying"] == {"from": 30, "to": 9}
     assert not data["diff"]["practically_tied"]
 
 
@@ -65,12 +74,17 @@ def test_a_new_winner_that_was_practically_tied_says_so(client):
     # that scenario no longer changes the winner at all, so the practically
     # tied case is now coding first, then creative writing: Qwen3.7-Flash ->
     # Claude Haiku 5.5, found by running the engine over the real dataset.
-    data = _scenario(client, CHEAP_BOT, language="en", budget="low", priority_1="coding", priority_2="creative_writing").json()
+    # 2026-12-09 (Iteration #51): in English the cost-first origin is now
+    # muse-ember-1.1 (free through 2026-12-15), which would change again on
+    # 2026-12-16, so the same scenario runs in Japanese, where Muse Ember is not
+    # offered; qwen4-35b-a3b replaces Muse Ember among those that drop out.
+    cheap_bot_ja = "/recommend?language=ja&budget=low&priority_1=cost"
+    data = _scenario(client, cheap_bot_ja, language="ja", budget="low", priority_1="coding", priority_2="creative_writing").json()
 
     assert data["headline"] == (
         "Winner: Qwen3.7-Flash → Claude Haiku 5.5 (practically tied). "
         "DeepSeek V4.1 Flash and Qwen3.7-Plus move into the top alternatives. "
-        "GPT-6 Luna and Muse Ember drop out of the top alternatives."
+        "GPT-6 Luna and Qwen4-35B-A3B drop out of the top alternatives."
     )
     assert data["diff"]["practically_tied"]
 
@@ -101,7 +115,11 @@ def test_bad_requests_are_refused_with_the_forms_own_messages(client):
 
 
 def test_nearby_changes_that_give_a_different_winner(client):
-    data = client.get("/whatif/neighbors", params={"language": "es", "budget": "medium", "priority_1": "cost"}).json()
+    # Japanese since 2026-12-09 (Iteration #51): in Spanish muse-ember-1.1 (free
+    # through 2026-12-15) wins cost-first and the list changes again on
+    # 2026-12-16. Here claude-haiku-5-5 is replaced by qwen4-35b-a3b as the
+    # instruction-following-first winner.
+    data = client.get("/whatif/neighbors", params={"language": "ja", "budget": "medium", "priority_1": "cost"}).json()
 
     assert data["tested"] == 8
     # 2026-10-27: gpt-6-1-terra (high on every dimension) now wins creative
@@ -111,7 +129,7 @@ def test_nearby_changes_that_give_a_different_winner(client):
         ("Reasoning as your first priority", "Gemini 3.8 Flash"),
         ("Coding as your first priority", "Gemini 3.8 Flash"),
         ("Creative writing as your first priority", "GPT-6.1 Terra"),
-        ("Instruction following as your first priority", "Claude Haiku 5.5"),
+        ("Instruction following as your first priority", "Qwen4-35B-A3B"),
         ("Context window as your first priority", "GPT-6 Luna"),
     ]
     assert data["changes"][0]["set"] == {"priority_1": "reasoning", "priority_2": "cost", "priority_3": ""}
@@ -122,7 +140,9 @@ def test_nearby_changes_flag_a_practically_tied_winner(client):
     # more (Qwen3.7-Flash is far cheaper than Haiku and Luna). The flag is now
     # shown on real data at a high budget, where context window first gives GPT-6
     # Luna, practically tied with Qwen3.7-Flash; the other four changes are not.
-    data = client.get("/whatif/neighbors", params={"language": "en", "budget": "high", "priority_1": "cost"}).json()
+    # 2026-12-09 (Iteration #51): Japanese, because in English the origin is
+    # muse-ember-1.1 (free through 2026-12-15) and the flagged neighbor goes away.
+    data = client.get("/whatif/neighbors", params={"language": "ja", "budget": "high", "priority_1": "cost"}).json()
 
     assert [(c["winner"]["name"], c["practically_tied"]) for c in data["changes"]] == [
         ("Gemini 3.8 Flash", False),

@@ -1,0 +1,79 @@
+id: muse-ember-1.1
+name: Muse Ember 1.1
+provider: Meta
+version: "1.1"
+license: proprietary
+
+# Muse Ember page: "Input Text, image, video, audio, and PDF", "Output Text";
+# "It works with computer use, image understanding, tool calling, structured
+# output, and search grounding." json_mode: Meta documents JSON Schema
+# structured output only, same basis as the other Muse entries.
+# Source: https://dev.meta.ai/docs/muse-ember (checked 2026-12-09).
+capabilities:
+  vision: true
+  audio: true
+  image_generation: false
+  tool_calling: true
+  structured_output: true
+  json_mode: true
+
+# Editorial. The bot proposed high for reasoning and coding; the owner kept
+# them at muse-ember-1.0's medium on 2026-12-09. Reasoning in
+# Docs/models/muse-ember-1.1.md.
+quality:
+  reasoning: medium
+  coding: medium
+  creative_writing: medium
+  instruction_following: medium
+
+# Meta publishes no supported-language list; curated (Iteration #33).
+languages: [en, es, pt, fr, de, it]
+language_quality:
+  en: very_high
+  es: high
+  pt: high
+  fr: high
+  de: high
+  it: high
+
+# "Context window 1,048,576 tokens", "Max output 524,288 tokens" (Muse Ember page).
+operational:
+  context_window: 1048576
+  max_output: 524288
+
+# Standard mode only. Introductory price: "Muse Ember 1.1 (muse-ember-1.1) is
+# free on Model API from December 8 until 11:59pm Pacific Time on December 15,
+# 2026. After that, the rates below apply." The rates below are cached input
+# $0.002, input $0.07, output $0.35 per 1M tokens. "Muse Ember 1.1 has no
+# long-context rates: it charges the same rate at any context length."
+# Source: https://dev.meta.ai/docs/pricing-rate-limits (checked 2026-12-09).
+# Cached-input price has no schema field; see Docs/models/muse-ember-1.1.md.
+cost:
+  input_per_million: 0.00
+  output_per_million: 0.00
+  effective_until: "2026-12-15"
+  reverts_to:
+    input_per_million: 0.07
+    output_per_million: 0.35
+
+# Listed on Meta's models page (https://dev.meta.ai/docs/models), not marked preview.
+ecosystem:
+  integration_ease: high
+  maturity: stable
+
+# The free period on Model API ends at 11:59pm PT on December 15, 2026, so it
+# is a limited-time launch offer, not a continuous free tier
+# (CATALOG_BOT.md §3, Iteration #32). It is stored as the introductory
+# price above.
+access:
+  has_free_access: false
+
+# Release date: https://research.meta.ai/blog/muse-ember-1.1 (dated December 8,
+# 2026): "Muse Ember 1.1 is available today on Muse Code and the Meta Model
+# API as muse-ember-1.1." Neither the Muse Ember page nor the pricing page
+# lists a deprecation or shutdown date for this version.
+lifecycle:
+  status: active
+  release_date: "2026-12-08"
+  shutdown_date: null
+  replacement: null

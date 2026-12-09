@@ -1,0 +1,24 @@
+provider: Alibaba Cloud
+model_id: qwen4-35b-a3b
+access:
+  surface: direct_api
+  access_method: "API key (Model Studio, DashScope/OpenAI-compatible endpoints)"
+  capabilities: [prototype, build, automation]
+  guide_ref: alibaba#direct-api
+eligibility:
+  requirements:
+    - kind: api_billing_linked
+  region_scope: account_dependent
+economics:
+  billing_owner: Alibaba Cloud
+  billing_scheme: api_token
+  quota_scope: account
+  production_allowed: true
+evidence:
+  source_url: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+  consulted_at: "2026-12-04"
+  status: confirmed
+  caveat: "Priced at the International (Singapore) scope, the one a standard account can use. Other regions are cheaper. A 1 million token Singapore free quota lasts 90 days from Model Studio activation, model release or application approval, and is not a standing free tier. Batch calls are billed at half price and, on the model page, are available only in Beijing."
+# Sources, read 2026-12-04:
+# - https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+# - https://www.alibabacloud.com/help/en/model-studio/model-pricing
