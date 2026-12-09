@@ -1,5 +1,7 @@
 """Basic rendering, the use-case-suggestion endpoint, and top-level form validation."""
 
+import re
+
 
 def test_index_shows_the_form(client):
     response = client.get("/")
@@ -88,3 +90,13 @@ def test_static_files_are_revalidated_before_reuse(client):
     again = client.get("/static/base.css", headers={"If-None-Match": response.headers["etag"]})
     assert again.status_code == 304
     assert again.headers["cache-control"] == "no-cache"
+
+
+def test_every_page_links_static_files_by_content_hash(client):
+    for path in ("/", "/compare", "/plans"):
+        links = re.findall(r'(?:href|src)="(/static/[^"]+)"', client.get(path).text)
+
+        assert links
+        for link in links:
+            assert re.search(r"\?v=[0-9a-f]{10}$", link), link
+            assert client.get(link).status_code == 200
