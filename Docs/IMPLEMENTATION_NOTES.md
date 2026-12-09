@@ -2579,3 +2579,36 @@ the same plans. A sweep of 432 contexts against `main` before this
 change: 16 winners change, all from `gpt-5-6-sol` to `gpt-6-1-sol` under
 a high budget; GPT-5.6 Sol keeps its 12 wins under a very high budget. 362
 pass on 3.11 and 3.13.
+
+## Iteration #50
+
+**Observation**
+Bot branches stopped opening pull requests on 2026-11-12, and since then
+the daily review has not seen them. Branches from the same base (the 12,
+13 and 16 of November) each added a `Docs/CHANGELOG.md` entry and an
+iteration to this file numbered from the base they were cut from, so none
+could merge after another: every one conflicted in those two files and in
+the two count tests, and every review started by re-numbering. On
+2026-12-09 `origin` held 14 `bot/*` branches: seven already contained in
+`main` (no commits ahead of it), and seven with commits `main` does not
+have, applied by hand, left unapplied on purpose, or still waiting.
+
+**Current decision**
+The owner and the bot's own account of the problem agreed on three
+changes, all in `Docs/CATALOG_BOT.md`, which the bot reads from `main`:
+the bot stops editing `Docs/CHANGELOG.md` and this file (the person
+applying a branch writes both, with the correct number, in the commit that
+applies it); it delivers one findings file per branch in
+`Docs/catalog-findings/`, with the source and the provider's exact words
+for each change and also what it left out and what needs the owner; and
+only one bot branch lives at a time, a new one cut from `main` after the
+previous is applied. The count edits in the two loader tests stay with the
+bot. No schema, engine or dataset change. `deploy/update.sh` was added in
+the same change so that applying a branch ends in one command on the host,
+with a rollback if the site does not answer.
+
+**Status**
+Open until the first branch with the new format arrives. `bot/catalog-2026-12-01`
+(Qwen4-35B-A3B and Muse Ember 1.1, not applied yet) predates it and is
+applied as it comes. Deleting the old remote branches is the owner's; they
+are listed in the phase handoff, not touched here.

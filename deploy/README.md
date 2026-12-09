@@ -47,6 +47,21 @@ startup and answers each request in memory. One worker is enough.
 ## Updating
 
 ```bash
+bash deploy/update.sh
+```
+
+It fetches `origin/main`, does nothing if the clone is already there, and
+otherwise fast-forwards, rebuilds and restarts the container (a few
+seconds without service). It then checks that the home page answers 200 and
+that a recommendation renders; if not within 60 seconds it puts the previous
+image and commit back and exits with an error. `--force` rebuilds even when
+nothing moved. It refuses to run on a clone with local changes, because a
+rollback resets the working tree. To rehearse the rollback without a bad
+commit: `MC_SMOKE_PATH=/does-not-exist bash deploy/update.sh --force`.
+
+By hand, the same thing without the safety net:
+
+```bash
 git pull
 docker compose -f deploy/compose.yaml up -d --build
 ```

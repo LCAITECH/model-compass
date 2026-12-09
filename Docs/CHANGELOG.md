@@ -19,6 +19,16 @@ public release to version against.
 
 ---
 
+## 2026-12-09 — The catalog bot hands in findings, and the public site updates with one command
+
+**Process and tooling. No change to the engine, the catalog or the schema.**
+
+- **The bot no longer edits `CHANGELOG.md` or `IMPLEMENTATION_NOTES.md`.** Each bot branch added an entry to both with an iteration number that no longer matched `main`, so branches from the same base always conflicted there and every review began by resolving them. The bot now delivers only the dataset files and one findings file per branch in `Docs/catalog-findings/`: for each change the entry, the field, the old and new value, the source URL and the exact words on the provider's page, plus what it left out and what waits for the owner's decision. The person applying the branch writes the changelog entry and the iteration, with the right number.
+- **One live bot branch at a time.** A new branch starts from `main` once the previous one has been applied; until then new work goes on the same branch and the same findings file. The bot still doesn't delete branches, so old ones are removed by the owner. The rules are in `Docs/CATALOG_BOT.md` (sections 1, 3, 7, 8 and the new 11), which the bot reads from `main` on every run.
+- **`deploy/update.sh` updates the public site.** On the host, `bash deploy/update.sh` fetches `main`, does nothing if the site is already there, and otherwise rebuilds the container, checks that the home page answers and a recommendation renders, and puts the previous image and commit back if they don't within a minute.
+
+---
+
 ## 2026-12-08 — Model Compass is public at modelcompass.lcaitech.com
 
 **The web app now runs on a server of its own and answers at https://modelcompass.lcaitech.com. No change to the engine, the catalog or the schema.**
