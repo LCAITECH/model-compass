@@ -1,0 +1,24 @@
+{% import "_icons.html" as icons -%}
+{% import "_notices.html" as notices -%}
+{#- A site-wide notice for models whose provider has published a shutdown
+    date inside the next BANNER_HORIZON_DAYS (interfaces/web/catalog_notices.py).
+    Dates, days left and the successor are the model's own sourced fields;
+    a model with no successor in the catalog says so instead of guessing one.
+    Dismissed per browser session (notices.js), and it comes back if the
+    list of models changes. -#}
+{% set leaving = retirement_banner() %}
+{% if leaving %}
+<aside class="retire-banner" data-retire-banner data-key="{{ leaving | map(attribute='model.id') | join(',') }}" aria-label="Models leaving the catalog soon">
+  <span class="retire-banner-icon" aria-hidden="true">{{ icons.hourglass() }}</span>
+  <div class="retire-banner-body">
+    <strong class="retire-banner-title">{{ 'A model is' if leaving | length == 1 else 'Models are' }} leaving soon</strong>
+    <ul class="retire-banner-list">
+      {% for r in leaving[:3] %}
+      <li><strong>{{ r.model.name }}</strong> shuts down {{ r.shutdown_date | short_date }} ({{ 'today' if r.days_left == 0 else 'in ' ~ notices.days(r.days_left) }}){% if r.replacement %} &middot; successor: <strong>{{ r.replacement.name }}</strong>{% else %} &middot; no successor named in this catalog{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if leaving | length > 3 %}<a class="retire-banner-more" href="/#radar">+{{ leaving | length - 3 }} more in the catalog radar</a>{% endif %}
+  </div>
+  <button type="button" class="retire-banner-close" data-retire-close aria-label="Dismiss this notice">&times;</button>
+</aside>
+{% endif %}

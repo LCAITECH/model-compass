@@ -19,6 +19,17 @@ public release to version against.
 
 ---
 
+## 2026-12-09 — A site-wide notice names the models that shut down within 30 days
+
+**Web interface only. No change to the engine, the catalog or the schema.**
+
+- **A banner under the header of every page** lists the models whose provider has published a shutdown date within the next 30 days: the date, the days left and the successor. A model with no successor in the catalog says "no successor named in this catalog" instead of guessing one. It shows at most three and links the rest to the catalog radar on the home page.
+- **Only published dates count.** A deprecated model with no shutdown date (its requests already go to a successor) is not in it, because nothing is due. A date further than 30 days away stays in the radar and on the model's own badge.
+- **It can be dismissed** for the browser session and comes back if the list of models in it changes. Nothing is stored on the server.
+- **Why:** the radar on the home page was the only place a visitor learned a model was leaving, and only if they scrolled to it. Today the banner names the GPT-5 family (2026-12-11) and Gemini 4 Argon (2026-12-15).
+
+---
+
 ## 2026-12-09 — Qwen4-35B-A3B and Muse Ember 1.1 join, and a free price no longer breaks the budget calculator
 
 **Dataset, access routes, docs, tests and one fix in the web interface. No change to the engine or the schema.**
