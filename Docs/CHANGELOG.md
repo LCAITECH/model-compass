@@ -19,6 +19,19 @@ public release to version against.
 
 ---
 
+## 2026-12-08 — Model Compass is public at modelcompass.lcaitech.com
+
+**The web app now runs on a server of its own and answers at https://modelcompass.lcaitech.com. No change to the engine, the catalog or the schema.**
+
+- **It runs in one small container** (256 MB of memory, half a CPU) on the maintainer's own Linux machine, behind its own Cloudflare Tunnel. No port is open to the network: Cloudflare terminates HTTPS and the app listens only on the machine itself. The container had never been built before this day; the first build worked, and the home page, `/compare`, `/plans` and a recommendation answered correctly through the public address.
+- **`deploy/` now matches that machine.** The files merged in October assumed the tunnel could reach the container by name. The tunnels here share the host's network, so the container publishes `127.0.0.1:8070` instead (`deploy/README.md` explains the steps).
+- **A redeploy can no longer mix old scripts with new pages.** Cloudflare tells browsers to keep CSS and JavaScript for four hours whatever the app says, so someone who had visited could run last week's script against this week's page. Every stylesheet and script link now carries a hash of the file (`/static/base.css?v=ae37006f53`): when a file changes its address changes, and no cache can serve the old copy. Files requested without the hash are still revalidated.
+- **Two tunnels that had been down for weeks were deleted,** with their DNS records: `ath-agent` (`agent.athintelligence.pro`) and `conectivity-server` (`asistente.lcaitech.com`). Nothing that was answering depended on them.
+
+Updating the public site is not automatic: after changes reach `main`, the maintainer pulls and rebuilds the container on the machine. Until then the public site keeps showing the previous version, catalog dates included.
+
+---
+
 ## 2026-12-06 — Gemini 2.5 Pro and Flash leave, three introductory prices end, Gemini 4 Argon is deprecated
 
 **Dataset, access routes, docs and tests. No change to the engine or the schema.**
