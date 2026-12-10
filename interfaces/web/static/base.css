@@ -83,6 +83,13 @@ body {
   padding: var(--space-12) var(--space-6) var(--space-6);
 }
 
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  margin-right: var(--space-2);
+  vertical-align: middle;
+}
+
 .brand {
   display: inline-block;
   font-weight: 700;
