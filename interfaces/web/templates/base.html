@@ -10,7 +10,7 @@
   <meta property="og:title" content="Model Compass">
   <meta property="og:description" content="Developers don't need more information. They need better decisions.">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="{{ static_url('favicon.svg') }}">
   <script>
     /* Apply theme and effects before first paint (no flash). Dark and
        effects-on are the defaults; a saved choice wins. */
@@ -22,35 +22,35 @@
     root.setAttribute("data-theme", theme);
     root.setAttribute("data-effects", fx);
   </script>
-  <link rel="stylesheet" href="/static/base.css">
-  <link rel="stylesheet" href="/static/forms.css">
-  <link rel="stylesheet" href="/static/decision-form.css">
-  <link rel="stylesheet" href="/static/result.css">
-  <link rel="stylesheet" href="/static/result-profile.css">
-  <link rel="stylesheet" href="/static/reveal.css">
-  <link rel="stylesheet" href="/static/compute.css">
-  <link rel="stylesheet" href="/static/landing.css">
-  <link rel="stylesheet" href="/static/compare.css">
-  <link rel="stylesheet" href="/static/compare-picker.css">
-  <link rel="stylesheet" href="/static/compare-grid.css">
-  <link rel="stylesheet" href="/static/compare-cards.css">
-  <link rel="stylesheet" href="/static/compare-stage.css">
-  <link rel="stylesheet" href="/static/plans.css">
-  <link rel="stylesheet" href="/static/plans-paths.css">
-  <link rel="stylesheet" href="/static/field.css">
-  <link rel="stylesheet" href="/static/wizard.css">
-  <link rel="stylesheet" href="/static/graph.css">
-  <link rel="stylesheet" href="/static/graph-card.css">
-  <link rel="stylesheet" href="/static/whatif.css">
-  <link rel="stylesheet" href="/static/badges.css">
-  <link rel="stylesheet" href="/static/notices.css">
-  <link rel="stylesheet" href="/static/radar.css">
-  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="{{ static_url('base.css') }}">
+  <link rel="stylesheet" href="{{ static_url('forms.css') }}">
+  <link rel="stylesheet" href="{{ static_url('decision-form.css') }}">
+  <link rel="stylesheet" href="{{ static_url('result.css') }}">
+  <link rel="stylesheet" href="{{ static_url('result-profile.css') }}">
+  <link rel="stylesheet" href="{{ static_url('reveal.css') }}">
+  <link rel="stylesheet" href="{{ static_url('compute.css') }}">
+  <link rel="stylesheet" href="{{ static_url('landing.css') }}">
+  <link rel="stylesheet" href="{{ static_url('compare.css') }}">
+  <link rel="stylesheet" href="{{ static_url('compare-picker.css') }}">
+  <link rel="stylesheet" href="{{ static_url('compare-grid.css') }}">
+  <link rel="stylesheet" href="{{ static_url('compare-cards.css') }}">
+  <link rel="stylesheet" href="{{ static_url('compare-stage.css') }}">
+  <link rel="stylesheet" href="{{ static_url('plans.css') }}">
+  <link rel="stylesheet" href="{{ static_url('plans-paths.css') }}">
+  <link rel="stylesheet" href="{{ static_url('field.css') }}">
+  <link rel="stylesheet" href="{{ static_url('wizard.css') }}">
+  <link rel="stylesheet" href="{{ static_url('graph.css') }}">
+  <link rel="stylesheet" href="{{ static_url('graph-card.css') }}">
+  <link rel="stylesheet" href="{{ static_url('whatif.css') }}">
+  <link rel="stylesheet" href="{{ static_url('badges.css') }}">
+  <link rel="stylesheet" href="{{ static_url('notices.css') }}">
+  <link rel="stylesheet" href="{{ static_url('radar.css') }}">
+  <link rel="stylesheet" href="{{ static_url('theme.css') }}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <canvas id="field" class="field" aria-hidden="true"></canvas>
   <header class="site-header">
-    <a class="brand" href="/">Model Compass</a>
+    <a class="brand" href="/"><img class="brand-logo" src="{{ static_url('lca-logo.png') }}" alt="LCA ITECH" width="36" height="36">Model Compass</a>
     <p class="tagline">Developers don't need more information. They need better decisions.</p>
     <div class="header-actions">
     <nav class="header-nav" aria-label="Site">
@@ -66,6 +66,7 @@
     </button>
     </div>
   </header>
+  {% include "_retirement_banner.html" %}
   <main>
     {% block content %}{% endblock %}
   </main>
@@ -84,18 +85,18 @@
     </div>
     <p>Model Compass is a deterministic, explainable AI model recommendation engine.</p>
   </footer>
-  <script src="/static/effects.js"></script>
-  <script src="/static/theme.js"></script>
-  <script src="/static/field.js"></script>
-  <script src="/static/form.js"></script>
-  <script src="/static/wizard.js"></script>
-  <script src="/static/compute.js"></script>
-  <script src="/static/graph-core.js"></script>
-  <script src="/static/graph-card.js"></script>
-  <script src="/static/graph-draw.js"></script>
-  <script src="/static/whatif.js"></script>
-  <script src="/static/reveal.js"></script>
-  <script src="/static/notices.js"></script>
-  <script src="/static/share.js"></script>
+  <script src="{{ static_url('effects.js') }}"></script>
+  <script src="{{ static_url('theme.js') }}"></script>
+  <script src="{{ static_url('field.js') }}"></script>
+  <script src="{{ static_url('form.js') }}"></script>
+  <script src="{{ static_url('wizard.js') }}"></script>
+  <script src="{{ static_url('compute.js') }}"></script>
+  <script src="{{ static_url('graph-core.js') }}"></script>
+  <script src="{{ static_url('graph-card.js') }}"></script>
+  <script src="{{ static_url('graph-draw.js') }}"></script>
+  <script src="{{ static_url('whatif.js') }}"></script>
+  <script src="{{ static_url('reveal.js') }}"></script>
+  <script src="{{ static_url('notices.js') }}"></script>
+  <script src="{{ static_url('share.js') }}"></script>
 </body>
 </html>

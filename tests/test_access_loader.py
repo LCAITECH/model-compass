@@ -73,12 +73,14 @@ def test_loads_all_real_access_routes():
     # - 4 routes 2026-12-01..03 (Iteration #49): gemini-2.5-pro and
     #   gemini-2.5-flash shut down (direct API each); gemini-4-argon leaves
     #   Antigravity (Enterprise only) and the Gemini app.
-    # - 3 routes 2026-12-11 (Iteration #50): gpt-5, gpt-5-mini and
+    # + 2 direct_api routes 2026-12-09 (Iteration #51): qwen4-35b-a3b and
+    #   muse-ember-1.1.
+    # - 3 routes 2026-12-11 (Iteration #52): gpt-5, gpt-5-mini and
     #   gpt-5-nano shut down (direct API each).
-    assert len(routes) == 110
+    assert len(routes) == 112
     assert all(isinstance(route, AccessRoute) for route in routes)
     model_ids_with_direct_api = {route.model_id for route in routes if route.route_id.endswith("-direct-api")}
-    assert len(model_ids_with_direct_api) == 44  # one per model in the dataset
+    assert len(model_ids_with_direct_api) == 46  # one per model in the dataset
 
 
 def test_loads_all_real_subscriptions():

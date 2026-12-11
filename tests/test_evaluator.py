@@ -42,12 +42,14 @@ def test_disqualifies_models_that_dont_support_the_language(models):
     # context's language like the other Qwen entries.
     # 2026-11-06: mistral-large-3 is deprecated, so it no longer qualifies.
     # 2026-11-19: mistral-large-4 (curated list with "ko") qualifies.
+    # 2026-12-09: qwen4-35b-a3b (same curated Qwen list) qualifies (Iteration #51).
     assert {c.model.id for c in qualifying} == {
         "mistral-large-4",
         "qwen3.8-max",
         "qwen3.8-flash",
         "qwen3.7-plus",
         "qwen3.7-flash",
+        "qwen4-35b-a3b",
     }
     # Was gemini-2.5-flash until it shut down on 2026-12-01 (Iteration #49).
     other = by_id(candidates, "gemini-3.8-flash")
@@ -75,6 +77,8 @@ def test_low_budget_only_admits_the_cheapest_cost_tier(models):
     # it), so it never qualifies either. qwen3.8-flash (0.62) and
     # qwen3.7-plus (2.00, <=256k-token tier) joined the band on 2026-10-15.
     # qwen3.7-flash (0.16, <=32k-token tier) joined on 2026-10-27.
+    # 2026-12-09 (Iteration #51): qwen4-35b-a3b (0.42) and muse-ember-1.1
+    # (free until 2026-12-15, then 0.42) joined the band.
     context = Context(
         use_case="High-volume low-cost bot",
         budget_mode=BudgetMode.TIER,
@@ -96,6 +100,8 @@ def test_low_budget_only_admits_the_cheapest_cost_tier(models):
         "qwen3.7-plus",
         "qwen3.7-flash",
         "muse-ember-1.0",  # $0.10/$0.50, admitted 2026-11-10
+        "qwen4-35b-a3b",  # $0.06/$0.36, admitted 2026-12-09
+        "muse-ember-1.1",  # free through 2026-12-15, then $0.07/$0.35
     }
 
 

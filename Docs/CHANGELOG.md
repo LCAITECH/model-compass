@@ -23,9 +23,55 @@ public release to version against.
 
 **Dataset, docs and tests. No change to the engine or the schema.**
 
-- **What changed at OpenAI.** GPT-5, GPT-5 Mini and GPT-5 Nano shut down on 11 December 2026, as announced on 11 June 2026. OpenAI recommends GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna instead; the last two are in this catalog. Source: https://developers.openai.com/api/docs/deprecations (checked 2026-12-06).
-- **What changes here.** The three entries and their API routes are removed on that date, as the catalog's rule for shut-down models says. All three were already deprecated, so none was recommended any more and no result changes: the same winners and alternatives in 432 engine scenarios run with and without them.
-- **Tests:** 359 pass (three per-model tests went with the entries). The comparator's tests now use Mistral Large 3, which retires on 30 April 2027, as their example of a deprecated model with a successor, so the next retirements do not move them again.
+- **What changed at OpenAI.** GPT-5, GPT-5 Mini and GPT-5 Nano shut down on 11 December 2026, as announced on 11 June 2026. OpenAI recommends GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna instead; the last two are in this catalog. Source: https://developers.openai.com/api/docs/deprecations (checked 2026-12-06 and again on 2026-12-11).
+- **What changes here.** The three entries and their API routes are removed on that date, as the catalog's rule for shut-down models says. All three were already deprecated, so none was recommended any more and no result changes: the same winners and alternatives in 1,872 engine contexts run with and without them. The site-wide shutdown notice now names Gemini 4 Argon only.
+- **Tests:** 374 pass on Python 3.11 and 3.13 (three per-model tests went with the entries, one was added for the notice's "no successor" wording, which no real model exercises any more). The comparator's tests now use Mistral Large 3, which retires on 30 April 2027, as their example of a deprecated model with a successor, so the next retirements do not move them again.
+
+---
+
+## 2026-12-09 — A site-wide notice names the models that shut down within 30 days
+
+**Web interface only. No change to the engine, the catalog or the schema.**
+
+- **A banner under the header of every page** lists the models whose provider has published a shutdown date within the next 30 days: the date, the days left and the successor. A model with no successor in the catalog says "no successor named in this catalog" instead of guessing one. It shows at most three and links the rest to the catalog radar on the home page.
+- **Only published dates count.** A deprecated model with no shutdown date (its requests already go to a successor) is not in it, because nothing is due. A date further than 30 days away stays in the radar and on the model's own badge.
+- **It can be dismissed** for the browser session and comes back if the list of models in it changes. Nothing is stored on the server.
+- **Why:** the radar on the home page was the only place a visitor learned a model was leaving, and only if they scrolled to it. Today the banner names the GPT-5 family (2026-12-11) and Gemini 4 Argon (2026-12-15).
+
+---
+
+## 2026-12-09 — Qwen4-35B-A3B and Muse Ember 1.1 join, and a free price no longer breaks the budget calculator
+
+**Dataset, access routes, docs, tests and one fix in the web interface. No change to the engine or the schema.**
+
+- **Qwen4-35B-A3B joins** (Alibaba Cloud, released 2026-12-04): $0.06 / $0.36 per million tokens at the International scope, 1,000,000-token context, 128K output, text, image and video in. Alibaba calls it "the open-source version of the flagship Tongyi Qianwen series" but names no license, so the catalog records `open-weights`, the value it uses for its other open models, instead of `open-source`. Ratings, accepted by the owner: reasoning, coding and instruction following high, creative writing medium, the same as Qwen3.8-Flash. Source: https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b.
+- **Muse Ember 1.1 joins** (Meta, released 2026-12-08): free on the Model API until 11:59 pm Pacific on 2026-12-15, then $0.07 / $0.35 per million tokens at any context length (Muse Ember 1.0 is $0.10 / $0.50 and charges more above 200K tokens). 1,048,576-token context, 524,288 output, text, image, video, audio and PDF in. Meta says it improves agentic tasks, coding subtasks and document and image understanding over 1.0 and "costs less per token", but also sends hard single-shot coding to Muse Spark, so the owner kept all four ratings at 1.0's medium. Sources: https://dev.meta.ai/docs/muse-ember and https://dev.meta.ai/docs/pricing-rate-limits.
+- **Effect on recommendations,** measured over 1,872 contexts (every language, budget band and one or two priorities): the winner changes in 255 of them, 190 once Muse Ember 1.1's introductory price ends. Muse Ember 1.1 is the cheapest model until 15 December and wins cost-first contexts in the languages it covers; Qwen4-35B-A3B takes over many of the contexts that Claude Haiku 5.5 won with cost as a priority. Muse Ember 1.0 now loses to its successor on price in 45 of them, which is the engine's own way of telling someone to move up.
+- **Fixed: a model priced at $0 crashed the result page** when a monthly budget in dollars was entered (a division by zero in the token-capacity calculation, an HTTP 500). No catalog entry had a $0 price until this one. The capacity now reads "no per-token charge" and the bars, savings figures and plan cards handle it the way the comparison page already did.
+- **The date alarm** (`tests/test_catalog_dates.py`) will go red on 2026-12-16 for Muse Ember 1.1's price; the dataset then takes its post-promotion price. Tests that assert today's cost-first winners (listed in Iteration #51) change on that date; the web and what-if ones now run in Japanese, where Muse Ember is not offered, so they do not.
+
+---
+
+## 2026-12-09 — The catalog bot hands in findings, and the public site updates with one command
+
+**Process and tooling. No change to the engine, the catalog or the schema.**
+
+- **The bot no longer edits `CHANGELOG.md` or `IMPLEMENTATION_NOTES.md`.** Each bot branch added an entry to both with an iteration number that no longer matched `main`, so branches from the same base always conflicted there and every review began by resolving them. The bot now delivers only the dataset files and one findings file per branch in `Docs/catalog-findings/`: for each change the entry, the field, the old and new value, the source URL and the exact words on the provider's page, plus what it left out and what waits for the owner's decision. The person applying the branch writes the changelog entry and the iteration, with the right number.
+- **One live bot branch at a time.** A new branch starts from `main` once the previous one has been applied; until then new work goes on the same branch and the same findings file. The bot still doesn't delete branches, so old ones are removed by the owner. The rules are in `Docs/CATALOG_BOT.md` (sections 1, 3, 7, 8 and the new 11), which the bot reads from `main` on every run.
+- **`deploy/update.sh` updates the public site.** On the host, `bash deploy/update.sh` fetches `main`, does nothing if the site is already there, and otherwise rebuilds the container, checks that the home page answers and a recommendation renders, and puts the previous image and commit back if they don't within a minute.
+
+---
+
+## 2026-12-08 — Model Compass is public at modelcompass.lcaitech.com
+
+**The web app now runs on a server of its own and answers at https://modelcompass.lcaitech.com. No change to the engine, the catalog or the schema.**
+
+- **It runs in one small container** (256 MB of memory, half a CPU) on the maintainer's own Linux machine, behind its own Cloudflare Tunnel. No port is open to the network: Cloudflare terminates HTTPS and the app listens only on the machine itself. The container had never been built before this day; the first build worked, and the home page, `/compare`, `/plans` and a recommendation answered correctly through the public address.
+- **`deploy/` now matches that machine.** The files merged in October assumed the tunnel could reach the container by name. The tunnels here share the host's network, so the container publishes `127.0.0.1:8070` instead (`deploy/README.md` explains the steps).
+- **A redeploy can no longer mix old scripts with new pages.** Cloudflare tells browsers to keep CSS and JavaScript for four hours whatever the app says, so someone who had visited could run last week's script against this week's page. Every stylesheet and script link now carries a hash of the file (`/static/base.css?v=ae37006f53`): when a file changes its address changes, and no cache can serve the old copy. Files requested without the hash are still revalidated.
+- **Two tunnels that had been down for weeks were deleted,** with their DNS records: `ath-agent` (`agent.athintelligence.pro`) and `conectivity-server` (`asistente.lcaitech.com`). Nothing that was answering depended on them.
+
+Updating the public site is not automatic: after changes reach `main`, the maintainer pulls and rebuilds the container on the machine. Until then the public site keeps showing the previous version, catalog dates included.
 
 ---
 

@@ -4,7 +4,8 @@
 
 **Stop guessing.**
 
-**Status: Active development (Pre-1.0)**
+**Status: Active development (Pre-1.0)** — live at
+[modelcompass.lcaitech.com](https://modelcompass.lcaitech.com)
 
 Model Compass is functional end-to-end: the core recommendation engine,
 explainability layer, web interface, and automated test suite are all

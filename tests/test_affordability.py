@@ -2,6 +2,7 @@ import pytest
 
 from decision.domain import Priority, QualityLevel
 from interfaces.web.affordability import (
+    capacity_bar_widths,
     cheapest_qualifying_alternative,
     cost_savings_pct,
     estimated_input_capacity,
@@ -17,6 +18,28 @@ def test_estimated_input_and_output_capacity_are_independent_bounds(make_model):
 
     assert estimated_input_capacity(10, model) == round((10 / 2.0) * 1_000_000)
     assert estimated_output_capacity(10, model) == round((10 / 10.0) * 1_000_000)
+
+
+def test_a_free_price_has_no_capacity_ceiling_instead_of_crashing(make_model):
+    # A free introductory price (e.g. a launch week at $0) has no ceiling to
+    # state: None, and the bars treat it as zero rather than dividing by it.
+    free = make_model(input_per_million=0.0, output_per_million=0.0)
+    free_input_only = make_model(input_per_million=0.0, output_per_million=2.0)
+
+    assert estimated_input_capacity(10, free) is None
+    assert estimated_output_capacity(10, free) is None
+    assert capacity_bar_widths(None, None) == (0, 0)
+    assert estimated_input_capacity(10, free_input_only) is None
+    assert estimated_output_capacity(10, free_input_only) == 5_000_000
+    assert capacity_bar_widths(None, 5_000_000) == (0, 100)
+
+
+def test_no_model_in_the_catalog_breaks_the_capacity_math(models):
+    # A launch week at $0 (muse-ember-1.1 until 2026-12-15) once turned this
+    # into an HTTP 500 on the result page; every real entry must be safe.
+    for model in models:
+        for capacity in (estimated_input_capacity(50, model), estimated_output_capacity(50, model)):
+            assert capacity is None or capacity > 0, model.id
 
 
 @pytest.mark.parametrize("raw", [None, "", "0", "-5", "not-a-number"])

@@ -111,8 +111,10 @@ def savings_summary(recommendation, candidates, budget_usd, priority_1) -> dict 
     }
 
     if budget_usd:
-        summary["input_capacity"] = estimated_input_capacity(budget_usd, cheaper)
-        summary["output_capacity"] = estimated_output_capacity(budget_usd, cheaper)
+        in_cap = estimated_input_capacity(budget_usd, cheaper)
+        out_cap = estimated_output_capacity(budget_usd, cheaper)
+        if in_cap is not None and out_cap is not None:  # None: free, no ceiling to compare
+            summary["input_capacity"], summary["output_capacity"] = in_cap, out_cap
 
     return summary
 

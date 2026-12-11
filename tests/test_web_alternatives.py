@@ -130,14 +130,17 @@ def test_the_tie_break_is_named_only_for_an_exact_tie(client):
 
 
 def test_a_winner_that_scored_higher_is_not_called_a_tie_break(client):
-    # Reasoning then cost, budget=low: claude-haiku-5-5 ($0.60 blended) is
-    # cheaper than its only also-strong option, qwen3.8-flash ($0.62), so it
-    # scored higher, by less than 2%.
+    # 2026-12-09 (Iteration #51): the old context (reasoning then cost, budget=low,
+    # English) now has qwen4-35b-a3b as an outright winner with no also-strong
+    # options. Found by running the engine over the catalog: in Japanese (a
+    # language muse-ember-1.1's free introductory price cannot affect),
+    # reasoning then context window at a low budget gives gpt-6-luna one
+    # also-strong option that it beats by less than 2%.
     sentence = _also_strong_sentence(
-        client, {"language": "en", "budget": "low", "priority_1": "reasoning", "priority_2": "cost"}
+        client, {"language": "ja", "budget": "low", "priority_1": "reasoning", "priority_2": "context_window"}
     )
 
-    assert "Claude Haiku 5.5 is listed first because it scored slightly higher, by less than 2%." in sentence
+    assert "GPT-6 Luna is listed first because it scored slightly higher, by less than 2%." in sentence
     assert "tie-break" not in sentence
 
 
@@ -183,8 +186,12 @@ def test_a_practically_tied_option_states_how_much_dearer_it_is(client):
     # ($0.10/$0.50) is within 2% of Qwen3.7-Flash ($0.03/$0.13) because a $60
     # model stretches the cost scale. The tie stays (the owner kept the linear
     # scale); the card now says the real price multiple, input and output apart.
+    # 2026-12-09 (Iteration #51): in English the winner is now muse-ember-1.1,
+    # free through 2026-12-15, and a $0 price has no multiple to state
+    # (price_ratio returns None), so the case is shown in Japanese, where Muse
+    # Ember is not offered and Qwen3.7-Flash is still the winner.
     html = " ".join(client.get(
-        "/recommend", params={"language": "en", "priority_1": "cost", "budget_mode": "custom", "monthly_budget_usd": "50"}
+        "/recommend", params={"language": "ja", "priority_1": "cost", "budget_mode": "custom", "monthly_budget_usd": "50"}
     ).text.split())
 
     assert "$0.10 / $0.50 per 1M tokens (3.3× / 3.8× Qwen3.7-Flash's)" in html

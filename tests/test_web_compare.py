@@ -17,7 +17,7 @@ CARBON = "gemini-4-carbon"
 HAIKU = "claude-haiku-5-5"
 # The catalog's latest dated deprecation (shutdown 2027-04-30, replacement
 # mistral-large-4), so the checks below outlive the next removals. Was
-# gpt-5-nano until it shut down on 2026-12-11 (Iteration #50).
+# gpt-5-nano until it shut down on 2026-12-11 (Iteration #52).
 LARGE3 = "mistral-large-3"
 LUNA = "gpt-6-luna"
 

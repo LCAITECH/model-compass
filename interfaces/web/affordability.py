@@ -11,8 +11,12 @@ derived token capacity, not the other way around.
 from decision.domain import QUALITY_DIMENSION_ATTR, AIModel, Priority
 
 
-def estimated_input_capacity(budget_usd: float, model: AIModel) -> int:
+def estimated_input_capacity(budget_usd: float, model: AIModel) -> int | None:
     """Input tokens `budget_usd` buys, if spent entirely on input.
+
+    None when the model has no per-token charge (a free introductory
+    period): there is no ceiling to state, and dividing by a $0 price
+    would crash the page.
 
     One of two independent bounds, not a joint estimate -- a single
     blended number (e.g. "assuming an even split of input/output")
@@ -20,15 +24,21 @@ def estimated_input_capacity(budget_usd: float, model: AIModel) -> int:
     most real usage. Showing both extremes makes no assumption about
     the mix at all; real usage falls somewhere between the two.
     """
-    return round((budget_usd / model.cost.input_per_million) * 1_000_000)
+    return _capacity(budget_usd, model.cost.input_per_million)
 
 
-def estimated_output_capacity(budget_usd: float, model: AIModel) -> int:
+def estimated_output_capacity(budget_usd: float, model: AIModel) -> int | None:
     """Output tokens `budget_usd` buys, if spent entirely on output. See estimated_input_capacity."""
-    return round((budget_usd / model.cost.output_per_million) * 1_000_000)
+    return _capacity(budget_usd, model.cost.output_per_million)
 
 
-def capacity_bar_widths(input_capacity: int, output_capacity: int) -> tuple[int, int]:
+def _capacity(budget_usd: float, price_per_million: float) -> int | None:
+    if price_per_million <= 0:
+        return None
+    return round((budget_usd / price_per_million) * 1_000_000)
+
+
+def capacity_bar_widths(input_capacity: int | None, output_capacity: int | None) -> tuple[int, int]:
     """Bar widths (0-100) for input/output capacity, scaled relative to each other.
 
     Not relative to any assumed ceiling -- there isn't one. The larger
@@ -37,6 +47,7 @@ def capacity_bar_widths(input_capacity: int, output_capacity: int) -> tuple[int,
     being much cheaper than output) without implying either one is
     "full" in any absolute sense.
     """
+    input_capacity, output_capacity = input_capacity or 0, output_capacity or 0
     larger = max(input_capacity, output_capacity)
     if larger == 0:
         return (0, 0)

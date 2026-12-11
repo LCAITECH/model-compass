@@ -145,7 +145,7 @@ def test_the_real_dataset_marks_exactly_the_provider_deprecated_models(models):
     # 2026-11-24 (Iteration #47); Claude Sonnet 4.5 removed on its shutdown
     # date, 2026-11-30 (Iteration #48); Gemini 2.5 Pro and 2.5 Flash removed
     # on theirs, 2026-12-01, and Gemini 4 Argon added 2026-12-03 (Iteration #49);
-    # GPT-5, GPT-5 Mini and GPT-5 Nano removed on 2026-12-11 (Iteration #50).
+    # GPT-5, GPT-5 Mini and GPT-5 Nano removed on 2026-12-11 (Iteration #52).
     deprecated = {m.id for m in models if m.lifecycle.deprecated}
 
     assert deprecated == {

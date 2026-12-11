@@ -1,8 +1,8 @@
 # Model Compass behind the host's existing Cloudflare Tunnel.
 #
-# No port is published on the host: cloudflared reaches this container by
-# name (model-compass:8000) over the Docker network it already uses. Put
-# that network's name in deploy/.env as TUNNEL_NETWORK (see .env.example).
+# The port is bound to 127.0.0.1 only: a cloudflared running with host
+# networking reaches it at http://localhost:8070 and nothing else on the
+# network can. Set COMPASS_PORT in deploy/.env if 8070 is taken.
 # Limits keep it from crowding the other projects on the VM: measured at
 # ~60 MB resident after a batch of requests, so 256 MB leaves headroom.
 name: model-compass
@@ -20,10 +20,5 @@ services:
       - /tmp
     mem_limit: 256m
     cpus: 0.5
-    networks:
-      - tunnel
-
-networks:
-  tunnel:
-    external: true
-    name: ${TUNNEL_NETWORK:?set TUNNEL_NETWORK in deploy/.env to the Docker network cloudflared is on}
+    ports:
+      - "127.0.0.1:${COMPASS_PORT:-8070}:8000"

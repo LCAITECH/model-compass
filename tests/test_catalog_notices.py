@@ -85,7 +85,7 @@ def test_retiring_lists_dated_shutdowns_first_then_routed_ones(models):
     # days), and 2026-12-03 gemini-4-argon is deprecated with a shutdown on
     # 2026-12-15 (62 days), so the GPT-5 snapshots lead (Iteration #49).
     # 2026-12-11: the GPT-5 snapshots (58 days) shut down and left the
-    # dataset, so gemini-4-argon leads (Iteration #50).
+    # dataset, so gemini-4-argon leads (Iteration #52).
     assert [r.model.id for r in retiring] == [
         "gemini-4-argon",  # 62 days
         "gpt-4o",  # 92 days
@@ -107,7 +107,8 @@ def test_catalog_lists_new_releases_and_promos_soonest_first(models):
     assert [n.model.id for n in notices.new][:3] == ["muse-wonder-1.0", "claude-haiku-5-5", "mistral-large-4"]
     # 2026-12-01: the introductory prices of gpt-5-6-sol, gemini-4-argon and
     # gemini-4-carbon ended (Iteration #49); the Gemini Flash ones run to 2026-12-31.
-    assert [p.model.id for p in notices.promos] == ["gemini-3.6-flash", "gemini-3.8-flash"]
+    # muse-ember-1.1 is free until 2026-12-15 (Iteration #51), so it ends first.
+    assert [p.model.id for p in notices.promos] == ["muse-ember-1.1", "gemini-3.6-flash", "gemini-3.8-flash"]
 
 
 def test_nothing_is_retiring_after_its_shutdown_date(make_model):
@@ -153,7 +154,7 @@ def test_result_page_dock_explains_the_winners_introductory_price(client, pinned
 
 def test_compare_header_carries_the_badges(client, pinned_today):
     # Was gemini-4-argon (new and on a promo) until Iteration #49.
-    # gpt-5-nano was the deprecated model here until 2026-12-11 (Iteration #50).
+    # gpt-5-nano was the deprecated model here until 2026-12-11 (Iteration #52).
     html = client.get("/compare?m=muse-wonder-1.0&m=gemini-3.8-flash&m=mistral-large-3").text
 
     assert "mc-badge-new" in html and "mc-badge-promo" in html

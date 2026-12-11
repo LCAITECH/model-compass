@@ -87,7 +87,7 @@ def test_dated_facts_become_marks_on_the_dot(models):
     )
 
     assert mark("gemini-3.8-flash")["promo"] == "Dec 31, 2026"
-    # Was gpt-5 ("Dec 11, 2026") until it shut down (Iteration #50).
+    # Was gpt-5 ("Dec 11, 2026") until it shut down (Iteration #52).
     assert mark("mistral-large-3")["retiring"] == "Apr 30, 2027" and mark("mistral-large-3")["deprecated"]
     assert mark("gemini-3.5-flash")["retiring"] == "routed"
     # Was gemini-4-argon (released 2026-10-13) until it was deprecated (Iteration #49).

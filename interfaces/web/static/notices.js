@@ -32,6 +32,20 @@
     });
   }
 
+  // The site-wide retirement banner: dismissed for this browser session,
+  // and shown again if the list of models in it changes.
+  const banner = document.querySelector("[data-retire-banner]");
+  if (banner) {
+    const key = "mc-retire-banner:" + banner.dataset.key;
+    try {
+      if (window.sessionStorage.getItem(key)) banner.hidden = true;
+    } catch (error) { /* storage blocked: keep it visible */ }
+    banner.querySelector("[data-retire-close]").addEventListener("click", () => {
+      banner.hidden = true;
+      try { window.sessionStorage.setItem(key, "1"); } catch (error) { /* ignore */ }
+    });
+  }
+
   const radar = document.querySelector("[data-radar]");
   if (radar && "IntersectionObserver" in window) {
     radar.classList.add("is-armed");

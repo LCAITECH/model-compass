@@ -25,7 +25,7 @@ HYDROGEN = "gemini-4-hydrogen"  # Gemini app and Antigravity on the same four pl
 CARBON = "gemini-4-carbon"  # active, no dated change announced
 HAIKU = "claude-haiku-5-5"
 # Latest dated deprecation (2027-04-30, replacement mistral-large-4); was
-# gpt-5-nano until it shut down on 2026-12-11 (Iteration #50).
+# gpt-5-nano until it shut down on 2026-12-11 (Iteration #52).
 LARGE3 = "mistral-large-3"
 FABLE = "claude-fable-5-1"  # Claude subscription route on Max only
 

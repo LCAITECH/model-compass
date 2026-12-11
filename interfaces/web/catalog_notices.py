@@ -19,6 +19,11 @@ from decision.domain import AIModel
 # signal: the engine never ranks on it.
 NEW_WINDOW_DAYS = 30
 
+# The site-wide banner only names shutdowns this close. A date months away
+# stays in the radar and on the model's own badge; a banner on every page
+# for it would be noise.
+BANNER_HORIZON_DAYS = 30
+
 
 @dataclass(frozen=True)
 class NewRelease:
@@ -152,6 +157,13 @@ def catalog_notices(models: list[AIModel], today: date) -> CatalogNotices:
         # routed to a successor) after the dated ones.
         retiring=tuple(sorted(retiring, key=lambda r: (r.days_left is None, r.days_left or 0, r.model.name))),
     )
+
+
+def retirement_banner(notices: CatalogNotices) -> tuple[Retiring, ...]:
+    """Models whose provider published a shutdown date within the next
+    BANNER_HORIZON_DAYS, soonest first. A deprecated model with no date (its
+    requests already go to a successor) is not here: nothing is due."""
+    return tuple(r for r in notices.retiring if r.days_left is not None and r.days_left <= BANNER_HORIZON_DAYS)
 
 
 def short_date(iso: str) -> str:

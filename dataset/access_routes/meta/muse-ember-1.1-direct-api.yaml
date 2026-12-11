@@ -1,0 +1,26 @@
+provider: Meta
+model_id: muse-ember-1.1
+access:
+  surface: direct_api
+  access_method: "API key (Meta Model API; OpenAI- and Anthropic-compatible endpoints)"
+  capabilities: [prototype, build, automation]
+  guide_ref: meta#direct-api
+eligibility:
+  requirements:
+    - kind: api_billing_linked
+  region_scope: region_dependent
+economics:
+  billing_owner: Meta
+  billing_scheme: api_token
+  quota_scope: organization
+  production_allowed: true
+evidence:
+  source_url: https://dev.meta.ai/docs/muse-ember
+  consulted_at: "2026-12-09"
+  status: confirmed
+  caveat: "Pay-as-you-go on Meta Model API, Standard mode only (no Contributor-mode variant). Free from December 8 until 11:59pm Pacific Time on December 15, 2026; after that, $0.07 input and $0.35 output per million tokens, the same rate at any context length. Limited to 150 requests per minute and 3,000,000 tokens per minute, per team. Availability varies by country (Meta's Geographic Use Policy)."
+# Sources, read 2026-12-09:
+# - https://dev.meta.ai/docs/muse-ember: availability "Model API (pay-as-you-go):
+#   Standard mode"; "Muse Ember 1.1 has no long-context rates".
+# - https://dev.meta.ai/docs/pricing-rate-limits: free window and rates; rate-limit
+#   table, muse-ember-1.1: 150 RPM, 3,000,000 TPM. "Rate limits apply per team".

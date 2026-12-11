@@ -267,3 +267,77 @@ html[data-effects="on"] {
     font-size: 1.5rem;
   }
 }
+
+/* Site-wide retirement banner -------------------------------------------- */
+
+.retire-banner {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-bottom: 1px solid var(--danger-border);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.retire-banner[hidden] {
+  display: none;
+}
+
+.retire-banner-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+}
+
+.retire-banner-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.retire-banner-title {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--text-xs);
+}
+
+.retire-banner-list {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.retire-banner-list li {
+  margin: 2px 0;
+  color: var(--text);
+}
+
+.retire-banner-more {
+  display: inline-block;
+  margin-top: var(--space-1);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.retire-banner-close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--danger);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.retire-banner-close:hover,
+.retire-banner-close:focus-visible {
+  background: var(--danger-border);
+}

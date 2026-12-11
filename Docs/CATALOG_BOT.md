@@ -30,10 +30,13 @@ what is specific to an automated run and what has broken bot PRs before.
 - A value that its YAML comment or an iteration explains as an owner
   decision is not drift (section 9). Don't change it. If the provider's
   page now contradicts it, raise it under "Owner decision needed".
-- At most one open bot PR. If the previous one is still open, add the
-  new work as commits on that same branch and add a dated section to its
-  description. Two bot PRs that both add entries to `Docs/CHANGELOG.md`
-  and `Docs/IMPLEMENTATION_NOTES.md` always conflict.
+- One live bot branch at a time. If the previous branch has not been
+  applied to `main` yet, add the new work as commits on it and a dated
+  section to its findings file (section 11), not a second branch or a
+  second file. Once the owner says it was applied, or you see its changes
+  on `main`, the next run starts a fresh branch from `main`. Never stack
+  work on a branch whose changes are already on `main`. You don't delete
+  branches: the owner removes the old ones.
 - Skip everything listed under "Owner work in progress" at the end of
   this file.
 - Read the last 60 days of `Docs/CATALOG_NEWS_LOG.md` before reporting
@@ -93,8 +96,9 @@ broken PRs before:
   model doesn't enter: list it under "Not included" with the reason.
 - Alongside the YAML: at least one access route in
   `dataset/access_routes/{provider}/` with the exact `model_id`,
-  `Docs/models/{id}.md` with a source per field, and a
-  `Docs/CHANGELOG.md` entry.
+  `Docs/models/{id}.md` with a source per field, and the branch's
+  findings file (section 11). No changelog entry and no iteration: the
+  person applying the branch writes both (section 7).
 - **Scope:** text and code LLMs only (`VISION.md`). No video, music or
   image-generation models.
 - **Providers:** Anthropic, DeepSeek, Google, Mistral AI, OpenAI,
@@ -160,24 +164,22 @@ broken PRs before:
 
 **May edit:** `dataset/models/`, `dataset/access_routes/`,
 `dataset/subscriptions/`, `Docs/models/{id}.md`, existing
-`Docs/access-guides/*.md`, `Docs/CHANGELOG.md`,
-`Docs/IMPLEMENTATION_NOTES.md`, and the two test files above (counts
-only).
+`Docs/access-guides/*.md`, your branch's file in
+`Docs/catalog-findings/`, and the two test files above (counts only).
 
 **Never edit:** `decision/`, `interfaces/`, any other file in `tests/`,
-`Docs/SCHEMA.md`, `Docs/ARCHITECTURE.md`, `Docs/VISION.md`,
-`Docs/ROADMAP.md`, `Docs/FEATURES.md`, `Docs/CONTRIBUTING.md`,
-`Docs/DESIGN_NOTES.md`, `Docs/CATALOG_NEWS_LOG.md`, `README.md`,
-`pyproject.toml`, this file.
+`Docs/CHANGELOG.md`, `Docs/IMPLEMENTATION_NOTES.md`, `Docs/SCHEMA.md`,
+`Docs/ARCHITECTURE.md`, `Docs/VISION.md`, `Docs/ROADMAP.md`,
+`Docs/FEATURES.md`, `Docs/CONTRIBUTING.md`, `Docs/DESIGN_NOTES.md`,
+`Docs/CATALOG_NEWS_LOG.md`, `README.md`, `pyproject.toml`, this file.
 
 - **`Docs/models/{id}.md`:** add or update the section that changed.
   The rest stays as it is: the "Why" columns, per-field notes and
   sources are never compressed or rewritten.
-- **`Docs/CHANGELOG.md`:** a new dated entry at the top, in the
-  existing voice. Nothing older is removed or edited.
-- **`Docs/IMPLEMENTATION_NOTES.md`:** a new iteration at the end, with
-  the next number and the same format (Observation / Current decision /
-  Status). Older iterations are never renumbered or edited.
+- **`Docs/CHANGELOG.md` and `Docs/IMPLEMENTATION_NOTES.md`:** not yours.
+  Each branch used to add an entry to both with a number that no longer
+  matched `main`, so sibling branches always conflicted there. Put what
+  you would have written in the findings file, under "Suggested wording".
 - **400 lines** is a limit for code and tests, not for `Docs/*.md`.
   Never split or truncate a document to fit it. If a count edit would
   take a test file past 400 lines, stop and report it.
@@ -191,11 +193,13 @@ only).
   smaller commits of whole files; never commit a truncated file.
 - Title: `catalog(YYYY-MM-DD): <summary> — DO NOT MERGE (bot)`, with
   `[tests red]` in front when section 6 applies.
-- Body, in this order: files touched; objective fields (model, field,
-  old → new, source URL); editorial fields, as judgment, with the
-  reasoning; already on main; not included, and why; owner decision
-  needed; `pytest` summary.
-- Nothing changed: no PR.
+- Body: a short summary, the path of the findings file, and the
+  `pytest` summary line. The tables live in the findings file (section
+  11), not in the PR body, so they survive when a branch is pushed
+  without a PR.
+- If you cannot open a PR, the pushed branch with its findings file is
+  the deliverable.
+- Nothing changed: no branch, no PR.
 
 ## 9. Settled decisions
 
@@ -242,6 +246,27 @@ never edit it, so a report of yours cannot mark itself as handled.
   lawsuits, research results, voice, image, video or music models, and
   hosting platforms. If you want to mention one, a single line under
   "Not included" is enough.
+
+## 11. The findings file
+
+One file per live branch: `Docs/catalog-findings/bot-catalog-YYYY-MM-DD.md`
+(the date of the branch's first run). `Docs/catalog-findings/README.md`
+holds the exact format. It carries everything the person applying the
+branch needs in one place:
+
+- objective changes and lifecycle changes: entry, field, `main` → new,
+  source URL and the exact words on the page;
+- editorial proposals, as judgment, with the reasoning and a comparison
+  with the entry's predecessor;
+- what you left out, and why;
+- what waits for the owner's decision (ratings, a new provider, a
+  hosting platform, anything in section 9);
+- what is already on `main` or in the review log;
+- the `pytest` summary;
+- optionally, suggested wording for the changelog and the iterations log.
+
+Add a dated section to the same file on a later run of the same branch.
+Never create a second findings file for a branch that is still live.
 
 ## Owner work in progress
 

@@ -118,6 +118,10 @@ def test_cost_priority_picks_the_cheapest_qualifying_model(models):
     # at $0.60 blended. qwen3.7-flash (2026-10-27, $0.03/$0.13, $0.16
     # blended) is now cheaper than both and wins on cost alone, so the
     # winner changes from claude-haiku-5-5 to qwen3.7-flash.
+    # 2026-12-09 (Iteration #51): muse-ember-1.1 is free until 2026-12-15, so
+    # it is the cheapest and wins on cost alone; qwen3.7-flash and the new
+    # qwen4-35b-a3b ($0.06/$0.36) follow. On 2026-12-16 its price reverts to
+    # $0.07/$0.35 and qwen3.7-flash wins again (see test_catalog_dates.py).
     context = Context(
         use_case="High-volume low-cost bot",
         budget_mode=BudgetMode.TIER,
@@ -128,9 +132,10 @@ def test_cost_priority_picks_the_cheapest_qualifying_model(models):
 
     candidates = evaluate(context, models)
 
-    assert candidates[0].model.id == "qwen3.7-flash"
-    # The two models that used to tie for first still come right after it.
-    assert {candidates[1].model.id, candidates[2].model.id} == {"claude-haiku-5-5", "gpt-6-luna"}
+    assert candidates[0].model.id == "muse-ember-1.1"
+    assert [c.model.id for c in candidates[1:3]] == ["qwen3.7-flash", "qwen4-35b-a3b"]
+    # The two models that used to tie for first still come right after them.
+    assert {candidates[3].model.id, candidates[4].model.id} == {"claude-haiku-5-5", "gpt-6-luna"}
 
 
 def test_reasoning_priority_picks_the_strongest_reasoning_model(models):
@@ -214,7 +219,7 @@ def test_gpt_4o_is_dominated_by_a_newer_cheaper_model(models):
     # `legacy` field anywhere in SCHEMA.md. It can: gpt-6-1-terra costs
     # less than half of gpt-4o's blended price while matching or beating
     # it on every quality dimension this schema tracks (gpt-5-mini made
-    # the same point until it shut down on 2026-12-11, Iteration #50). No
+    # the same point until it shut down on 2026-12-11, Iteration #52). No
     # special-casing was needed to make that comparison possible -- it
     # falls out of rating gpt-4o honestly against today's landscape
     # (see Docs/models/gpt-4o.md for the reasoning behind each rating).

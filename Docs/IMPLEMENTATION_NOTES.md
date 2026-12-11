@@ -2583,6 +2583,96 @@ pass on 3.11 and 3.13.
 ## Iteration #50
 
 **Observation**
+Bot branches stopped opening pull requests on 2026-11-12, and since then
+the daily review has not seen them. Branches from the same base (the 12,
+13 and 16 of November) each added a `Docs/CHANGELOG.md` entry and an
+iteration to this file numbered from the base they were cut from, so none
+could merge after another: every one conflicted in those two files and in
+the two count tests, and every review started by re-numbering. On
+2026-12-09 `origin` held 14 `bot/*` branches: seven already contained in
+`main` (no commits ahead of it), and seven with commits `main` does not
+have, applied by hand, left unapplied on purpose, or still waiting.
+
+**Current decision**
+The owner and the bot's own account of the problem agreed on three
+changes, all in `Docs/CATALOG_BOT.md`, which the bot reads from `main`:
+the bot stops editing `Docs/CHANGELOG.md` and this file (the person
+applying a branch writes both, with the correct number, in the commit that
+applies it); it delivers one findings file per branch in
+`Docs/catalog-findings/`, with the source and the provider's exact words
+for each change and also what it left out and what needs the owner; and
+only one bot branch lives at a time, a new one cut from `main` after the
+previous is applied. The count edits in the two loader tests stay with the
+bot. No schema, engine or dataset change. `deploy/update.sh` was added in
+the same change so that applying a branch ends in one command on the host,
+with a rollback if the site does not answer.
+
+**Status**
+Open until the first branch with the new format arrives. `bot/catalog-2026-12-01`
+(Qwen4-35B-A3B and Muse Ember 1.1, not applied yet) predates it and is
+applied as it comes. Deleting the old remote branches is the owner's; they
+are listed in the phase handoff, not touched here.
+
+## Iteration #51
+
+**Observation**
+The last two commits of `bot/catalog-2026-12-01` admit Qwen4-35B-A3B
+(2026-12-04) and Muse Ember 1.1 (2026-12-09). The rest of that branch was
+already on `main` (Iterations #48 and #49). Both entries' objective values
+match the providers' own pages, re-read in the browser pane on 2026-12-09
+(Alibaba Model Studio: model page and model-release notes; Meta Model API:
+Muse Ember and pricing pages). Three points were the owner's: the license of
+Qwen4-35B-A3B, its ratings, and Muse Ember 1.1's ratings.
+
+Applying Muse Ember 1.1 exposed a latent bug, not a data problem: a model
+priced at $0 (free launch window, until 2026-12-15) made the result page
+return HTTP 500 when a monthly budget in dollars was typed, because
+`estimated_input_capacity` and `estimated_output_capacity` divided the
+budget by the price. The comparison page and `price_ratio` already treated
+a $0 price as "nothing to state"; the result, savings and plans code did not.
+No catalog entry had been free before.
+
+**Current decision**
+- Qwen4-35B-A3B: `license: open-weights`, the catalog's value for its other
+  open models (DeepSeek, Mistral). The bot's `open-source` came from
+  Alibaba's wording; no page names a license. Ratings as proposed (high,
+  high, medium, high), equal to `qwen3.8-flash`. No self-hosted route, per
+  `CATALOG_BOT.md`'s open-weights item.
+- Muse Ember 1.1: all four ratings stay at Muse Ember 1.0's `medium`. Meta
+  says 1.1 improves agentic tasks, coding subtasks and document and image
+  understanding, but calls Muse Ember "the efficient execution model" and
+  sends hard single-shot coding to Muse Spark. At `high` it would tie
+  `muse-spark-1.3` on reasoning and coding at a fraction of its price. The
+  price is stored as the current one, $0.00 with `effective_until:
+  "2026-12-15"` and `reverts_to` $0.07 / $0.35, as for the Gemini
+  introductory prices.
+- The capacity functions return `None` for a $0 price; every caller handles it
+  (result page hides the capacity block, the savings figure leaves the cheaper
+  model's capacity out, the plans page prints "No per-token charge listed" as
+  the comparison page does).
+- 18 failing tests re-derived from engine and app runs; none was weakened.
+  Counts: 49 models (39 active, 9 deprecated, 1 restricted), 115 routes, 49
+  with a direct-API route, 11 plans. The winner changes in 255 of 1,872
+  contexts (every language, budget band, one or two priorities); 190 once Muse
+  Ember 1.1's price reverts. Tests that name a cost-first winner now name
+  `muse-ember-1.1` and flip back to `qwen3.7-flash` on 2026-12-16:
+  `test_evaluator_scoring.py::test_cost_priority_picks_the_cheapest_qualifying_model`,
+  `test_explainer_reasons.py::test_cost_priority_explains_the_cheapest_model_and_its_weaknesses`,
+  and in `test_explainer_alternatives_outranked.py` the standout-reasons,
+  total-qualifying and outranked tests, plus the promos list in
+  `test_catalog_notices.py`. The web and what-if tests (share link, tie-break
+  sentence, price multiple, headlines, neighbors) run in Japanese, where Muse
+  Ember is not offered, so they do not depend on that date.
+
+**Status**
+Closed for the two models. On 2026-12-16 `test_catalog_dates.py` fails for
+`muse-ember-1.1`: set `cost.*` to `cost.reverts_to`, drop `effective_until` and
+`reverts_to`, and re-derive the tests named above. Not tried: Python 3.11
+(the environment's `python` has FastAPI below the `pyproject` floor).
+
+## Iteration #52
+
+**Observation**
 OpenAI shuts down `gpt-5`, `gpt-5-mini` and `gpt-5-nano` (and their
 dated snapshots `-2025-08-07`) on 2026-12-11. Its deprecations page,
 read as raw HTML on 2026-12-06
@@ -2624,3 +2714,16 @@ the graph's dated mark, and the comparator checks above. Three
 parametrized loader cases went with the models. A sweep of 432 engine
 contexts against `main` gave the same winner and alternatives in every
 one: the three were deprecated, so they never qualified. 359 pass.
+
+Landed on the branch on 2026-12-11 by merging `main` (Iterations #50 and
+#51, the shutdown notice and the header logo); this iteration was
+renumbered from #50 to #52. The deprecations page, checked again that
+day, had the same dates and replacements. Counts are now 46 models (39
+active, 6 deprecated, 1 restricted) and 112 routes, replacing the 44 and
+110 above. The sweep was run again against `main`: 1,872 contexts, no
+difference. The shutdown notice's tests used the three models as their
+examples: they now pin 2026-12-23 (`gpt-4o`, `claude-opus-4-5`). Two
+cases no longer occur in the real catalog and are set up in the test: a
+dated shutdown with no successor (`gpt-4o` with its `replacement`
+cleared) and more than three shutdowns inside the horizon (the horizon
+widened to 145 days). 374 pass on 3.11 and 3.13.

@@ -28,7 +28,7 @@ from decision.loader import (
 )
 from interfaces.web.access_context_form import access_context_from_form
 from interfaces.web.access_labels import guide_ref_url, humanize, requirement_label, route_note
-from interfaces.web.catalog_notices import badges_for, catalog_notices, short_date
+from interfaces.web.catalog_notices import badges_for, catalog_notices, retirement_banner, short_date
 from interfaces.web.graph_data import graph_items, ring_counts
 from interfaces.web.affordability import (
     capacity_bar_widths,
@@ -50,6 +50,7 @@ from interfaces.web.comparison import (
 from interfaces.web.context_form import InvalidFormError, context_from_form
 from interfaces.web.error_pages import install_error_pages
 from interfaces.web.plans_view import plans_context
+from interfaces.web.static_assets import static_url
 from interfaces.web.result_view import exact_ties, model_profile, other_alternatives, price_ratio, savings_summary
 from interfaces.web.use_case_matcher import match_use_case
 from interfaces.web.use_cases import USE_CASES
@@ -63,7 +64,20 @@ SUBSCRIPTIONS_DIR = BASE_DIR.parent.parent / "dataset" / "subscriptions"
 
 app = FastAPI(title="Model Compass")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+
+
+@app.middleware("http")
+async def revalidate_static_files(request: Request, call_next):
+    # For anything requested without the ?v= of static_assets.py: "no-cache"
+    # still caches, but asks first; an unchanged file costs a 304.
+    response = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
+templates.env.globals["static_url"] = static_url
 templates.env.filters["language_name"] = language_name
 templates.env.filters["requirement_label"] = requirement_label
 templates.env.filters["guide_ref_url"] = guide_ref_url
@@ -88,6 +102,7 @@ subscription_plan_names = {plan.plan_id: plan.plan_name for plan in subscription
 # midnight still counts days from the real "today".
 templates.env.globals["badges_for"] = lambda model: badges_for(model, models, date.today())
 templates.env.globals["catalog_notices"] = lambda: catalog_notices(models, date.today())
+templates.env.globals["retirement_banner"] = lambda: retirement_banner(catalog_notices(models, date.today()))
 templates.env.globals["graph_items"] = lambda recommendation: graph_items(
     recommendation, lambda model: badges_for(model, models, date.today())
 )
@@ -257,7 +272,11 @@ def _result_response(request: Request, form):
     if recommendation and budget_usd:
         input_capacity = estimated_input_capacity(budget_usd, recommendation.recommended)
         output_capacity = estimated_output_capacity(budget_usd, recommendation.recommended)
-        input_capacity_pct, output_capacity_pct = capacity_bar_widths(input_capacity, output_capacity)
+        if input_capacity is None or output_capacity is None:
+            # A free introductory price has no ceiling to show; the price row says it is free.
+            input_capacity = output_capacity = None
+        else:
+            input_capacity_pct, output_capacity_pct = capacity_bar_widths(input_capacity, output_capacity)
 
     savings = savings_summary(recommendation, candidates, budget_usd, context.priorities[0]) if recommendation else None
 

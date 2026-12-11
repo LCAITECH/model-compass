@@ -1,6 +1,6 @@
 # GPT-5 Mini
 
-Dataset entry: removed on its shutdown date, 2026-12-11 (Iteration #50). The last version of `dataset/models/gpt-5-mini.yaml` and its access route is at commit `9a5aeac`.
+Dataset entry: removed on its shutdown date, 2026-12-11 (Iteration #52). The last version of `dataset/models/gpt-5-mini.yaml` and its access route is at commit `9a5aeac`.
 Last verified: 2026-08-11 (quality.reasoning only — see Quality section below; everything else last touched 2026-08-07)
 
 See [README.md](README.md) for what this document is (and isn't) and
@@ -24,7 +24,7 @@ Source: [OpenAI deprecations](https://developers.openai.com/api/docs/deprecation
 
 **2026-12-03, recommended replacement.** OpenAI's deprecations page, re-read 2026-12-03, still lists `gpt-5-mini` and `gpt-5-mini-2025-08-07` as Deprecated, shutdown 11 December 2026, but the recommended replacement is now `gpt-6.1-terra`. The YAML `replacement` is `gpt-6-1-terra`, the catalog id already in this dataset. The previous value was `gpt-5-6-terra`.
 
-**2026-12-11, shut down and removed from the dataset (Iteration #50):** OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations), read as raw HTML on 2026-12-06, lists `gpt-5-mini` and `gpt-5-mini-2025-08-07` as Deprecated with shutdown date Dec 11, 2026. The YAML and its direct-API route leave the dataset on that date (Iteration #28); this note stays as the model's history.
+**2026-12-11, shut down and removed from the dataset (Iteration #52):** OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations), read as raw HTML on 2026-12-06, lists `gpt-5-mini` and `gpt-5-mini-2025-08-07` as Deprecated with shutdown date Dec 11, 2026. The YAML and its direct-API route leave the dataset on that date (Iteration #28); this note stays as the model's history. The model was retired on 2026-12-11; the replacement OpenAI points to is `gpt-6.1-terra` (`gpt-6-1-terra` in this catalog). Same dates and replacement on the page when it was checked again on 2026-12-11.
 
 
 ## Identity
