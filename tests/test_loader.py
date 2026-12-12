@@ -30,6 +30,7 @@ EXPECTED_IDS = {
     "gpt-5-6-sol",
     "claude-opus-4-5",
     "gpt-6-astra",
+    "gpt-6-3-astra",
     "qwen3.8-max",
     "qwen4-35b-a3b",
     "muse-ember-1.1",
@@ -57,7 +58,7 @@ EXPECTED_IDS = {
 def test_loads_all_real_models():
     models = load_dataset(DATASET_DIR)
 
-    assert len(models) == 46  # +qwen4-35b-a3b, muse-ember-1.1 (2026-12-09); +muse-wonder-1.0, muse-spark-1.3, qwen3.8-flash, qwen3.7-plus (2026-10-15); +qwen3.7-flash (2026-10-22); +gpt-6-1-terra (2026-10-27); +claude-fable-5-2, gemini-4-carbon, muse-ember-1.0 (2026-11-10); +mistral-large-4 (2026-11-03); +gemini-4-hydrogen (2026-11-20); -claude-sonnet-4-5 (shut down 2026-11-30); -gemini-2.5-pro, gemini-2.5-flash (shut down 2026-12-01); -gpt-5, gpt-5-mini, gpt-5-nano (shut down 2026-12-11)
+    assert len(models) == 47  # +gpt-6-3-astra (2026-12-12); +qwen4-35b-a3b, muse-ember-1.1 (2026-12-09); +muse-wonder-1.0, muse-spark-1.3, qwen3.8-flash, qwen3.7-plus (2026-10-15); +qwen3.7-flash (2026-10-22); +gpt-6-1-terra (2026-10-27); +claude-fable-5-2, gemini-4-carbon, muse-ember-1.0 (2026-11-10); +mistral-large-4 (2026-11-03); +gemini-4-hydrogen (2026-11-20); -claude-sonnet-4-5 (shut down 2026-11-30); -gemini-2.5-pro, gemini-2.5-flash (shut down 2026-12-01); -gpt-5, gpt-5-mini, gpt-5-nano (shut down 2026-12-11)
     assert all(isinstance(model, AIModel) for model in models)
     assert {model.id for model in models} == EXPECTED_IDS
 

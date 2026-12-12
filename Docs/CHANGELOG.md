@@ -19,6 +19,16 @@ public release to version against.
 
 ---
 
+## 2026-12-12 — GPT-6.3 Astra joins
+
+**Dataset, access routes, docs and tests. No change to the engine or the schema.**
+
+- **GPT-6.3 Astra joins** (OpenAI, released 2026-12-11): $8 / $40 per million tokens up to 272K input tokens (GPT-6 Astra is $10 / $50), 1,050,000-token context, 128K output, text, image and audio in. Available by API and on ChatGPT Plus and Pro. Ratings, accepted by the owner, are GPT-6 Astra's: reasoning, coding and instruction following very high, creative writing high. Sources: https://developers.openai.com/api/docs/models/gpt-6.3-astra and https://developers.openai.com/api/docs/pricing.
+- **Effect on recommendations,** measured over 1,872 contexts (every language, budget band and one or two priorities): no winner changes. It appears among the alternatives in 60.
+- **Tests:** two lists of models excluded by price or by language now include it.
+
+---
+
 ## 2026-12-11 — GPT-5, GPT-5 Mini and GPT-5 Nano leave the catalog
 
 **Dataset, docs and tests. No change to the engine or the schema.**

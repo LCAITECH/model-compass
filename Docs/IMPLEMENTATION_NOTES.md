@@ -2727,3 +2727,25 @@ cases no longer occur in the real catalog and are set up in the test: a
 dated shutdown with no successor (`gpt-4o` with its `replacement`
 cleared) and more than three shutdowns inside the horizon (the horizon
 widened to 145 days). 374 pass on 3.11 and 3.13.
+
+## Iteration #53
+
+**Observation**
+`bot/catalog-2026-12-12` admits GPT-6.3 Astra, released 2026-12-11. It is
+the first bot branch in the format of Iteration #50: dataset files, model
+note, count edits and one findings file, with `CHANGELOG.md` and this file
+untouched. Its objective values match OpenAI's model, pricing, changelog
+and deprecations pages and ChatGPT's plan table, read again on 2026-12-12.
+It arrived with two tests red, both lists of excluded models that the new
+entry joins.
+
+**Current decision**
+Applied by hand onto `main`. The owner accepted the bot's ratings, equal to
+`gpt-6-astra`'s. The two expected sets gained `gpt-6-3-astra`; no assertion
+was loosened. 47 models, 114 routes, 47 with a direct-API route. Over 1,872
+contexts no winner changes; the new entry is among the alternatives in 60.
+GPT-6 Astra is not deprecated by OpenAI and stays.
+
+**Status**
+Closed. The new hand-off format worked on its first branch, which closes
+the open point of Iteration #50.

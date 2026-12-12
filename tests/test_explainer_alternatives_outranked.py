@@ -110,6 +110,7 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
     # 2026-12-11: so did gpt-5, gpt-5-mini and gpt-5-nano (Iteration #52).
     assert {excl.model.id for excl in recommendation.excluded} == {
         "gemini-4-hydrogen",
+        "gpt-6-3-astra",  # 2026-12-12: curated OpenAI list, no "ko"
         "mistral-large-3",
         "gemini-2.5-flash-lite",
         "gemini-3.1-flash-lite",

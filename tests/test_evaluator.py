@@ -133,7 +133,15 @@ def test_high_budget_excludes_the_very_high_cost_tier(models):
     # 2026-11-10: claude-fable-5-2 is $8/$40, still above the $30 ceiling.
     # 2026-12-01: gpt-5-6-sol's promotion ended; back at $5/$30 ($35
     # blended), it is over the ceiling again (Iteration #49).
-    assert over_budget == {"claude-fable-5", "claude-fable-5-1", "claude-fable-5-2", "gpt-5-6-sol", "gpt-6-astra"}
+    # 2026-12-12: gpt-6-3-astra is $8/$40 ($48 blended), also above it.
+    assert over_budget == {
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-fable-5-2",
+        "gpt-5-6-sol",
+        "gpt-6-astra",
+        "gpt-6-3-astra",
+    }
 
 
 def test_very_high_budget_admits_every_language_qualifying_model(models):
