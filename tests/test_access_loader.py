@@ -77,10 +77,11 @@ def test_loads_all_real_access_routes():
     #   muse-ember-1.1.
     # - 3 routes 2026-12-11 (Iteration #52): gpt-5, gpt-5-mini and
     #   gpt-5-nano shut down (direct API each).
-    assert len(routes) == 112
+    # + 2 routes 2026-12-12: gpt-6-3-astra (direct API and ChatGPT subscription).
+    assert len(routes) == 114
     assert all(isinstance(route, AccessRoute) for route in routes)
     model_ids_with_direct_api = {route.model_id for route in routes if route.route_id.endswith("-direct-api")}
-    assert len(model_ids_with_direct_api) == 46  # one per model in the dataset
+    assert len(model_ids_with_direct_api) == 47  # one per model in the dataset
 
 
 def test_loads_all_real_subscriptions():

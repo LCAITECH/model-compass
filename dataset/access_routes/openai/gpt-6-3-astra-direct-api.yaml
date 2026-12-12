@@ -1,0 +1,29 @@
+provider: OpenAI
+model_id: gpt-6-3-astra
+access:
+  surface: direct_api
+  access_method: "API key (Responses/Chat Completions)"
+  capabilities: [prototype, build, automation]
+  guide_ref: openai#direct-api
+eligibility:
+  requirements:
+    - kind: api_billing_linked
+  region_scope: account_dependent
+economics:
+  billing_owner: OpenAI
+  billing_scheme: api_token
+  quota_scope: organization
+  production_allowed: true
+evidence:
+  source_url: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+  consulted_at: "2026-12-12"
+  status: confirmed
+  caveat: "Ordinary self-serve API access with the standard usage tiers (Build, Launch, Grow). Available in the Responses API and Chat Completions; tools such as web search and computer use are offered through the Responses API, which is also where audio input is accepted. Prompts over 272K input tokens are billed at long-context rates for the whole request ($16 input and $60 output per million tokens). Batch is half the Standard rate and Fast mode twice; Ultrafast mode is not supported. API usage is billed separately from ChatGPT and needs its own payment method under API billing."
+# Sources, read 2026-12-12:
+# - https://developers.openai.com/api/docs/models/gpt-6.3-astra: endpoints Chat
+#   Completions, Responses, Batch "Supported"; "Supported tools ... when using the
+#   Responses API"; rate limits Build 5,000 RPM / 1,000,000 TPM, Launch 10,000 /
+#   4,000,000, Grow 15,000 / 40,000,000; long-context rates; "supports Fast mode
+#   but doesn't support Ultrafast mode".
+# - https://developers.openai.com/api/docs/changelog (Dec 11, 2026): "available in
+#   the Responses API and Chat Completions".
