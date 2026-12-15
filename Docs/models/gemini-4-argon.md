@@ -1,7 +1,6 @@
 # Gemini 4 Argon
 
-Dataset entry: [`dataset/models/gemini-4-argon.yaml`](../../dataset/models/gemini-4-argon.yaml)
-Access route: [`dataset/access_routes/google/gemini-4-argon-direct-api.yaml`](../../dataset/access_routes/google/gemini-4-argon-direct-api.yaml)
+Dataset entry: removed on its shutdown date, 2026-12-15. The last version of `dataset/models/gemini-4-argon.yaml` and its access routes (`gemini-4-argon-direct-api`, `gemini-4-argon-ai-studio`) is at commit `7c4477c`.
 Last verified: 2026-10-14 (access routes re-read 2026-10-17); lifecycle updated 2026-12-03
 
 See [README.md](README.md) for what this document is (and isn't) and
@@ -229,3 +228,5 @@ New entry. Objective fields confirmed against Google's own pages,
 except `languages` (not published, curated set reused) and `json_mode`
 (not itemized, inferred from structured outputs). Quality ratings are
 editorial and flagged for owner review.
+
+**2026-12-15, shut down and removed from the dataset:** Google's [deprecations page](https://aistudio.google.com/docs/deprecations), read as raw HTML on 2026-12-15, lists `gemini-4-argon` with shutdown date "December 15, 2026" and recommended replacement `gemini-4-carbon`: "`gemini-4-argon` is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to `gemini-4-argon` will automatically route to `gemini-4-carbon` at Gemini 4 Carbon rates." The shutdown date has been reached, so `dataset/models/gemini-4-argon.yaml` and its access routes (`gemini-4-argon-direct-api`, `gemini-4-argon-ai-studio`) are removed (`CATALOG_BOT.md`, section 4). This page stays as the record of the entry; it is no longer loaded by the engine.
