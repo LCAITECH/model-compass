@@ -107,7 +107,8 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
     # 2026-11-20: gemini-4-hydrogen joins the excluded (curated Gemini list, no "ko").
     # 2026-11-30 and 2026-12-01: claude-sonnet-4-5, gemini-2.5-pro and
     # gemini-2.5-flash shut down and left the dataset (Iterations #48 and #49);
-    # 2026-12-11: so did gpt-5, gpt-5-mini and gpt-5-nano (Iteration #52).
+    # 2026-12-11: so did gpt-5, gpt-5-mini and gpt-5-nano (Iteration #52), and
+    # 2026-12-15: gemini-4-argon (Iteration #54).
     assert {excl.model.id for excl in recommendation.excluded} == {
         "gemini-4-hydrogen",
         "gpt-6-3-astra",  # 2026-12-12: curated OpenAI list, no "ko"
@@ -143,7 +144,6 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
         "gpt-6-1-sol",
         "gpt-6-1-terra",
         "gpt-6-luna",
-        "gemini-4-argon",
         "muse-wonder-1.0",
         "muse-spark-1.3",
         "claude-fable-5-2",

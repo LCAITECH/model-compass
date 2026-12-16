@@ -145,13 +145,13 @@ def test_the_real_dataset_marks_exactly_the_provider_deprecated_models(models):
     # 2026-11-24 (Iteration #47); Claude Sonnet 4.5 removed on its shutdown
     # date, 2026-11-30 (Iteration #48); Gemini 2.5 Pro and 2.5 Flash removed
     # on theirs, 2026-12-01, and Gemini 4 Argon added 2026-12-03 (Iteration #49);
-    # GPT-5, GPT-5 Mini and GPT-5 Nano removed on 2026-12-11 (Iteration #52).
+    # GPT-5, GPT-5 Mini and GPT-5 Nano removed on 2026-12-11 (Iteration #52);
+    # Gemini 4 Argon removed on 2026-12-15 (Iteration #54).
     deprecated = {m.id for m in models if m.lifecycle.deprecated}
 
     assert deprecated == {
         "claude-opus-4-5",
         "gemini-3.5-flash",
-        "gemini-4-argon",
         "gemini-3.7-flash",
         "gpt-4o",
         "mistral-large-3",
@@ -194,5 +194,5 @@ def test_every_model_in_the_real_dataset_has_a_sourced_release_date(models):
     # is cited in the YAML comment above the lifecycle block.
     assert all(m.lifecycle.release_date for m in models)
     by_id = {m.id: m.lifecycle.release_date for m in models}
-    assert by_id["gemini-4-argon"] == "2026-10-13"
+    assert by_id["gemini-4-carbon"] == "2026-11-10"
     assert by_id["gpt-4o"] == "2024-05-13"

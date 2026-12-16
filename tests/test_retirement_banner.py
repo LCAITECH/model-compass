@@ -37,7 +37,7 @@ def test_banner_lists_only_shutdowns_inside_the_horizon_soonest_first(models):
 
 
 def test_a_far_off_shutdown_or_one_without_a_date_is_not_a_banner(models):
-    # 2026-10-14: the nearest published shutdown (gemini-4-argon, 2026-12-15) is 62 days away.
+    # 2026-10-14: the nearest published shutdown (gpt-4o, 2027-01-14) is 92 days away.
     assert retirement_banner(catalog_notices(models, date(2026, 10, 14))) == ()
 
 
@@ -69,15 +69,16 @@ def test_a_model_without_a_successor_in_the_catalog_says_so(client, models, monk
 
 def test_banner_names_three_and_points_to_the_radar_for_the_rest(client, monkeypatch):
     # The catalog never has four shutdowns within 30 days of each other now,
-    # so the horizon is widened to reach four real ones.
+    # so the horizon is widened to reach four real ones. Since gemini-4-argon
+    # left (Iteration #54) the fourth is gemini-3.1-flash-lite, 150 days away.
     _pin(monkeypatch, date(2026, 12, 8))
-    monkeypatch.setattr(catalog_notices_module, "BANNER_HORIZON_DAYS", 145)
+    monkeypatch.setattr(catalog_notices_module, "BANNER_HORIZON_DAYS", 150)
 
     html = client.get("/compare").text
 
     listed = html.split("retire-banner-list")[1].split("retire-banner-more")[0]
     assert listed.count("<li><strong>") == 3
-    assert "Mistral Large 3" not in listed
+    assert "Mistral Large 3" in listed and "Gemini 3.1 Flash-Lite" not in listed
     assert "+1 more in the catalog radar" in html
 
 

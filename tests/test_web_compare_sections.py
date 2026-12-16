@@ -17,12 +17,11 @@ from interfaces.web.comparison import build_comparison, context_fit, row_counts,
 from tests.conftest import ACCESS_ROUTES_DIR, SUBSCRIPTIONS_DIR
 
 TODAY = date(2026, 10, 14)
-ARGON = "gemini-4-argon"  # released 2026-10-13; deprecated 2026-12-03, shutdown 2026-12-15
-# Argon was this file's new-and-on-a-promo example until Iteration #49; these stand in.
+# gemini-4-argon was this file's new-and-on-a-promo example until Iteration #49; these stand in.
 WONDER = "muse-wonder-1.0"  # released 2026-10-12
 FLASH = "gemini-3.8-flash"  # introductory price through 2026-12-31
 HYDROGEN = "gemini-4-hydrogen"  # Gemini app and Antigravity on the same four plans
-CARBON = "gemini-4-carbon"  # active, no dated change announced
+CARBON = "gemini-4-carbon"  # active, no dated change; took over from Argon, shut down 2026-12-15 (Iteration #54)
 HAIKU = "claude-haiku-5-5"
 # Latest dated deprecation (2027-04-30, replacement mistral-large-4); was
 # gpt-5-nano until it shut down on 2026-12-11 (Iteration #52).
@@ -111,16 +110,16 @@ def test_monthly_amount_section_shows_both_bounds_and_the_price_to_come(models, 
 
 
 def test_no_monthly_amount_section_without_an_amount(models, access_routes):
-    sections = _build(models, access_routes, ARGON, HAIKU)
+    sections = _build(models, access_routes, CARBON, HAIKU)
 
     assert not any(section["title"].startswith("What $") for section in sections)
 
 
 def test_price_bars_and_ratios_compare_only_the_selected_models(models, access_routes):
-    sections = _build(models, access_routes, ARGON, HAIKU)
+    sections = _build(models, access_routes, CARBON, HAIKU)
 
-    argon, haiku = _row(sections, "Input")["cells"]
-    assert (argon["bar"], argon["ratio"]) == (100, "40×")  # $4.00 vs $0.10 since 2026-12-01
+    carbon, haiku = _row(sections, "Input")["cells"]
+    assert (carbon["bar"], carbon["ratio"]) == (100, "40×")  # $4.00 vs $0.10 since 2026-12-01
     assert (haiku["bar"], haiku["ratio"], haiku["best"]) == (2.5, None, True)
 
 
@@ -158,7 +157,7 @@ def test_rows_that_read_the_same_are_flagged_and_counted(models, access_routes):
 
 
 def test_the_engine_row_is_never_hidden_as_same(models, access_routes):
-    selected = _by_id(models, ARGON, HAIKU)
+    selected = _by_id(models, CARBON, HAIKU)
     fit = context_fit(selected, models, _context())
 
     sections = build_comparison(selected, access_routes, fit, all_models=models, today=TODAY)
@@ -206,7 +205,7 @@ def test_orbit_lights_exactly_the_selected_models(models):
 
 
 def test_constellation_vertices_sit_on_the_fixed_rings(models):
-    shapes = constellations(_by_id(models, ARGON, HAIKU))
+    shapes = constellations(_by_id(models, CARBON, HAIKU))
 
     for shape in shapes:
         for vertex in shape["vertices"]:
@@ -226,20 +225,20 @@ def test_token_and_dollar_formatting():
 def test_compare_page_renders_the_new_pieces(client):
     response = client.get(
         "/compare",
-        params=[("m", ARGON), ("m", HAIKU), ("monthly_budget_usd", "20")],
+        params=[("m", CARBON), ("m", HAIKU), ("monthly_budget_usd", "20")],
     )
 
     assert response.status_code == 200
     for fragment in ("What $20 a month buys", "only-diff", "Constellations", "picker-chip", "compare-cards"):
         assert fragment in response.text
     assert "orbit-svg" not in response.text  # no context, no engine verdict
-    assert 'aria-label="Remove Gemini 4 Argon"' in response.text
+    assert 'aria-label="Remove Gemini 4 Carbon"' in response.text
 
 
 def test_compare_page_with_context_draws_the_orbit_and_podium(client):
     response = client.get(
         "/compare",
-        params=[("m", ARGON), ("m", HAIKU), ("language", "en"), ("budget", "very_high"), ("priority_1", "coding")],
+        params=[("m", CARBON), ("m", HAIKU), ("language", "en"), ("budget", "very_high"), ("priority_1", "coding")],
     )
 
     assert "orbit-svg" in response.text

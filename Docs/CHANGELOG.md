@@ -19,6 +19,17 @@ public release to version against.
 
 ---
 
+## 2026-12-16 — Gemini 4 Argon leaves the catalog
+
+**Dataset, docs and tests. No change to the engine or the schema.**
+
+- **What changed at Google.** Gemini 4 Argon reached its shutdown date on 15 December 2026. It can no longer be selected in Google AI Studio, and API requests to it are routed to Gemini 4 Carbon at Carbon's rates. Source: https://aistudio.google.com/docs/deprecations (checked 2026-12-15).
+- **What changes here.** The model and its two access routes (API and AI Studio) are removed: 46 models, 112 routes. The Google AI Plus plan no longer lists Argon as an exclusion, since no plan has it now. Its page in `Docs/models/` stays as the record.
+- **Effect on recommendations:** none. Argon was already deprecated, so the engine never recommended it.
+- **Tests:** 21 used Argon as their example and now use models still in the catalog.
+
+---
+
 ## 2026-12-12 — GPT-6.3 Astra joins
 
 **Dataset, access routes, docs and tests. No change to the engine or the schema.**

@@ -2,7 +2,6 @@ provider: Google
 plan_name: Google AI Plus
 surface_entitlements: [consumer_subscription]
 documented_exclusions:
-  - "Gemini 4 Argon is not included (Google AI Pro and Ultra only, in the Gemini app, AI Studio and Antigravity)"
   - "No Google Cloud credits: the Google Developer Program credits come with Google AI Pro or AI Ultra only"
   - "Direct Gemini API use is billed separately"
 region_scope: account_dependent
@@ -27,8 +26,5 @@ api_credits: null
 # - No credits: "With Google AI Pro or AI Ultra, you will receive $10, $40, or
 #   $100 in Google Cloud credits" (https://developers.google.com/profile/help/benefits);
 #   the plans table's credit row has no Plus entry.
-# - Argon exclusion: https://antigravity.google/docs/models ("Free & Google AI Plus":
-#   ❌ for Gemini 4 Argon); on the plans page "Includes Gemini 4 Argon" heads
-#   only the Pro and Ultra cards.
 # - No playground_or_studio entitlement: the plans table gives Plus the same
 #   "Limited" AI Studio and Antigravity levels as no plan.

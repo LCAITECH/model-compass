@@ -12,7 +12,7 @@ from decision.loader import load_access_routes
 from interfaces.web.comparison import MAX_COMPARED, build_comparison, context_fit, parse_selection
 from tests.conftest import ACCESS_ROUTES_DIR
 
-ARGON = "gemini-4-argon"
+# Stands in for gemini-4-argon since it shut down on 2026-12-15 (Iteration #54).
 CARBON = "gemini-4-carbon"
 HAIKU = "claude-haiku-5-5"
 # The catalog's latest dated deprecation (shutdown 2027-04-30, replacement
@@ -45,17 +45,17 @@ def test_compare_without_selection_shows_only_the_picker(client):
 
 
 def test_compare_two_models_renders_a_side_by_side_table(client):
-    response = client.get("/compare", params=[("m", ARGON), ("m", HAIKU)])
+    response = client.get("/compare", params=[("m", CARBON), ("m", HAIKU)])
 
     assert response.status_code == 200
     assert "compare-table" in response.text
-    assert "Gemini 4 Argon" in response.text
+    assert "Gemini 4 Carbon" in response.text
     assert "Claude Haiku 5.5" in response.text
     assert "Price per 1M tokens" in response.text
 
 
 def test_compare_one_model_asks_for_a_second(client):
-    response = client.get("/compare", params=[("m", ARGON)])
+    response = client.get("/compare", params=[("m", CARBON)])
 
     assert response.status_code == 200
     assert "compare-table" not in response.text
@@ -63,7 +63,7 @@ def test_compare_one_model_asks_for_a_second(client):
 
 
 def test_compare_ignores_unknown_ids_and_blanks(client):
-    response = client.get("/compare", params=[("m", ARGON), ("m", ""), ("m", "no-such-model"), ("m", HAIKU)])
+    response = client.get("/compare", params=[("m", CARBON), ("m", ""), ("m", "no-such-model"), ("m", HAIKU)])
 
     assert response.status_code == 200
     assert "compare-table" in response.text
@@ -116,8 +116,8 @@ def test_no_best_mark_when_values_are_identical(models, access_routes):
 
 
 def test_unpublished_max_output_is_shown_as_such_and_never_best(models, access_routes):
-    haiku, argon = _by_id(models, HAIKU, ARGON)
-    unpublished = replace(argon, operational=Operational(context_window=1000, max_output=None))
+    haiku, carbon = _by_id(models, HAIKU, CARBON)
+    unpublished = replace(carbon, operational=Operational(context_window=1000, max_output=None))
 
     sections = build_comparison([haiku, unpublished], access_routes)
 
@@ -199,14 +199,14 @@ def test_context_fit_excludes_a_deprecated_model_and_names_its_successor(models)
 def test_context_fit_handles_a_context_nothing_qualifies_for(models):
     context = _context(language="xx")  # no model supports it
 
-    fit = context_fit(_by_id(models, ARGON, HAIKU), models, context)
+    fit = context_fit(_by_id(models, CARBON, HAIKU), models, context)
 
     assert fit["winner"] is None and fit["total"] == 0
     assert all(cell["text"] == "Excluded" and cell["reasons"] for cell in fit["cells"])
 
 
 def test_build_comparison_puts_the_context_row_first_only_when_given(models, access_routes):
-    selected = _by_id(models, ARGON, HAIKU)
+    selected = _by_id(models, CARBON, HAIKU)
     fit = context_fit(selected, models, _context())
 
     with_fit = build_comparison(selected, access_routes, fit)
@@ -219,7 +219,7 @@ def test_build_comparison_puts_the_context_row_first_only_when_given(models, acc
 def test_compare_page_shows_the_engine_row_when_context_is_given(client):
     response = client.get(
         "/compare",
-        params=[("m", ARGON), ("m", HAIKU), ("language", "en"), ("budget", "very_high"), ("priority_1", "coding")],
+        params=[("m", CARBON), ("m", HAIKU), ("language", "en"), ("budget", "very_high"), ("priority_1", "coding")],
     )
 
     assert response.status_code == 200
@@ -228,13 +228,13 @@ def test_compare_page_shows_the_engine_row_when_context_is_given(client):
 
 
 def test_compare_page_without_context_has_no_engine_row(client):
-    response = client.get("/compare", params=[("m", ARGON), ("m", HAIKU)])
+    response = client.get("/compare", params=[("m", CARBON), ("m", HAIKU)])
 
     assert "Engine result" not in response.text
 
 
 def test_compare_page_reports_an_incomplete_context_but_keeps_the_table(client):
-    response = client.get("/compare", params=[("m", ARGON), ("m", HAIKU), ("language", "en")])
+    response = client.get("/compare", params=[("m", CARBON), ("m", HAIKU), ("language", "en")])
 
     assert response.status_code == 200
     assert "Choose a budget." in response.text

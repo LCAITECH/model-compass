@@ -2749,3 +2749,27 @@ GPT-6 Astra is not deprecated by OpenAI and stays.
 **Status**
 Closed. The new hand-off format worked on its first branch, which closes
 the open point of Iteration #50.
+
+## Iteration #54
+
+**Observation**
+`gemini-4-argon` reached its shutdown date, 2026-12-15. Bot PR #12
+(`bot/catalog-2026-12-15`, commit `28a921a`) removes it with its two routes.
+Google's deprecations page, read on 2026-12-15, matches. The removal turned
+21 tests red, all using Argon as their example, 14 of them in the comparator.
+
+**Current decision**
+Applied by hand onto `main`. The comparator's examples move to
+`gemini-4-carbon` (same price and limits, active). The notices' dated shutdown
+moves to `gpt-4o`, and a made-up model keeps the "deprecated while still
+recent" case, which no real model shows any more. The banner test widens its
+horizon from 145 to 150 days, so the fourth shutdown is
+`gemini-3.1-flash-lite`. `google-ai-plus.yaml` drops its Argon exclusion and
+the comment that sourced it.
+
+**Status**
+Closed. 46 models, 112 routes, 11 plans. A 1,872-context sweep against the
+previous dataset gives the same winner and alternatives in every one. 373
+tests pass and one fails: the date alarm for `muse-ember-1.1`, whose
+introductory price ended on 2026-12-15. That change is the same PR's second
+commit (`8bf0896`) and waits for the owner.

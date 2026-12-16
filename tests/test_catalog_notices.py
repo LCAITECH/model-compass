@@ -32,21 +32,29 @@ def _by_id(models, model_id):
     return next(m for m in models if m.id == model_id)
 
 
-def test_new_and_introductory_price_badges_carry_their_dates(models):
+def test_new_and_introductory_price_badges_carry_their_dates(models, make_model):
     # Until 2026-12-03 gemini-4-argon carried both badges (released
     # 2026-10-13, $2/$10 through 2026-11-30). Its introductory price ended
     # and Google deprecated it (Iteration #49), so a recent release and a
-    # model still on an introductory price stand in for it.
+    # model still on an introductory price stand in for it. It left the
+    # dataset on 2026-12-15 (Iteration #54): gpt-4o is the dated shutdown, and
+    # a made-up model keeps the "deprecated while still recent" case.
     new = badges_for(_by_id(models, "muse-wonder-1.0"), models, TODAY)
     promo = badges_for(_by_id(models, "gemini-3.8-flash"), models, TODAY)
-    argon = badges_for(_by_id(models, "gemini-4-argon"), models, TODAY)
+    leaving = badges_for(_by_id(models, "gpt-4o"), models, TODAY)
+    recent = make_model(
+        "recent",
+        lifecycle=Lifecycle(LifecycleStatus.DEPRECATED, "2026-12-15", release_date="2026-10-13"),
+    )
+    recent_badges = badges_for(recent, [recent], TODAY)
 
     assert new.new.days_ago == 2 and new.promo is None and new.retiring is None
     assert (promo.promo.ends, promo.promo.reverts_on, promo.promo.days_left) == ("2026-12-31", "2027-01-01", 78)
     assert (promo.promo.now, promo.promo.then) == ((0.75, 3.75), (1.5, 7.5))
     assert promo.new is None and promo.retiring is None
-    assert argon.new is None and argon.promo is None
-    assert argon.retiring.days_left == 62 and argon.retiring.replacement.id == "gemini-4-carbon"
+    assert leaving.new is None and leaving.promo is None
+    assert leaving.retiring.days_left == 92 and leaving.retiring.replacement.id == "gpt-6-luna"
+    assert recent_badges.new is None and recent_badges.retiring.days_left == 62
 
 
 def test_new_lasts_exactly_the_window(make_model):
@@ -86,17 +94,18 @@ def test_retiring_lists_dated_shutdowns_first_then_routed_ones(models):
     # 2026-12-15 (62 days), so the GPT-5 snapshots lead (Iteration #49).
     # 2026-12-11: the GPT-5 snapshots (58 days) shut down and left the
     # dataset, so gemini-4-argon leads (Iteration #52).
+    # 2026-12-15: gemini-4-argon shut down and left too, so gpt-4o leads
+    # (Iteration #54).
     assert [r.model.id for r in retiring] == [
-        "gemini-4-argon",  # 62 days
         "gpt-4o",  # 92 days
         "claude-opus-4-5",  # 100 days
         "mistral-large-3",  # 198 days
         "gemini-3.1-flash-lite",  # 205 days, active
         "gemini-3.5-flash", "gemini-3.7-flash",  # no date
     ]
-    assert retiring[0].days_left == 62 and retiring[0].replacement.name == "Gemini 4 Carbon"
-    assert retiring[1].replacement.name == "GPT-6 Luna"
-    assert not retiring[4].deprecated
+    assert retiring[0].days_left == 92 and retiring[0].replacement.name == "GPT-6 Luna"
+    assert retiring[1].replacement.name == "Claude Opus 5.5"
+    assert not retiring[3].deprecated
 
 
 def test_catalog_lists_new_releases_and_promos_soonest_first(models):
@@ -148,7 +157,8 @@ def test_result_page_dock_explains_the_winners_introductory_price(client, pinned
     # 2026-11-30: claude-sonnet-4-5 shut down and left the dataset (10).
     # 2026-12-01..03: gemini-2.5-pro and -flash left, gemini-4-argon is deprecated (9).
     # 2026-12-11: gpt-5, gpt-5-mini and gpt-5-nano left (6).
-    assert "6 models deprecated by their providers" in html
+    # 2026-12-15: gemini-4-argon left (5).
+    assert "5 models deprecated by their providers" in html
     assert 'data-promo="Dec 31, 2026"' in html
 
 
