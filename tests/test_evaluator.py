@@ -43,8 +43,10 @@ def test_disqualifies_models_that_dont_support_the_language(models):
     # 2026-11-06: mistral-large-3 is deprecated, so it no longer qualifies.
     # 2026-11-19: mistral-large-4 (curated list with "ko") qualifies.
     # 2026-12-09: qwen4-35b-a3b (same curated Qwen list) qualifies (Iteration #51).
+    # 2026-12-16: so does qwen4-max (Iteration #56).
     assert {c.model.id for c in qualifying} == {
         "mistral-large-4",
+        "qwen4-max",
         "qwen3.8-max",
         "qwen3.8-flash",
         "qwen3.7-plus",

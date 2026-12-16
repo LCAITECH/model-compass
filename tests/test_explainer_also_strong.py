@@ -61,7 +61,9 @@ def test_also_strong_options_is_not_capped_at_max_alternatives(models):
     # 1.0 like the winner) joins it too: 15.
     # 2026-12-01..03 (Iteration #49): gpt-5-6-sol is back at $5/$30, over
     # the high band, and gemini-4-argon is deprecated, so both leave: 13.
-    assert len(recommendation.also_strong_options) == 13
+    # 2026-12-16 (Iteration #56): gpt-6-2-sol, qwen4-max and gemini-4-neon
+    # (very_high reasoning, all inside the high band) join: 16.
+    assert len(recommendation.also_strong_options) == 16
     assert {a.model.id for a in recommendation.also_strong_options} == {
         "claude-opus-4-8",
         "claude-opus-5",
@@ -73,11 +75,14 @@ def test_also_strong_options_is_not_capped_at_max_alternatives(models):
         "gemini-3.8-flash",
         "gemini-4-carbon",
         "gemini-4-hydrogen",
+        "gemini-4-neon",
         "gpt-6-1-sol",
+        "gpt-6-2-sol",
         "muse-wonder-1.0",
         "qwen3.8-max",
+        "qwen4-max",
     }
-    assert [a.rank for a in recommendation.also_strong_options] == list(range(2, 15))  # score-sorted, contiguous
+    assert [a.rank for a in recommendation.also_strong_options] == list(range(2, 18))  # score-sorted, contiguous
 
 
 def test_also_strong_options_excludes_close_score_but_unfair_quality_gap(models):

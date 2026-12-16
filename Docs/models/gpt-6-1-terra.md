@@ -1,7 +1,7 @@
 # GPT-6.1 Terra
 
 Dataset entry: [`dataset/models/gpt-6-1-terra.yaml`](../../dataset/models/gpt-6-1-terra.yaml)
-Last verified: 2026-10-27
+Last verified: 2026-10-27; free access and ChatGPT route 2026-12-16
 
 See [README.md](README.md) for what this document is (and isn't) and
 the sourcing rule it follows. Proposed from the 2026-10-27 daily
@@ -92,20 +92,22 @@ is 2x Standard. None of these has a schema field.
 
 ## Access
 
-Direct API only in this entry. Rate limits on the model page: Build
+Two routes: the direct API and ChatGPT. Rate limits on the model page: Build
 5,000 RPM / 1,000,000 TPM, Launch 10,000 RPM / 4,000,000 TPM, Grow
 15,000 RPM / 40,000,000 TPM.
 
-**Free access (`access.has_free_access`):** `false`. The model page lists
-no free API tier, and OpenAI's announcement makes it available "to all
-Plus, Pro, Enterprise, and Edu users in ChatGPT Work and Codex": the free
-ChatGPT plan is not named (Iteration #32).
+**Free access (`access.has_free_access`):** `true` since 2026-12-16,
+through the consumer app, not the API. ChatGPT's plan comparison table
+(`chatgpt.com/pricing`, raw HTML, read 2026-12-16) marks GPT-6.1 Terra as
+included on Free and Go, and a free consumer plan that names the model
+counts (Iteration #32), as for GPT-6 Luna. The API still has no free tier
+("Free: Not supported" on the model page).
 
-**ChatGPT route: not added.** Section 5 of `CATALOG_BOT.md` needs the
-plan's own page to name the model. ChatGPT's plan page
-(`chatgpt.com/pricing`) could not be read from the audit's network on
-2026-10-27 (HTTP 403), and the announcement is not a plan page. The
-route can be added once the plan table is read.
+**ChatGPT route:** added 2026-12-16 from the same table: "Yes" on Plus,
+"Expanded" on Pro. On 2026-10-27 that page could not be read from the
+audit's network (HTTP 403), and OpenAI's announcement, which names only
+Plus, Pro, Enterprise and Edu in ChatGPT Work and Codex, is not a plan
+page. So the entry started with `false` and no ChatGPT route.
 
 ## Sources
 
@@ -116,6 +118,7 @@ route can be added once the plan table is read.
 - [GPT-6 guide](https://developers.openai.com/api/docs/guides/latest-model)
 - [Introducing GPT-6.1 Terra](https://openai.com/index/introducing-gpt-6-1-terra)
 - [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations): not listed
+- [ChatGPT plans](https://chatgpt.com/pricing): Free, Go, Plus and Pro (2026-12-16)
 
 Accessed 2026-10-27, official OpenAI pages only.
 

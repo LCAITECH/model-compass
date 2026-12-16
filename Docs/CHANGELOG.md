@@ -19,6 +19,19 @@ public release to version against.
 
 ---
 
+## 2026-12-16 — GPT-6.2 Sol, Qwen4-Max and Gemini 4 Neon join; GPT-6.1 Terra is free in ChatGPT
+
+**Dataset, access routes, docs and tests. No change to the engine or the schema.**
+
+- **GPT-6.2 Sol joins** (OpenAI, released 2026-11-17): $2 / $10 per million tokens, 1,050,000-token context, 128K output, text and image in. It is the model OpenAI now suggests for balancing intelligence and cost. Available by API and on ChatGPT Plus and Pro. The owner rated it like GPT-6.1 Sol, which has the same price. Source: https://developers.openai.com/api/docs/models/gpt-6.2-sol.
+- **Qwen4-Max joins** (Alibaba Cloud, released 2026-11-16): $1.50 / $4.50 at the International scope, 1,000,000-token context, 128K output, text, image and video in. Same ratings as Qwen3.8-Max at a lower price. Source: https://www.alibabacloud.com/help/en/model-studio/qwen4-max.
+- **Gemini 4 Neon joins** (Google, released 2026-11-18): $3 / $15, 1,048,576-token context, 65,536 output by default. Available by API, in AI Studio, the Gemini app and Antigravity on Google AI Pro and Ultra, and on Vertex AI. Source: https://aistudio.google.com/docs/models/gemini-4-neon.
+- **GPT-6.1 Terra is marked as having free access** and gains a ChatGPT route. ChatGPT's plan table lists it on every plan, including Free. That page could not be read when the model was added. Source: https://chatgpt.com/pricing.
+- **Effect on recommendations,** measured over 1,872 contexts (every language, budget band and one or two priorities): the winner changes in 6, all from Qwen3.8-Max to Qwen4-Max. GPT-6.2 Sol appears among the alternatives in 160: it ties with GPT-6.1 Sol, which is listed first. Gemini 4 Neon is not recommended in any, because Gemini 4 Hydrogen has the same ratings at half the price; Google's case for Neon is speed, which this catalog does not measure.
+- 49 models, 121 routes.
+
+---
+
 ## 2026-12-16 — Muse Ember 1.1 is no longer free
 
 **Dataset, docs and tests. No change to the engine or the schema.**

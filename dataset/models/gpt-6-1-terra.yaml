@@ -47,11 +47,13 @@ ecosystem:
   integration_ease: high
   maturity: stable
 
-# No free path: the model page lists only paid usage tiers (Build/Launch/Grow),
-# and OpenAI's announcement names Plus, Pro, Enterprise and Edu in ChatGPT, not Free.
-# Source: https://openai.com/index/introducing-gpt-6-1-terra (read 2026-10-27).
+# Free through ChatGPT's Free plan, whose plan table marks GPT-6.1 Terra as
+# included (Iteration #32: a free consumer plan that names the model counts).
+# The API has no free tier ("Free: Not supported" on the model page).
+# Sources: https://chatgpt.com/pricing and
+# https://developers.openai.com/api/docs/models/gpt-6.1-terra (read 2026-12-16).
 access:
-  has_free_access: false
+  has_free_access: true
 
 # Source: https://developers.openai.com/api/docs/deprecations (checked 2026-10-27).
 # Not on the deprecations page.

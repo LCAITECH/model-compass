@@ -1,0 +1,24 @@
+provider: OpenAI
+model_id: gpt-6-1-terra
+access:
+  surface: consumer_subscription
+  access_method: "ChatGPT (web, desktop and mobile apps), signed in with a ChatGPT plan"
+  capabilities: [prototype]
+  guide_ref: openai#chatgpt-subscription
+eligibility:
+  requirements:
+    - kind: consumer_subscription
+      value: [chatgpt-plus, chatgpt-pro-100, chatgpt-pro-200, chatgpt-pro-500]
+  region_scope: account_dependent
+economics:
+  billing_owner: OpenAI
+  billing_scheme: subscription_quota
+  quota_scope: account
+  production_allowed: false
+evidence:
+  source_url: https://chatgpt.com/pricing/
+  consulted_at: "2026-12-16"
+  status: confirmed
+  caveat: "ChatGPT's plan table lists GPT-6.1 Terra on Plus and Pro, and also on the Free and Go plans. Usage limits are not published in tokens, and the three Pro tiers publish no multiplier between them. API usage is billed separately and isn't included in any ChatGPT plan. OpenAI doesn't say the app runs the same snapshot as the API; the match is by the exact name."
+# Source: https://chatgpt.com/pricing, Models table, row "GPT-6.1 Terra" (raw
+# HTML, read 2026-12-16): Free "Yes", Go "Yes", Plus "Yes", Pro "Expanded".

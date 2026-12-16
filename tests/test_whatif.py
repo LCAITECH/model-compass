@@ -52,12 +52,15 @@ def test_headline_when_the_winner_changes_and_the_top_reshuffles(client):
     # tier and gemini-4-argon is deprecated (32). The top alternatives hold.
     # 2026-12-09: qwen4-35b-a3b qualifies and wins at a low budget; in Japanese
     # 30 models qualify at a high budget and 9 at a low one.
+    # 2026-12-16 (Iteration #56): gpt-6-2-sol, qwen4-max and gemini-4-neon qualify
+    # at a high budget (33); qwen4-max takes gemini-4-hydrogen's place among the
+    # origin's top alternatives.
     assert data["headline"] == (
-        "Winner: Gemini 3.8 Flash → Qwen4-35B-A3B. 9 models qualify instead of 30. "
+        "Winner: Gemini 3.8 Flash → Qwen4-35B-A3B. 9 models qualify instead of 33. "
         "Claude Haiku 5.5, Qwen3.7-Flash and Qwen3.8-Flash move into the top alternatives. "
-        "DeepSeek V4 Pro, Gemini 4 Hydrogen and Qwen3.8-Max drop out of the top alternatives."
+        "DeepSeek V4 Pro, Qwen3.8-Max and Qwen4-Max drop out of the top alternatives."
     )
-    assert data["diff"]["qualifying"] == {"from": 30, "to": 9}
+    assert data["diff"]["qualifying"] == {"from": 33, "to": 9}
     assert not data["diff"]["practically_tied"]
 
 

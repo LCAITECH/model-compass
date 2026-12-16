@@ -114,6 +114,8 @@ def test_excluded_models_carry_their_disqualification_reasons(models):
     # 2026-12-15: gemini-4-argon (Iteration #54).
     assert {excl.model.id for excl in recommendation.excluded} == {
         "gemini-4-hydrogen",
+        "gpt-6-2-sol",  # 2026-12-16: curated OpenAI list, no "ko"
+        "gemini-4-neon",  # 2026-12-16: curated Gemini list, no "ko"
         "gpt-6-3-astra",  # 2026-12-12: curated OpenAI list, no "ko"
         "mistral-large-3",
         "gemini-2.5-flash-lite",
@@ -209,12 +211,13 @@ def test_total_qualifying_and_alternative_ranks(models):
     # 2026-12-01..03 (Iteration #49): gpt-5-6-sol is back at $35 blended,
     # over the high tier, and gemini-4-argon is deprecated: 32.
     # 2026-12-09 (Iteration #51): qwen4-35b-a3b and muse-ember-1.1 qualify: 34.
-    assert recommendation.total_qualifying == 34
+    # 2026-12-16 (Iteration #56): gpt-6-2-sol, qwen4-max and gemini-4-neon qualify: 37.
+    assert recommendation.total_qualifying == 37
     assert [alt.rank for alt in recommendation.alternatives] == [2, 3, 4]
 
 
 def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
-    # Same context as above (34 qualifying, see
+    # Same context as above (37 qualifying, see
     # test_total_qualifying_and_alternative_ranks). Since 2026-10-27 the
     # winner is qwen3.7-flash and the top-3 alternatives are
     # claude-haiku-5-5, gpt-6-luna and muse-ember-1.0, which leaves
@@ -240,8 +243,8 @@ def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
 
     recommendation = explain(context, candidates)
 
-    assert len(recommendation.outranked) == 30  # 34 - winner - 3 alternatives
-    assert [o.rank for o in recommendation.outranked] == list(range(5, 35))
+    assert len(recommendation.outranked) == 33  # 37 - winner - 3 alternatives
+    assert [o.rank for o in recommendation.outranked] == list(range(5, 38))
 
     first = recommendation.outranked[0]
     assert first.model.id == "gpt-6-luna"

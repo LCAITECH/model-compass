@@ -2794,3 +2794,33 @@ price. The model page's cost table, which the bot left at $0, is updated.
 Closed. 46 models, 112 routes. Over 1,872 contexts the winner changes in 60
 and only the alternatives in 36. 374 pass, and the date alarm is green again,
 which closes the point left open in Iteration #54.
+
+## Iteration #56
+
+**Observation**
+GPT-6.2 Sol, Qwen4-Max and Gemini 4 Neon had waited on
+`bot/catalog-2026-11-16` since November; the owner decided on 2026-12-09 to
+admit them after the GPT-5 removal. The branch predates the findings-file
+format. Re-reading ChatGPT's plan table for GPT-6.2 Sol also showed GPT-6.1
+Terra on the Free plan, while the entry said there was no free access: the
+page had returned HTTP 403 when Terra was admitted.
+
+**Current decision**
+Applied by hand onto `main`, with every objective value re-read on
+2026-12-16. The owner set GPT-6.2 Sol's `instruction_following` to
+`very_high`, equal to `gpt-6-1-sol`; the other ratings are the bot's. GPT-6.2
+Sol gains a ChatGPT route the branch did not have. `gpt-6-1-terra` becomes
+`has_free_access: true`, the reading of Iteration #32, and gains its ChatGPT
+route.
+
+With equal ratings, price and limits, `gpt-6-1-sol` and `gpt-6-2-sol` tie in
+every context both are offered in, and dataset order puts 6.1 first. The
+engine has no attribute for "newer", so the model OpenAI now recommends is an
+alternative and never the winner. Likewise `gemini-4-neon` is never
+recommended: `gemini-4-hydrogen` has the same ratings at half the price, and
+speed has no attribute. Neither is worked around here.
+
+**Status**
+Closed. 49 models, 121 routes. Over 1,872 contexts the winner changes in 6
+(`qwen3.8-max` to `qwen4-max`). Eight tests with counts or full sets were
+re-derived. 377 pass.
