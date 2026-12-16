@@ -82,6 +82,13 @@ Rate limits (pricing page, per team): 150 RPM and 3,000,000 TPM. The
 pricing page also says that while it is free, it "is rate limited to 150
 RPM and 3,000,000 TPM".
 
+**Rate limits after the free period, 2026-12-16.** Meta's pricing and
+rate-limits page, re-read 2026-12-16, lists `muse-ember-1.1` in its
+rate-limit table at 3,000 RPM and 4,000,000 TPM, the same as
+`muse-ember-1.0` (on 2026-12-09: 150 and 3,000,000). "Rate limits apply
+per team, not per API key". The sentence that limited it while free is
+gone with the free-period note.
+
 ## Cost `[Objective]`
 
 | Field                        | Value      |
@@ -107,6 +114,21 @@ fails from the day after `effective_until`.
 "Muse Ember 1.1 has no long-context rates: it charges the same rate at
 any context length." The cached-input price ($0.002) and web search
 grounding ($2.50 per 1,000 queries) have no schema field.
+
+**Introductory price ended, 2026-12-16.** The free price ended at 11:59pm
+Pacific Time on December 15, 2026 (04:59 ART on 2026-12-16). Meta's
+pricing page (https://dev.meta.ai/docs/pricing-rate-limits, re-read
+2026-12-16) no longer shows "Muse Ember 1.1 is free through December 15"
+and lists "Muse Ember 1.1 (`muse-ember-1.1`) rates:" at cached input
+$0.002, input $0.07, output $0.35 per 1M tokens, Standard mode. The
+research post (re-read the same day) still says "Free through December
+15 ... After a week, it's priced at $0.07 per million input tokens and
+$0.35 per million output tokens", and nothing on Meta's pages extends the
+offer. So `cost.input_per_million` is $0.07 and
+`cost.output_per_million` $0.35, and `effective_until` and `reverts_to`
+are removed (`CATALOG_BOT.md`, section 4). The direct-API route's caveat
+no longer says free and gives the new rate limits. `has_free_access`
+stays `false`.
 
 ## Ecosystem `[Editorial]`
 
