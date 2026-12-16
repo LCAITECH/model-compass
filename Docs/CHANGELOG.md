@@ -19,6 +19,16 @@ public release to version against.
 
 ---
 
+## 2026-12-16 — Muse Ember 1.1 is no longer free
+
+**Dataset, docs and tests. No change to the engine or the schema.**
+
+- **What changed at Meta.** Muse Ember 1.1's free launch period ended on 15 December 2026 (11:59 pm Pacific). It now costs $0.07 / $0.35 per million tokens, the price Meta announced at launch, and its limits rise to 3,000 requests and 4,000,000 tokens per minute (from 150 and 3,000,000). Source: https://dev.meta.ai/docs/pricing-rate-limits (checked 2026-12-16).
+- **Effect on recommendations,** measured over 1,872 contexts (every language, budget band and one or two priorities): the winner changes in 60. Muse Ember 1.1 gives way to Qwen3.7-Flash in 45, Qwen4-35B-A3B in 10 and GPT-6 Luna in 5, and still wins 54. Qwen3.7-Flash is the cheapest model again.
+- **Tests:** five that named Muse Ember 1.1 as the cheapest model or as a current promotion now match the new price.
+
+---
+
 ## 2026-12-16 — Gemini 4 Argon leaves the catalog
 
 **Dataset, docs and tests. No change to the engine or the schema.**

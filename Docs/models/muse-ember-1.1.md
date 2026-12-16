@@ -2,7 +2,7 @@
 
 Dataset entry: [`dataset/models/muse-ember-1.1.yaml`](../../dataset/models/muse-ember-1.1.yaml)
 Access route: [`dataset/access_routes/meta/muse-ember-1.1-direct-api.yaml`](../../dataset/access_routes/meta/muse-ember-1.1-direct-api.yaml)
-Last verified: 2026-12-09
+Last verified: 2026-12-09; price and rate limits re-read 2026-12-16
 
 See [README.md](README.md) for what this document is (and isn't) and
 the sourcing rule it follows. The owner approved adding it to
@@ -78,35 +78,51 @@ English `very_high`; Spanish, Portuguese, French, German and Italian
 | `max_output`     | 524,288   | Muse Ember page: "Max output 524,288 tokens". |
 
 Reasoning effort goes from "minimal" to "max", and the default is "max".
-Rate limits (pricing page, per team): 150 RPM and 3,000,000 TPM. The
-pricing page also says that while it is free, it "is rate limited to 150
-RPM and 3,000,000 TPM".
+Rate limits (pricing page, per team): 3,000 RPM and 4,000,000 TPM. While
+it was free, through December 15, 2026, they were 150 RPM and 3,000,000
+TPM.
+
+**Rate limits after the free period, 2026-12-16.** Meta's pricing and
+rate-limits page, re-read 2026-12-16, lists `muse-ember-1.1` in its
+rate-limit table at 3,000 RPM and 4,000,000 TPM, the same as
+`muse-ember-1.0` (on 2026-12-09: 150 and 3,000,000). "Rate limits apply
+per team, not per API key". The sentence that limited it while free is
+gone with the free-period note.
 
 ## Cost `[Objective]`
 
-| Field                        | Value      |
-|------------------------------|------------|
-| `input_per_million`          | $0.00      |
-| `output_per_million`         | $0.00      |
-| `effective_until`            | 2026-12-15 |
-| `reverts_to.input_per_million`  | $0.07   |
-| `reverts_to.output_per_million` | $0.35   |
+| Field                | Value |
+|----------------------|-------|
+| `input_per_million`  | $0.07 |
+| `output_per_million` | $0.35 |
 
-Pricing page: "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API
+Until 2026-12-15 the entry stored $0.00 / $0.00 as an introductory price,
+with `effective_until` 2026-12-15 and `reverts_to` $0.07 / $0.35. The
+pricing page read on 2026-12-09: "Muse Ember 1.1 (`muse-ember-1.1`) is free on Model API
 from December 8 until 11:59pm Pacific Time on December 15, 2026. After
 that, the rates below apply." The rates below: cached input $0.002,
 input $0.07, output $0.35 per 1M tokens, Standard mode. The research
 post agrees: "Free through December 15 ... After a week, it's priced at
 $0.07 per million input tokens and $0.35 per million output tokens".
 
-The current price is $0 until the end of December 15 (Pacific Time), so
-the entry stores it as an introductory price with `effective_until` and
-`reverts_to` (`CATALOG_BOT.md` section 3). `tests/test_catalog_dates.py`
-fails from the day after `effective_until`.
-
 "Muse Ember 1.1 has no long-context rates: it charges the same rate at
 any context length." The cached-input price ($0.002) and web search
 grounding ($2.50 per 1,000 queries) have no schema field.
+
+**Introductory price ended, 2026-12-16.** The free price ended at 11:59pm
+Pacific Time on December 15, 2026 (04:59 ART on 2026-12-16). Meta's
+pricing page (https://dev.meta.ai/docs/pricing-rate-limits, re-read
+2026-12-16) no longer shows "Muse Ember 1.1 is free through December 15"
+and lists "Muse Ember 1.1 (`muse-ember-1.1`) rates:" at cached input
+$0.002, input $0.07, output $0.35 per 1M tokens, Standard mode. The
+research post (re-read the same day) still says "Free through December
+15 ... After a week, it's priced at $0.07 per million input tokens and
+$0.35 per million output tokens", and nothing on Meta's pages extends the
+offer. So `cost.input_per_million` is $0.07 and
+`cost.output_per_million` $0.35, and `effective_until` and `reverts_to`
+are removed (`CATALOG_BOT.md`, section 4). The direct-API route's caveat
+no longer says free and gives the new rate limits. `has_free_access`
+stays `false`.
 
 ## Ecosystem `[Editorial]`
 
@@ -136,9 +152,8 @@ are hosting platforms or other providers, and there is no route for
 them.
 
 **Free access (`access.has_free_access`):** `false`. The free period on
-Model API ends at 11:59pm PT on December 15, 2026, so it is a
+Model API, which ended at 11:59pm PT on December 15, 2026, was a
 limited-time launch offer, not a continuous free tier (Iteration #32).
-It is stored as the introductory price in Cost.
 
 ## Sources
 

@@ -2773,3 +2773,24 @@ previous dataset gives the same winner and alternatives in every one. 373
 tests pass and one fails: the date alarm for `muse-ember-1.1`, whose
 introductory price ended on 2026-12-15. That change is the same PR's second
 commit (`8bf0896`) and waits for the owner.
+
+## Iteration #55
+
+**Observation**
+Muse Ember 1.1's free launch period ended on 2026-12-15. Bot PR #12's second
+commit (`8bf0896`) sets the price Meta announced, $0.07 / $0.35, and the new
+rate limits. Both match Meta's pricing and rate-limits page, read on
+2026-12-16. Five tests named the model as the cheapest or as a promotion.
+
+**Current decision**
+Applied by hand onto `main`. `effective_until` and `reverts_to` leave the
+entry. The expected winners return to `qwen3.7-flash`, as the tests' own notes
+of 2026-12-09 predicted. The "unmatched winner" page test moves to creative
+writing then reasoning at a medium budget: Muse Ember 1.1's price now ties it
+with `gpt-6-luna` in the old context, and the new one does not depend on
+price. The model page's cost table, which the bot left at $0, is updated.
+
+**Status**
+Closed. 46 models, 112 routes. Over 1,872 contexts the winner changes in 60
+and only the alternatives in 36. 374 pass, and the date alarm is green again,
+which closes the point left open in Iteration #54.

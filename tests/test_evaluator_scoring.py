@@ -122,6 +122,8 @@ def test_cost_priority_picks_the_cheapest_qualifying_model(models):
     # it is the cheapest and wins on cost alone; qwen3.7-flash and the new
     # qwen4-35b-a3b ($0.06/$0.36) follow. On 2026-12-16 its price reverts to
     # $0.07/$0.35 and qwen3.7-flash wins again (see test_catalog_dates.py).
+    # 2026-12-16 (Iteration #55): it did; muse-ember-1.1 and qwen4-35b-a3b now
+    # tie for second at $0.42 blended.
     context = Context(
         use_case="High-volume low-cost bot",
         budget_mode=BudgetMode.TIER,
@@ -132,8 +134,8 @@ def test_cost_priority_picks_the_cheapest_qualifying_model(models):
 
     candidates = evaluate(context, models)
 
-    assert candidates[0].model.id == "muse-ember-1.1"
-    assert [c.model.id for c in candidates[1:3]] == ["qwen3.7-flash", "qwen4-35b-a3b"]
+    assert candidates[0].model.id == "qwen3.7-flash"
+    assert [c.model.id for c in candidates[1:3]] == ["muse-ember-1.1", "qwen4-35b-a3b"]
     # The two models that used to tie for first still come right after them.
     assert {candidates[3].model.id, candidates[4].model.id} == {"claude-haiku-5-5", "gpt-6-luna"}
 

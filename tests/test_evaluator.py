@@ -101,7 +101,7 @@ def test_low_budget_only_admits_the_cheapest_cost_tier(models):
         "qwen3.7-flash",
         "muse-ember-1.0",  # $0.10/$0.50, admitted 2026-11-10
         "qwen4-35b-a3b",  # $0.06/$0.36, admitted 2026-12-09
-        "muse-ember-1.1",  # free through 2026-12-15, then $0.07/$0.35
+        "muse-ember-1.1",  # $0.07/$0.35 since 2026-12-16
     }
 
 

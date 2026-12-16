@@ -25,7 +25,7 @@ def test_cost_priority_explains_the_cheapest_model_and_its_weaknesses(models):
     # best-in-pool dimension), so the assertions below still hold.
     # 2026-12-09 (Iteration #51): muse-ember-1.1 (free until 2026-12-15) is the
     # cheapest and wins; medium on every dimension, same profile. After the
-    # promotion ends (2026-12-16) qwen3.7-flash wins again.
+    # promotion ends (2026-12-16) qwen3.7-flash wins again (Iteration #55).
     context = Context(
         use_case="High-volume low-cost bot",
         budget_mode=BudgetMode.TIER,
@@ -37,7 +37,7 @@ def test_cost_priority_explains_the_cheapest_model_and_its_weaknesses(models):
 
     recommendation = explain(context, candidates)
 
-    assert recommendation.recommended.id == "muse-ember-1.1"
+    assert recommendation.recommended.id == "qwen3.7-flash"
     assert recommendation.cost_tier == CostTier.LOW
     assert recommendation.reasons[0] == "For High-volume low-cost bot, you ranked cost first."
     assert any("Lowest cost" in reason for reason in recommendation.reasons)

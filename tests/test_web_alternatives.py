@@ -95,22 +95,26 @@ def test_recommend_omits_also_strong_options_when_the_winner_is_unmatched(client
     # 2026-11-10: cost then context window now ties GPT-6 Luna with Muse
     # Ember. The unmatched case, found by running the engine, is context
     # window then cost: GPT-6 Luna still wins on its 1.05M window, and
-    # Muse Ember is an ordinary alternative.
+    # Muse Ember is an ordinary alternative. 2026-12-16 (Iteration #55):
+    # Muse Ember 1.1's standard price ties it with GPT-6 Luna there, so the
+    # case moves to creative writing then reasoning at a medium budget, where
+    # no price counts: GPT-6.1 Terra scores 0.67 and the next model 0.56.
     response = client.post(
         "/recommend",
         data={
             "use_case": "Customer support",
             "language": "en",
-            "budget": "low",
-            "priority_1": "context_window",
-            "priority_2": "cost",
+            "budget": "medium",
+            "priority_1": "creative_writing",
+            "priority_2": "reasoning",
         },
     )
 
     assert response.status_code == 200
-    assert "GPT-6 Luna" in response.text
+    assert "GPT-6.1 Terra</h1>" in response.text
     assert "Also strong options" not in response.text
-    assert "Muse Ember" in response.text  # a real, unfiltered alternative
+    assert '<h2 class="eyebrow section-eyebrow">' in response.text  # the "Alternatives" heading markup
+    assert "Gemini 3.8 Flash" in visible_html(response.text)  # a real, unfiltered alternative
 
 
 def _also_strong_sentence(client, params) -> str:

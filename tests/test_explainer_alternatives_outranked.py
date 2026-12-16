@@ -50,13 +50,16 @@ def test_alternatives_get_honest_standout_reasons_or_none(models):
     # qwen3.7-flash is the first alternative (nothing to stand out on),
     # then qwen4-35b-a3b and claude-haiku-5-5, both standing out on
     # instruction following. gpt-6-luna and muse-ember-1.0 drop to outranked.
-    assert recommendation.recommended.id == "muse-ember-1.1"
+    # 2026-12-16 (Iteration #55): the free price ended, so qwen3.7-flash wins
+    # and muse-ember-1.1 ($0.42 blended) is the first alternative, with nothing
+    # to stand out on.
+    assert recommendation.recommended.id == "qwen3.7-flash"
     assert [alt.model.id for alt in recommendation.alternatives] == [
-        "qwen3.7-flash",
+        "muse-ember-1.1",
         "qwen4-35b-a3b",
         "claude-haiku-5-5",
     ]
-    assert by_id["qwen3.7-flash"].reasons == ()
+    assert by_id["muse-ember-1.1"].reasons == ()
     assert any("instruction following" in reason for reason in by_id["qwen4-35b-a3b"].reasons)
     assert any("instruction following" in reason for reason in by_id["claude-haiku-5-5"].reasons)
 
@@ -219,6 +222,8 @@ def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
     # 2026-12-09 (Iteration #51): muse-ember-1.1 (free until 2026-12-15) wins,
     # qwen3.7-flash, qwen4-35b-a3b and claude-haiku-5-5 are the alternatives,
     # and gpt-6-luna is the first model past them (rank 5 of 34).
+    # 2026-12-16 (Iteration #55): the free price ended; qwen3.7-flash and
+    # muse-ember-1.1 swap places and gpt-6-luna keeps its rank.
     # Unlike the winner's trade_offs, its reasons include "Not the
     # cheapest option" even though COST is the prioritized dimension,
     # because there's no positive "reasons" line for it to contradict;
