@@ -43,7 +43,7 @@ Sources: [Google AI Pro](https://support.google.com/googleone/answer/14534406?hl
 
 Currently listed as a Google AI Pro/Ultra benefit.
 
-1. Subscribe to Google AI Pro or one of the two Ultra tiers (Google One). Ultra has the highest limits for the newest models; the free plan does not include them. Gemini 4 Carbon needs an Ultra plan in AI Studio; it is not on the Free or AI Pro plans. Gemini 4 Neon is available on AI Pro and Ultra. Gemini 4 Hydrogen is available on all plans in AI Studio, including the Free plan.
+1. Subscribe to Google AI Pro or one of the two Ultra tiers (Google One). Ultra has the highest limits for the newest models; the free plan does not include them. Gemini 4 Carbon needs an Ultra plan in AI Studio; it is not on the Free or AI Pro plans. Gemini 4 Neon is available on AI Pro and Ultra. Since 2026-12-17 the plans page requires a paid AI Pro or AI Ultra subscription (or a paid API key) for Neon in AI Studio: free trials and promotional or partner-bundled AI Pro offers get Gemini 4 Hydrogen and standard AI Studio models instead. Gemini 4 Hydrogen is available on all plans in AI Studio, including the Free plan.
 2. Open Google AI Studio with that account.
 3. If you link a paid API key inside AI Studio, its usage is billed
    separately as API usage.
@@ -52,7 +52,7 @@ Currently listed as a Google AI Pro/Ultra benefit.
    Pro, 40 on Ultra 5x, 100 on Ultra 20x, through the Google Developer
    Program) that apply to Cloud services, including the Gemini API.
 
-Sources: [Google One restrictions](https://support.google.com/googleone/answer/16105039?hl=en-en), consulted 2026-08-11; [Google AI plans and the Gemini API](https://aistudio.google.com/docs/google-ai-plans), consulted 2026-10-17; the Carbon requirement from the same page, consulted 2026-11-10; Gemini 4 Hydrogen from the same page, consulted 2026-11-13 and 2026-11-20; Gemini 4 Neon from the same page, consulted 2026-12-16.
+Sources: [Google One restrictions](https://support.google.com/googleone/answer/16105039?hl=en-en), consulted 2026-08-11; [Google AI plans and the Gemini API](https://aistudio.google.com/docs/google-ai-plans), consulted 2026-10-17; the Carbon requirement from the same page, consulted 2026-11-10; Gemini 4 Hydrogen from the same page, consulted 2026-11-13 and 2026-11-20; Gemini 4 Neon from the same page, consulted 2026-12-16. Trial and promotional-plan restriction for Neon re-read on the same page, 2026-12-17.
 
 ## `google#antigravity`
 
