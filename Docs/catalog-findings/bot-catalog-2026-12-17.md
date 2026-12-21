@@ -52,3 +52,28 @@ On this branch: `377 passed, 5 warnings`.
 
 ## Suggested wording (optional)
 Changelog: "catalog(2026-12-17): Gemini 4 Neon in AI Studio requires a paid Google AI Pro or Ultra subscription (trials and promotional Pro offers excluded); Muse Spark 1.3 route no longer offers the Contributor-mode id, removed from Model API on 2026-12-16. Caveats and docs only; no price, lifecycle or count changes."
+
+## Run of 2026-12-21 (added to this live branch; `main` is still 923ad62)
+
+### Objective changes
+None applied. No existing entry's price, limit, plan or lifecycle changed on the providers' own pages.
+
+### Owner decision needed (new, not in the review log)
+- **Gemini Helium (`gemini-helium`)**, new Google model, GA on December 18, 2026. Not admitted: the editorial fields (quality, language_quality, ecosystem) need the owner's judgment and there is no evidence in the official pages to rate them. Objective facts, so the decision is quick:
+  - Changelog (https://aistudio.google.com/docs/changelog.md, December 18, 2026): "Gemini Helium (`gemini-helium`) generally available (GA)... on both the free and paid tiers in Google AI Studio and the Gemini API... Succeeding `gemini-4-hydrogen`".
+  - Pricing (https://aistudio.google.com/docs/pricing.md): Standard, paid tier $1.50 input / $7.50 output per 1M tokens; free tier "Free of charge" (so `has_free_access` would be true on the API; the Gemini app/plans page also lists it on Free).
+  - Model page (https://aistudio.google.com/docs/models/gemini-helium.md): input text, image, video, audio and documents; output text; context 1,048,576; max output 65,536 default per request, up to 1,048,576 shared across the unified context; function calling, structured outputs, code execution, computer use supported; implicit caching only; thinking levels minimal to xhigh; stable id `gemini-helium`.
+  - Deprecations (https://aistudio.google.com/docs/deprecations.md): row `gemini-helium`, December 18, 2026, "No shutdown date announced". `gemini-4-hydrogen` shows no shutdown date or deprecation today, so it stays.
+  - Cloud: Google Cloud Model Garden pricing lists Gemini Helium at $1.50 / $7.50 (https://cloud.google.com/model-garden/pricing); Antigravity and Google One plans pages now name Helium on their entry tiers. No route written.
+- **Mistral 5 Flash and Mistral 5 Nano**, new open-weight models, "Public Preview" (release notes of December 21, 2026: "Mistral 5 Nano and Mistral 5 Flash in Public Preview"). Not admitted: their model pages (https://docs.mistral.ai/models/mistral-5-flash and .../mistral-5-nano) give ids `mistral-5-flash` / `mistral-5-nano`, 1M context, 256K max output, 422B (24B active) and 95B (6.7B active) parameters, Mistral Ecosystem Open Weight License, but the fetched HTML carries no per-token price and the pricing page has no Mistral 5 row. A field with no official source keeps the model out (section 2). Will re-check daily. Owner may also want a policy on Public Preview models.
+- **Naming**: Google's own pages now write "Gemini Carbon", "Gemini Neon", "Gemini Hydrogen" (the "4" was dropped from display names: models page, pricing, changelog, plans, Google One in all locales). Model codes are unchanged (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`). The catalog `name` still says "Gemini 4 ...". Not changed here; renaming is a display decision for the owner.
+
+### Not included
+- Alibaba Model Studio pricing: peak window redefined (now 9:00-12:00 and 14:00-18:00 Mon-Fri UTC+8, weekends and Chinese holidays off-peak) and a request-body size limit added to the regions page. The catalog stores no Qwen peak/off-peak rates; no change.
+- Meta pricing: Muse Realtime Voice ($0.02 per minute session time) and a free code-execution pilot until 2027-01-15; voice is out of scope, code execution has no field. Token prices unchanged.
+- OpenAI: GPT-Live-1.2 (voice, live video), model pages' "Cloud providers" tables not shown today; no text-model price, limit or retirement change.
+- Anthropic release notes of December 17 and 18 (Enterprise Frontier Safeguards, MCP images beta, TLS P-384 change): no model, price, limit or plan change. Rate-limit page changed wording only.
+- Mistral: Voxtral 3.1 audio family (out of scope).
+- Google: TTS shutdown dates moved to January 30, 2027 (speech models, out of scope).
+- ChatGPT pricing fetched in CLP (geo-dependent currency), no USD change visible; Claude pricing page layout only.
+- Digests: Gmail ath had only the "X Crypto and AI Trends Digest" of 18, 19 and 20 December (crypto-focused, no AI model, price or plan lead) and all three end with "Continue reading" (still cut off). No "AI News Digest" email since the last run, and none from today.
