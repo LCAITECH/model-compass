@@ -25,6 +25,13 @@ API or in Muse Code.
    your prompts and outputs. Muse Wonder and Muse Ember have no
    Contributor-mode id. Muse Ember bills a request with more than 200K
    input tokens at its long-context rates in full.
+   Update 2026-12-17: there is no `-contributor` id on Model API any
+   more. Meta's pricing page: the Contributor-mode variants
+   `muse-spark-1.3-contributor` and `muse-spark-1.2-contributor` "were
+   removed from Model API and Muse Code pay-as-you-go on December 16,
+   2026, and requests to them fail." On Model API, Standard mode "is the
+   only mode"; Contributor mode "is available only in Muse Code, with a
+   subscription."
 4. Follow the official docs for your first call:
    [Quickstart](https://dev.meta.ai/docs/quickstart).
 
@@ -33,3 +40,4 @@ Source: [Models](https://dev.meta.ai/docs/models) and
 consulted 2026-10-15; the South Korea note from the Models page,
 2026-10-22; Muse Ember from the same pages and
 [Muse Ember](https://dev.meta.ai/docs/muse-ember), 2026-11-10.
+Contributor mode removal re-read on the Pricing and rate limits page, 2026-12-17.

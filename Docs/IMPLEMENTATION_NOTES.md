@@ -2824,3 +2824,28 @@ speed has no attribute. Neither is worked around here.
 Closed. 49 models, 121 routes. Over 1,872 contexts the winner changes in 6
 (`qwen3.8-max` to `qwen4-max`). Eight tests with counts or full sets were
 re-derived. 377 pass.
+
+## Iteration #57
+
+**Observation**
+Bot PR #13 (`bot/catalog-2026-12-17`) carries three runs: two route caveats
+on 2026-12-17, findings only on 2026-12-21, and Claude Opus 5.6 and Claude
+Sonnet 5.6 on 2026-12-22. The new models match their 5.5 predecessors field
+for field except identity and release date, and Anthropic keeps the 5.5
+models active at the same prices.
+
+**Current decision**
+Applied by hand onto `main`; the owner accepted the bot's ratings, equal to
+5.5's. Five tests that count qualifying or also-strong models were
+re-derived.
+
+Over 1,872 contexts no winner changes. In every one the 5.6 model ties with
+its 5.5 predecessor and dataset order puts 5.5 first, so the model Anthropic
+now leads with is never recommended. This is the third case of the same
+friction after `gpt-6-2-sol` against `gpt-6-1-sol` (Iteration #56): the
+engine has no attribute that prefers the newer of two otherwise equal
+models. Raised with the owner; nothing in `decision/` is changed here.
+
+**Status**
+Closed. 51 models, 130 routes. 379 pass. Open: the tie between same-priced
+successors, Gemini Helium, Mistral 5 Flash and Nano.

@@ -83,6 +83,18 @@ models. Cached input $0.15/M. Contributor mode, through
 models", with lower rate limits (150 RPM). Not stored: the engine ranks
 on the price that keeps your data out of training.
 
+Update 2026-12-17: Contributor mode is gone from Model API. The pricing
+page: "Contributor mode is no longer available on Model API"; "The
+Contributor-mode variants of Muse Spark, `muse-spark-1.3-contributor`
+and `muse-spark-1.2-contributor`, were removed from Model API and Muse
+Code pay-as-you-go on December 16, 2026, and requests to them fail. Muse
+Spark 1.3 and 1.2 remain available in Standard mode". Also: "Every model
+on this page is available in Standard mode, and on Model API it's the
+only mode." Contributor mode "is available only in Muse Code, with a
+subscription." The Contributor price table and its rate-limit rows are
+gone from the page. Standard mode is unchanged ($1.25 / $4.25, cached
+$0.15), so `cost.*` does not change.
+
 ## Ecosystem `[Editorial]`
 
 | Field                | Value    | Why |
@@ -101,6 +113,9 @@ team: 3,000 RPM, 4,000,000 TPM. Also in Muse Code.
 **Free access (`access.has_free_access`):** `false`. Contributor mode is
 discounted, not free, and no free consumer plan names the model.
 
+Update 2026-12-17: still `false`. Contributor mode is no longer offered
+on Model API, and no free consumer plan names the model.
+
 ## Lifecycle
 
 `active`. Released 2026-09-02 ("Muse Spark 1.3 with max reasoning is now
@@ -111,6 +126,7 @@ published.
 
 - [Models](https://dev.meta.ai/docs/models) — versions, modalities, audio caveat, context window.
 - [Pricing and rate limits](https://dev.meta.ai/docs/pricing-rate-limits) — Standard and Contributor prices, rate limits.
+- The same pricing and rate-limits page, re-read 2026-12-17 — Contributor mode removed from Model API on December 16, 2026.
 - [Muse Spark 1.3 model page](https://dev.meta.ai/models/muse-spark) — positioning.
 - [Introducing Muse Spark 1.3](https://research.meta.ai/blog/introducing-muse-spark-1-3) — release date, instruction following.
 - [Quickstart](https://dev.meta.ai/docs/quickstart) and [coding agents guide](https://dev.meta.ai/docs/coding-agents) — output limit, input modalities.

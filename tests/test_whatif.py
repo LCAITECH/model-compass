@@ -55,12 +55,14 @@ def test_headline_when_the_winner_changes_and_the_top_reshuffles(client):
     # 2026-12-16 (Iteration #56): gpt-6-2-sol, qwen4-max and gemini-4-neon qualify
     # at a high budget (33); qwen4-max takes gemini-4-hydrogen's place among the
     # origin's top alternatives.
+    # 2026-12-22 (Iteration #57): claude-opus-5-6 and claude-sonnet-5-6 qualify
+    # at a high budget too (35); the top alternatives hold.
     assert data["headline"] == (
-        "Winner: Gemini 3.8 Flash → Qwen4-35B-A3B. 9 models qualify instead of 33. "
+        "Winner: Gemini 3.8 Flash → Qwen4-35B-A3B. 9 models qualify instead of 35. "
         "Claude Haiku 5.5, Qwen3.7-Flash and Qwen3.8-Flash move into the top alternatives. "
         "DeepSeek V4 Pro, Qwen3.8-Max and Qwen4-Max drop out of the top alternatives."
     )
-    assert data["diff"]["qualifying"] == {"from": 33, "to": 9}
+    assert data["diff"]["qualifying"] == {"from": 35, "to": 9}
     assert not data["diff"]["practically_tied"]
 
 

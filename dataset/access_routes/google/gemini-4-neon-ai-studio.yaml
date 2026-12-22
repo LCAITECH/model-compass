@@ -17,10 +17,19 @@ economics:
   production_allowed: false
 evidence:
   source_url: https://aistudio.google.com/docs/google-ai-plans
-  consulted_at: "2026-12-16"
+  consulted_at: "2026-12-17"
   status: confirmed
-  caveat: "Included with Google AI Pro and both Ultra tiers, with the highest limits on Ultra. Not available on the Free plan. The plan's quota applies only in the AI Studio web interface; use through an API key, including one linked inside AI Studio, is billed separately as API usage."
+  caveat: "Included with a paid Google AI Pro subscription and both Ultra tiers, with the highest limits on Ultra. Free trials and promotional or partner-bundled Google AI Pro offers do not include it: they get Gemini 4 Hydrogen and standard AI Studio models instead. Not available on the Free plan. The plan's quota applies only in the AI Studio web interface; use through an API key, including one linked inside AI Studio, is billed separately as API usage."
 # Source, read 2026-12-16: https://aistudio.google.com/docs/google-ai-plans
 # "Gemini 4 Neon is available on AI Pro and AI Ultra." Overview table: AI Pro
 # "Access to Gemini 4 Neon"; AI Ultra "frontier models, including Gemini 4
 # Carbon, Gemini 4 Neon"; the free plan has Hydrogen only.
+# Re-read 2026-12-17: https://aistudio.google.com/docs/google-ai-plans
+# Overview table, AI Pro: "Access to Gemini 4 Neon, ... on paid plans. Free
+# trials and promotional/partner-bundled offers include Gemini 4 Hydrogen and
+# standard AI Studio models". Section "Frontier model access on trial and
+# promotional plans": "Access to frontier models in Google AI Studio requires a
+# paid Google AI Pro or Google AI Ultra subscription (or a paid Gemini API key
+# where supported). Users on free trials or promotional/partner-bundled Google
+# AI Pro offers (and family members on those plans) continue to have access to
+# Gemini 4 Hydrogen and standard AI Studio models."

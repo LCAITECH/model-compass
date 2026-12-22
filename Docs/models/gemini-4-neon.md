@@ -132,6 +132,22 @@ Five routes, all read on Google's own pages on 2026-11-19:
 - **Google AI Studio** (`-ai-studio`), on AI Pro and both Ultra tiers.
   The plans page (2026-12-16): "Gemini 4 Neon is available on AI Pro and
   AI Ultra."
+
+  Update 2026-12-17: the plans page now limits Neon in AI Studio to paid
+  Pro. Its overview table, AI Pro row: "Access to Gemini 4 Neon, Gemini
+  Nano Banana 3, Lyria 4, and Lyria 3.5 on paid plans. Free trials and
+  promotional/partner-bundled offers include Gemini 4 Hydrogen and
+  standard AI Studio models". New section "Frontier model access on
+  trial and promotional plans": "Access to frontier models in Google AI
+  Studio requires a paid Google AI Pro or Google AI Ultra subscription
+  (or a paid Gemini API key where supported). Users on free trials or
+  promotional/partner-bundled Google AI Pro offers (and family members
+  on those plans) continue to have access to Gemini 4 Hydrogen and
+  standard AI Studio models." The route's caveat now says so. The
+  eligibility list is unchanged: it names the plans, and the trial
+  restriction is in the caveat. Antigravity's models page did not change
+  (Neon there: "Available with paid Google AI Pro plans or on trial with
+  eligible premium devices").
 - **Gemini app** (`-gemini-app`), on Google AI Pro and both Ultra
   tiers. The Google One plans page: Pro "Gemini app with access to
   Gemini 4 Neon"; Ultra "Gemini app with higher access to Gemini 4

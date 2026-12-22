@@ -19,6 +19,19 @@ public release to version against.
 
 ---
 
+## 2026-12-22 — Claude Opus 5.6 and Claude Sonnet 5.6 join
+
+**Dataset, access routes, docs and tests. No change to the engine or the schema.**
+
+- **Claude Opus 5.6 joins** (Anthropic, released 2026-12-21): $4 / $20 per million tokens, 1M-token context, 128K output. Available by API, on Amazon Bedrock, Google Cloud and Microsoft Foundry, and on Claude Pro, Max and Ultra. It needs 30-day data retention unless the organization qualifies for zero retention. Source: https://platform.claude.com/docs/en/models/opus-5-6/overview.
+- **Claude Sonnet 5.6 joins** (released 2026-12-21): $2 / $10, 1M context, 128K output, on the same API and cloud routes, and free to chat with on Claude.ai. Source: https://platform.claude.com/docs/en/models/sonnet-5-6/overview.
+- Both have the ratings of their 5.5 predecessors, which Anthropic keeps active at the same prices.
+- **Gemini 4 Neon in AI Studio** now needs a paid Google AI Pro or Ultra plan: trials and promotional Pro offers do not include it. **Muse Spark 1.3:** Meta removed its cheaper Contributor-mode id from the Model API on 16 December. Route notes updated; no price changes.
+- **Effect on recommendations,** over 1,872 contexts: no winner changes; the alternatives change in 186. The new models tie with the 5.5 versions and are listed after them, because the engine has nothing that prefers the newer of two equal models.
+- 51 models, 130 routes.
+
+---
+
 ## 2026-12-16 — GPT-6.2 Sol, Qwen4-Max and Gemini 4 Neon join; GPT-6.1 Terra is free in ChatGPT
 
 **Dataset, access routes, docs and tests. No change to the engine or the schema.**
