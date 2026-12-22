@@ -1,0 +1,23 @@
+provider: Anthropic
+model_id: claude-opus-5-6
+access:
+  surface: cloud_hosted
+  access_method: "Microsoft Foundry (Claude Messages API)"
+  capabilities: [prototype, build, deploy, automation]
+  guide_ref: anthropic#azure-foundry
+eligibility:
+  requirements:
+    - kind: cloud_account
+      value: azure
+  region_scope: region_dependent
+economics:
+  billing_owner: Microsoft Azure
+  billing_scheme: cloud_paygo
+  quota_scope: account
+  production_allowed: true
+evidence:
+  source_url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models
+  consulted_at: "2026-12-22"
+  status: confirmed
+  caveat: "Billed via an Azure Marketplace subscription, not Anthropic directly; needs a paid Azure subscription with an active pay-as-you-go billing method in a supported region (student, free-trial and sponsored-credit-only subscriptions don't qualify). Microsoft lists claude-opus-5-6 only as 'Hosted on Anthropic infrastructure: GA', and Anthropic says it requires the Hosted on Anthropic hosting option. It requires 30-day data retention unless your organization is eligible for zero data retention."
+# Source, read 2026-12-22: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models

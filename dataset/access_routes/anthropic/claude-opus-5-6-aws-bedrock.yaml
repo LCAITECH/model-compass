@@ -1,0 +1,25 @@
+provider: Anthropic
+model_id: claude-opus-5-6
+access:
+  surface: cloud_hosted
+  access_method: "Amazon Bedrock (Converse/InvokeModel API)"
+  capabilities: [prototype, build, deploy, automation]
+  guide_ref: anthropic#aws-bedrock
+eligibility:
+  requirements:
+    - kind: cloud_account
+      value: aws
+  region_scope: region_dependent
+economics:
+  billing_owner: Amazon Web Services
+  billing_scheme: cloud_paygo
+  quota_scope: account
+  production_allowed: true
+evidence:
+  source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-opus-5-6.html
+  consulted_at: "2026-12-22"
+  status: confirmed
+  caveat: "Billed through AWS, not Anthropic directly; model access must be requested per-model in the Bedrock console before first use, and availability is region-dependent. To use this model, set your data retention mode to aws_review with the Data Retention API, unless your account is approved for zero data retention on this model. Bedrock ids: anthropic.claude-opus-5-6 (in-Region), us.anthropic.claude-opus-5-6 (US geo profile) and global.anthropic.claude-opus-5-6 (global profile)."
+# Source, read 2026-12-22: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-opus-5-6.html
+# "Model launch date: December 21, 2026", "Model lifecycle: Active", ids anthropic.claude-opus-5-6, us.anthropic.claude-opus-5-6, global.anthropic.claude-opus-5-6.
+# Also listed under "Claude 5.x" on https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html.
