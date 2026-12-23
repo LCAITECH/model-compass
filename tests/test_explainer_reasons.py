@@ -62,11 +62,15 @@ def test_reasoning_priority_explains_a_model_that_dominates_most_factors(models)
     # claude-fable-5-1's $60 blended cost puts it in CostTier.VERY_HIGH
     # -- a "high" budget correctly excludes it now that CostTier is a
     # fixed price band, not a relative tercile.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): with reasoning
+    # alone the cheapest tied model wins, so the context is creative writing,
+    # where the two Fable entries are the only very_high models; at the same
+    # price the newer one, claude-fable-5-1, wins.
     context = Context(
         use_case="Complex agentic workflow",
         budget_mode=BudgetMode.TIER,
         budget=BudgetLevel.VERY_HIGH,
-        priorities=(Priority.REASONING,),
+        priorities=(Priority.CREATIVE_WRITING,),
         language="es",
     )
     candidates = evaluate(context, models)
@@ -75,8 +79,8 @@ def test_reasoning_priority_explains_a_model_that_dominates_most_factors(models)
 
     assert recommendation.recommended.id == "claude-fable-5-1"
     assert recommendation.cost_tier == CostTier.VERY_HIGH
-    assert recommendation.reasons[0] == "For Complex agentic workflow, you ranked reasoning first."
-    assert any("Strongest reasoning" in reason for reason in recommendation.reasons)
+    assert recommendation.reasons[0] == "For Complex agentic workflow, you ranked creative writing first."
+    assert any("Strongest creative writing" in reason for reason in recommendation.reasons)
     assert recommendation.trade_offs == (
         "Not the cheapest option among the qualifying alternatives",
         "Not the largest context window among the qualifying alternatives",

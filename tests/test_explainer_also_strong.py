@@ -53,7 +53,10 @@ def test_also_strong_options_is_not_capped_at_max_alternatives(models):
 
     recommendation = explain(context, candidates)
 
-    assert recommendation.recommended.id == "claude-opus-4-7"
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): the
+    # cheapest of the tied models, gemini-3.8-flash, wins instead of
+    # claude-opus-4-7, which joins the set in its place.
+    assert recommendation.recommended.id == "gemini-3.8-flash"
     assert len(recommendation.alternatives) == 3
     # 2026-11-10: gemini-4-carbon (very_high reasoning, introductory $2/$10)
     # joins this tie group.
@@ -66,6 +69,7 @@ def test_also_strong_options_is_not_capped_at_max_alternatives(models):
     # 2026-12-22 (Iteration #57): claude-opus-5-6 and claude-sonnet-5-6 join: 18.
     assert len(recommendation.also_strong_options) == 18
     assert {a.model.id for a in recommendation.also_strong_options} == {
+        "claude-opus-4-7",
         "claude-opus-4-8",
         "claude-opus-5",
         "claude-opus-5-5",
@@ -75,7 +79,6 @@ def test_also_strong_options_is_not_capped_at_max_alternatives(models):
         "claude-sonnet-5-6",
         "deepseek-v4-pro",
         "gemini-3.1-pro-preview",
-        "gemini-3.8-flash",
         "gemini-4-carbon",
         "gemini-4-hydrogen",
         "gemini-4-neon",
@@ -97,21 +100,27 @@ def test_also_strong_options_excludes_close_score_but_unfair_quality_gap(models)
     # the previous case (gemini-2.5-flash-lite against gpt-5-6-sol) was
     # 22% behind on score, so it never reached the floor check, and the
     # model is now restricted anyway.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest):
+    # gemini-3.8-flash wins that context and deepseek-v4-pro has its exact
+    # profile, so the case moved, found by running the engine: at a high
+    # budget with cost then coding, gemini-3.8-flash wins and qwen3.7-flash
+    # is 1.6% behind but medium on reasoning against very_high.
     context = Context(
         use_case="Bot",
         budget_mode=BudgetMode.TIER,
-        budget=BudgetLevel.VERY_HIGH,
-        priorities=(Priority.REASONING,),
-        language="es",
+        budget=BudgetLevel.HIGH,
+        priorities=(Priority.COST, Priority.CODING),
+        language="en",
     )
     candidates = evaluate(context, models)
     scores = {c.model.id: c.score for c in candidates}
 
     recommendation = explain(context, candidates)
 
-    assert recommendation.recommended.id == "claude-fable-5-1"
-    assert scores["deepseek-v4-pro"] == scores["claude-fable-5-1"]  # close score: the first condition holds
-    assert "deepseek-v4-pro" not in {a.model.id for a in recommendation.also_strong_options}
+    assert recommendation.recommended.id == "gemini-3.8-flash"
+    gap = (scores["gemini-3.8-flash"] - scores["qwen3.7-flash"]) / scores["gemini-3.8-flash"]
+    assert 0 < gap <= 0.02  # close score: the first condition holds
+    assert "qwen3.7-flash" not in {a.model.id for a in recommendation.also_strong_options}
 
 def test_also_strong_options_includes_a_close_score_similar_quality_model(models):
     # priority_1=cost: gpt-5-nano now wins (its stale-but-still-cheapest
@@ -142,6 +151,9 @@ def test_also_strong_options_includes_a_close_score_similar_quality_model(models
     # very_high budget, claude-fable-5-1 wins and gpt-6-1-sol ties its score
     # (both very_high on coding and reasoning, at most one tier apart on the
     # other two dimensions), so it passes the quality floor.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): the cheapest
+    # tied model, gemini-3.8-flash, wins; gpt-6-1-sol ties it and is at most
+    # one tier apart on the others, so it is still a fair swap.
     context = Context(
         use_case="Bot",
         budget_mode=BudgetMode.TIER,
@@ -154,7 +166,7 @@ def test_also_strong_options_includes_a_close_score_similar_quality_model(models
     recommendation = explain(context, candidates)
 
     also_strong_ids = {a.model.id for a in recommendation.also_strong_options}
-    assert recommendation.recommended.id == "claude-fable-5-1"
+    assert recommendation.recommended.id == "gemini-3.8-flash"
     assert "gpt-6-1-sol" in also_strong_ids
 
 

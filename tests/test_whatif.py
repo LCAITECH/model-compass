@@ -83,13 +83,17 @@ def test_a_new_winner_that_was_practically_tied_says_so(client):
     # muse-ember-1.1 (free through 2026-12-15), which would change again on
     # 2026-12-16, so the same scenario runs in Japanese, where Muse Ember is not
     # offered; qwen4-35b-a3b replaces Muse Ember among those that drop out.
-    cheap_bot_ja = "/recommend?language=ja&budget=low&priority_1=cost"
-    data = _scenario(client, cheap_bot_ja, language="ja", budget="low", priority_1="coding", priority_2="creative_writing").json()
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then
+    # newest): coding then creative writing from cost first no longer changes
+    # the winner. Found by running the engine: from reasoning first, the same
+    # scenario moves the winner from Qwen4-35B-A3B to Qwen3.7-Flash, which it
+    # beats by less than 2%.
+    reasoning_ja = "/recommend?language=ja&budget=low&priority_1=reasoning"
+    data = _scenario(client, reasoning_ja, language="ja", budget="low", priority_1="coding", priority_2="creative_writing").json()
 
     assert data["headline"] == (
-        "Winner: Qwen3.7-Flash → Claude Haiku 5.5 (practically tied). "
-        "DeepSeek V4.1 Flash and Qwen3.7-Plus move into the top alternatives. "
-        "GPT-6 Luna and Qwen4-35B-A3B drop out of the top alternatives."
+        "Winner: Qwen4-35B-A3B → Qwen3.7-Flash (practically tied). "
+        "DeepSeek V4.1 Flash drops out of the top alternatives."
     )
     assert data["diff"]["practically_tied"]
 
@@ -153,7 +157,7 @@ def test_nearby_changes_flag_a_practically_tied_winner(client):
         ("Gemini 3.8 Flash", False),
         ("Gemini 3.8 Flash", False),
         ("GPT-6.1 Terra", False),
-        ("Claude Sonnet 5.5", False),
+        ("Claude Sonnet 5.6", False),  # 5.5 until Iteration #58: same price, newer first
         ("GPT-6 Luna", True),
     ]
 

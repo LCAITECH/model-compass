@@ -57,11 +57,15 @@ _COST_DAMPENING = {
 }
 
 
+# Scores equal to this many decimals are a tie (see _rank).
+_SCORE_DECIMALS = 9
+
+
 def evaluate(context: Context, models: list[AIModel]) -> list[Candidate]:
     """Evaluates every model in `models` against `context`.
 
     Returns one Candidate per model, best-qualifying-candidate first,
-    disqualified candidates last. Every model is represented, so the
+    disqualified candidates last; ties are ordered as _rank describes. Every model is represented, so the
     caller can explain both the winner and why any given alternative
     didn't make it.
     """
@@ -81,7 +85,28 @@ def evaluate(context: Context, models: list[AIModel]) -> list[Candidate]:
         for model, reasons in disqualified
     ]
 
-    return sorted(candidates, key=lambda candidate: (not candidate.qualifies, -candidate.score))
+    return _rank(candidates)
+
+
+def _rank(candidates: list[Candidate]) -> list[Candidate]:
+    """Qualifying first, then by score; equal scores by price, then recency.
+
+    On a four-level quality scale more than half of all contexts end in an
+    exact tie at the top, so the tie-break picks most winners. Among models
+    equal on everything the developer ranked, the cheaper one is the better
+    pick; at the same price, the newer release is the one its provider now
+    leads with (a successor kept at its predecessor's price). Only when both
+    are equal does dataset order remain. Owner decision 2026-12-22, replacing
+    dataset order (IMPLEMENTATION_NOTES.md, Iterations #27 and #58).
+
+    The score is rounded so that two models with the same ratings never
+    split on floating-point noise from summing weights in a different order.
+    """
+    by_recency = sorted(candidates, key=lambda c: c.model.lifecycle.release_date or "", reverse=True)
+    return sorted(
+        by_recency,
+        key=lambda c: (not c.qualifies, -round(c.score, _SCORE_DECIMALS), c.model.cost.blended),
+    )
 
 
 def _derive_cost_tiers(models: list[AIModel]) -> dict[str, CostTier]:

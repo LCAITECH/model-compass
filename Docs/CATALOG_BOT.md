@@ -210,7 +210,7 @@ Don't reopen these; raise new evidence under "Owner decision needed".
 | DeepSeek `cost.*` stores the peak-hours rate | YAML comments of the DeepSeek entries |
 | Prices by prompt length store the lower tier | Iteration #24 |
 | `max_output: null` when the provider publishes no ceiling | Iteration #26 |
-| The quality scale stops at `very_high`; ties keep dataset order (alphabetical by file name), not price, with "Also strong options" as the net | Iteration #27, update 2026-10-19 |
+| The quality scale stops at `very_high`; equal scores are ordered cheapest first, then newest release, then dataset order, with "Also strong options" as the net. A successor at its predecessor's price and ratings therefore wins over it: don't lower or raise a rating to change who wins a tie | Iteration #27; Iteration #58 (2026-12-22) |
 | `deprecated` and `restricted` models are never recommended | Iterations #28, #29 |
 | Gemini 2.5 is `restricted`, successors picked by the owner | Iteration #29 |
 | `release_date` sourcing | Iteration #30 |

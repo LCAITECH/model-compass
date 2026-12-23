@@ -128,9 +128,12 @@ def test_the_tie_break_is_named_only_for_an_exact_tie(client):
     # deterministic tie-break, not because it scored higher", even when it had
     # scored higher. Reasoning only, budget=low: claude-haiku-5-5 and all its
     # also-strong options score exactly the same.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): qwen4-35b-a3b,
+    # the cheapest of them, is first, and the card says how ties are ordered.
     sentence = _also_strong_sentence(client, {"language": "en", "budget": "low", "priority_1": "reasoning"})
 
-    assert "because of a deterministic tie-break, not because it scored higher" in sentence
+    assert "4 other qualifying models scored within 2% of Qwen4-35B-A3B" in sentence
+    assert "did not score higher: equal scores are listed cheapest first" in sentence
 
 
 def test_a_winner_that_scored_higher_is_not_called_a_tie_break(client):
@@ -154,8 +157,10 @@ def test_a_mixed_group_says_which_option_is_an_exact_tie(client):
     # exact tie, so the card names the tie-break and not a mixed group.
     sentence = _also_strong_sentence(client, {"language": "en", "budget": "low", "priority_1": "context_window"})
 
-    assert "1 other qualifying model scored within 2% of GPT-5.6 Luna" in sentence
-    assert "because of a deterministic tie-break, not because it scored higher" in sentence
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): GPT-6 Luna
+    # ($0.60) and GPT-5.6 Luna ($1.40) tie, and the cheaper one is first.
+    assert "1 other qualifying model scored within 2% of GPT-6 Luna" in sentence
+    assert "did not score higher: equal scores are listed cheapest first" in sentence
 
 
 def test_access_route_rows_link_to_the_curated_guide_and_flag_non_production_routes(client):
@@ -169,20 +174,23 @@ def test_access_route_rows_link_to_the_curated_guide_and_flag_non_production_rou
     # access.guide_ref (the curated Docs/access-guides/ section), never
     # bare evidence, and the subscription row must warn it isn't for
     # production use.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): claude-haiku-5-5
+    # no longer wins anywhere (cheaper models tie it). claude-fable-5-1 wins
+    # creative writing at a very_high budget and has both kinds of route.
     response = client.post(
         "/recommend",
-        data={"use_case": "", "language": "en", "budget": "low", "priority_1": "instruction_following"},
+        data={"use_case": "", "language": "en", "budget": "very_high", "priority_1": "creative_writing"},
     )
 
     assert response.status_code == 200
-    assert "Claude Haiku 5.5" in response.text
+    assert "Claude Fable 5.1" in response.text
     assert "How to access" in response.text
     assert "Docs/access-guides/anthropic.md#anthropicdirect-api" in response.text
     assert "Docs/access-guides/anthropic.md#anthropicclaude-subscription" in response.text
     assert "Not allowed for production use per official docs." in response.text
     # Free-text dataset fields render in English (no i18n system; an
     # earlier route caveat once shipped in Spanish).
-    assert "can select Haiku 5.5 on Claude.ai" in response.text
+    assert "Included in Claude Max and Claude Ultra only" in response.text
 
 
 def test_a_practically_tied_option_states_how_much_dearer_it_is(client):
@@ -202,11 +210,11 @@ def test_a_practically_tied_option_states_how_much_dearer_it_is(client):
 
 
 def test_access_rows_say_what_fits_the_stated_use(client):
-    # 2026-11-01: budget=low, instruction_following -> claude-haiku-5-5 wins
-    # (see the access-route test above); its Claude subscription route gets
-    # the notes for using it yourself, agent work and intensive use.
+    # 2026-11-01: the winner's Claude subscription route gets the notes for
+    # using it yourself, agent work and intensive use. Since 2026-12-22 the
+    # winner is claude-fable-5-1 (see the access-route test above).
     html = " ".join(client.get("/recommend", params={
-        "language": "en", "budget": "low", "priority_1": "instruction_following",
+        "language": "en", "budget": "very_high", "priority_1": "creative_writing",
         "use_mode": "manual", "workload_type": "agentic", "intensity": "intensive",
     }).text.split())
 

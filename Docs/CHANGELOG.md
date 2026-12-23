@@ -19,6 +19,18 @@ public release to version against.
 
 ---
 
+## 2026-12-22 — Ties are broken by price, then by release date
+
+**Decision engine and web interface. No change to the dataset or the schema.**
+
+- **What was wrong.** The quality scale has four levels, so in 1,029 of 1,836 contexts (56%) several models end with exactly the same score at the top. Until now the first of them in alphabetical order of file name won. That is why Claude Opus 4.7 or Claude Fable 5.1 won so often, and why a successor kept at its predecessor's price and ratings (GPT-6.2 Sol, Claude Sonnet 5.6, Claude Opus 5.6) could never win.
+- **What changes.** Among models with an equal score, the cheaper one comes first; at the same price, the more recently released one; only then file order. A higher score always wins over a lower one, whatever the price. Owner decision.
+- **Effect on recommendations,** over 1,836 contexts: the winner changes in 815, and only the alternatives in 475 more. Gemini 3.8 Flash wins 320 (was 170), Claude Sonnet 5.6 180 (was 0), GPT-6.2 Sol 120 (was 0); Claude Opus 4.7, DeepSeek V4 Pro and GPT-6.1 Sol no longer win any. 13 different models win somewhere, down from 22: the variety came from the alphabet, not from the models. Claude Opus 5.6 still never wins, because Claude Sonnet 5.6 has the same ratings at half the price.
+- **On the result page,** the "Also strong options" card now says how equal scores are ordered instead of "a deterministic tie-break".
+- **Tests:** 15 that named a winner chosen by file order were re-derived from engine runs, and two test the rule itself. 381 pass.
+
+---
+
 ## 2026-12-22 — Claude Opus 5.6 and Claude Sonnet 5.6 join
 
 **Dataset, access routes, docs and tests. No change to the engine or the schema.**

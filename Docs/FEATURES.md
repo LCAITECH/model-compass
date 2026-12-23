@@ -70,7 +70,10 @@ The core of the product: turning context into a decision.
   tie-break. Honest about when the "winner" isn't a clear one. The card
   names the tie-break only when the scores are exactly equal, and shows
   each option's input and output price as multiples of the winner's, so a
-  tie on score never hides a large price gap (2026-11-01).
+  tie on score never hides a large price gap (2026-11-01). Models with
+  exactly equal scores are ordered cheapest first and, at the same price,
+  most recently released first; only then by dataset order (2026-12-22,
+  replacing dataset order alone).
 - **Trade-off Analysis** — makes explicit what is being given up by
   choosing the recommended model over another (e.g. lower cost in
   exchange for weaker reasoning), instead of presenting a decision as

@@ -53,15 +53,18 @@ def test_alternatives_get_honest_standout_reasons_or_none(models):
     # 2026-12-16 (Iteration #55): the free price ended, so qwen3.7-flash wins
     # and muse-ember-1.1 ($0.42 blended) is the first alternative, with nothing
     # to stand out on.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): muse-ember-1.0
+    # (released 2026-11-09) is the newest of the three at $0.60 and takes the
+    # third slot from claude-haiku-5-5; it has nothing to stand out on either.
     assert recommendation.recommended.id == "qwen3.7-flash"
     assert [alt.model.id for alt in recommendation.alternatives] == [
         "muse-ember-1.1",
         "qwen4-35b-a3b",
-        "claude-haiku-5-5",
+        "muse-ember-1.0",
     ]
     assert by_id["muse-ember-1.1"].reasons == ()
     assert any("instruction following" in reason for reason in by_id["qwen4-35b-a3b"].reasons)
-    assert any("instruction following" in reason for reason in by_id["claude-haiku-5-5"].reasons)
+    assert by_id["muse-ember-1.0"].reasons == ()
 
 
 def test_excluded_models_carry_their_disqualification_reasons(models):
@@ -230,6 +233,9 @@ def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
     # and gpt-6-luna is the first model past them (rank 5 of 34).
     # 2026-12-16 (Iteration #55): the free price ended; qwen3.7-flash and
     # muse-ember-1.1 swap places and gpt-6-luna keeps its rank.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): muse-ember-1.0 is
+    # the third alternative, and claude-haiku-5-5, the next newest at $0.60,
+    # is the first model past them.
     # Unlike the winner's trade_offs, its reasons include "Not the
     # cheapest option" even though COST is the prioritized dimension,
     # because there's no positive "reasons" line for it to contradict;
@@ -250,7 +256,7 @@ def test_outranked_models_get_ranked_and_include_priority_dimensions(models):
     assert [o.rank for o in recommendation.outranked] == list(range(5, 40))
 
     first = recommendation.outranked[0]
-    assert first.model.id == "gpt-6-luna"
+    assert first.model.id == "claude-haiku-5-5"
     assert any("Not the cheapest" in reason for reason in first.reasons)
 
 

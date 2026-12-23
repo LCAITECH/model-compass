@@ -108,15 +108,18 @@ def test_free_access_chip_shown_for_the_real_low_budget_winner(client):
     # 2026-10-27: it used to win cost-first too; qwen3.7-flash ($0.16
     # blended, no free access) now does, so the cost-first page must not show
     # the chip.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): cheaper models now
+    # win Haiku's contexts; gpt-6-luna wins context window first at a low
+    # budget and ChatGPT's Free plan lists it.
     response = client.post(
         "/recommend",
-        data={"use_case": "", "language": "en", "budget": "low", "priority_1": "instruction_following"},
+        data={"use_case": "", "language": "en", "budget": "low", "priority_1": "context_window"},
     )
 
     assert response.status_code == 200
-    assert "Claude Haiku 5.5" in response.text
+    assert "GPT-6 Luna" in response.text
     assert "Free access also documented" in response.text
-    assert "Docs/models/claude-haiku-5-5.md#access" in response.text
+    assert "Docs/models/gpt-6-luna.md#access" in response.text
 
     cost_first = client.post(
         "/recommend",

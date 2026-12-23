@@ -2,7 +2,7 @@
 
 import pytest
 
-from decision.domain import BudgetLevel, BudgetMode, Context, Priority
+from decision.domain import BudgetLevel, BudgetMode, Context, Lifecycle, LifecycleStatus, Priority, QualityLevel
 from decision.evaluator import evaluate
 from decision.evaluator.evaluator import _dampen_cost_weight
 
@@ -124,6 +124,9 @@ def test_cost_priority_picks_the_cheapest_qualifying_model(models):
     # $0.07/$0.35 and qwen3.7-flash wins again (see test_catalog_dates.py).
     # 2026-12-16 (Iteration #55): it did; muse-ember-1.1 and qwen4-35b-a3b now
     # tie for second at $0.42 blended.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): muse-ember-1.1
+    # (released 2026-12-08) now comes before qwen4-35b-a3b (2026-12-04) at the
+    # same price, and the three at $0.60 come newest first.
     context = Context(
         use_case="High-volume low-cost bot",
         budget_mode=BudgetMode.TIER,
@@ -136,8 +139,7 @@ def test_cost_priority_picks_the_cheapest_qualifying_model(models):
 
     assert candidates[0].model.id == "qwen3.7-flash"
     assert [c.model.id for c in candidates[1:3]] == ["muse-ember-1.1", "qwen4-35b-a3b"]
-    # The two models that used to tie for first still come right after them.
-    assert {candidates[3].model.id, candidates[4].model.id} == {"claude-haiku-5-5", "gpt-6-luna"}
+    assert [c.model.id for c in candidates[3:6]] == ["muse-ember-1.0", "claude-haiku-5-5", "gpt-6-luna"]
 
 
 def test_reasoning_priority_picks_the_strongest_reasoning_model(models):
@@ -154,6 +156,9 @@ def test_reasoning_priority_picks_the_strongest_reasoning_model(models):
     # entries' $60 blended cost puts them in CostTier.VERY_HIGH -- a
     # "high" budget correctly excludes both now that CostTier is a
     # fixed price band, not a relative tercile.
+    # 2026-12-22 (Iteration #58: equal scores are ordered cheapest first, then newest): 24 models tie
+    # at the top score, and gemini-3.8-flash ($4.50 blended) is the cheapest
+    # of them, so it wins instead of the first file name.
     context = Context(
         use_case="Complex agentic workflow",
         budget_mode=BudgetMode.TIER,
@@ -164,7 +169,8 @@ def test_reasoning_priority_picks_the_strongest_reasoning_model(models):
 
     candidates = evaluate(context, models)
 
-    assert candidates[0].model.id == "claude-fable-5-1"
+    assert candidates[0].model.id == "gemini-3.8-flash"
+    assert all(c.score == candidates[0].score for c in candidates[:24])
 
 
 def test_priority_order_changes_the_winner(models):
@@ -233,3 +239,44 @@ def test_gpt_4o_is_dominated_by_a_newer_cheaper_model(models):
     assert newer.quality.coding.ordinal >= gpt_4o.quality.coding.ordinal
     assert newer.quality.creative_writing.ordinal >= gpt_4o.quality.creative_writing.ordinal
     assert newer.quality.instruction_following.ordinal >= gpt_4o.quality.instruction_following.ordinal
+
+
+def test_equal_scores_are_ordered_cheapest_first_then_newest(make_model):
+    # Iteration #58 (owner decision 2026-12-22): on a four-level scale most
+    # contexts end in an exact tie at the top, so the tie-break picks most
+    # winners. Cheaper first; at the same price, the newer release first;
+    # only then dataset order. All four rate the same on reasoning.
+    def model(model_id, price, released):
+        return make_model(
+            model_id,
+            quality=QualityLevel.HIGH,
+            input_per_million=price,
+            output_per_million=price,
+            lifecycle=Lifecycle(LifecycleStatus.ACTIVE, release_date=released),
+        )
+
+    models = [
+        model("a-older-same-price", 2.0, "2026-01-01"),
+        model("b-pricier-newest", 3.0, "2026-12-01"),
+        model("c-newer-same-price", 2.0, "2026-06-01"),
+        model("d-cheapest", 1.0, "2025-01-01"),
+    ]
+    context = Context(
+        use_case="x", budget_mode=BudgetMode.TIER, budget=BudgetLevel.VERY_HIGH,
+        priorities=(Priority.REASONING,), language="en",
+    )
+
+    ranked = [c.model.id for c in evaluate(context, models)]
+
+    assert ranked == ["d-cheapest", "c-newer-same-price", "a-older-same-price", "b-pricier-newest"]
+
+
+def test_the_tie_break_never_overrides_a_higher_score(make_model):
+    better = make_model("z-better", quality=QualityLevel.VERY_HIGH, input_per_million=9.0, output_per_million=9.0)
+    cheaper = make_model("a-cheaper", quality=QualityLevel.HIGH, input_per_million=0.1, output_per_million=0.1)
+    context = Context(
+        use_case="x", budget_mode=BudgetMode.TIER, budget=BudgetLevel.VERY_HIGH,
+        priorities=(Priority.REASONING,), language="en",
+    )
+
+    assert [c.model.id for c in evaluate(context, [cheaper, better])] == ["z-better", "a-cheaper"]

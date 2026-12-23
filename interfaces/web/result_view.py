@@ -58,7 +58,7 @@ def other_alternatives(recommendation):
 
 def exact_ties(recommendation, candidates) -> set[str]:
     """Also-strong options whose score equals the winner's. Only for these is
-    the order a tie-break (dataset order); the rest scored a little lower, and
+    the order a tie-break (cheaper first, then newer); the rest scored a little lower, and
     the page must not say otherwise."""
     if not recommendation:
         return set()

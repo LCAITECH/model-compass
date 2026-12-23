@@ -2849,3 +2849,37 @@ models. Raised with the owner; nothing in `decision/` is changed here.
 **Status**
 Closed. 51 models, 130 routes. 379 pass. Open: the tie between same-priced
 successors, Gemini Helium, Mistral 5 Flash and Nano.
+
+## Iteration #58
+
+**Observation**
+Iteration #27 left exact ties to dataset order (owner decisions of 2026-10-14
+and 2026-10-19). Iterations #56 and #57 then gave three cases where a
+successor kept at its predecessor's price and ratings could never win
+(`gpt-6-2-sol`, `claude-sonnet-5-6`, `claude-opus-5-6`). Measured on
+2026-12-22 over 1,836 contexts (every language, budget band and one or two
+priorities): 1,029 (56%) end in an exact tie at the top, with a median of
+five tied models and up to 25, so file order was choosing most winners.
+
+**Current decision**
+Owner decision of 2026-12-22, from three measured options: equal scores are
+ordered by `cost.blended`, lowest first, then by `lifecycle.release_date`,
+newest first, then dataset order (`_rank` in `decision/evaluator/evaluator.py`).
+Both are attributes, so no name enters the engine. Scores are rounded to nine
+decimals before comparing, so two models with the same ratings never split on
+floating-point noise. Rejected: newest first alone (904 winners change and the
+last launch wins whatever its price) and newest first only at an equal price
+(365 change, and file order still decides most ties).
+
+The result card's wording changed to say how ties are ordered. Fifteen tests
+that named a winner decided by file order were re-derived from engine runs;
+two new tests pin the rule.
+
+**Status**
+Closed. The winner changes in 815 contexts and only the alternatives in 475
+more. 13 models win somewhere, down from 22. `claude-opus-5-6` still never
+wins: `claude-sonnet-5-6` has its ratings at half the price, which is the
+ratings' doing, not the tie-break's. Also noted in the same review and left
+for the owner: `language_quality` never enters the ranking (in 34 exact ties
+another tied model has a better rating in the chosen language), and the
+four-level scale still saturates at `very_high` (Iteration #27).
