@@ -83,7 +83,9 @@ def test_loads_all_real_access_routes():
     # + 9 routes 2026-12-16 (Iteration #56): gpt-6-2-sol (direct API and ChatGPT),
     #   qwen4-max (direct API), gemini-4-neon (direct API, AI Studio, Gemini app,
     #   Antigravity, Vertex AI) and gpt-6-1-terra in ChatGPT.
-    assert len(routes) == 130  # +9 routes 2026-12-22 (bot): claude-opus-5-6 and claude-sonnet-5-6
+    # - 2 routes 2026-12-25 (bot): gpt-5-6-sol and gpt-5-6-terra leave ChatGPT
+    #   (retired in Chat/Work/Codex on 2026-12-23; the API is not affected).
+    assert len(routes) == 128  # +9 routes 2026-12-22 (bot): claude-opus-5-6 and claude-sonnet-5-6
     assert all(isinstance(route, AccessRoute) for route in routes)
     model_ids_with_direct_api = {route.model_id for route in routes if route.route_id.endswith("-direct-api")}
     assert len(model_ids_with_direct_api) == 51  # one per model in the dataset
