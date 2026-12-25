@@ -19,6 +19,16 @@ public release to version against.
 
 ---
 
+## 2026-12-25 — GPT-5.6 Sol and Terra leave ChatGPT
+
+**Access routes, docs and tests. No change to the engine, the models or the schema.**
+
+- **What changed at OpenAI.** On 23 December OpenAI retired GPT-5.6 Sol in ChatGPT's Chat, and GPT-5.6 Sol and Terra in Work and Codex; Codex moves those threads to GPT-6.2 Sol and GPT-6.1 Terra. The API is not affected. Sources: https://help.openai.com/en/articles/9624314-model-release-notes and https://developers.openai.com/codex/changelog.
+- **What changes here.** The two ChatGPT routes are removed; both models stay, with their API routes. ChatGPT's plan table still lists them on Plus and Pro, but OpenAI's release notes say the retirement happened, and the owner chose to follow them.
+- **Effect on recommendations:** none over 1,836 contexts. 51 models, 128 routes.
+
+---
+
 ## 2026-12-22 — Ties are broken by price, then by release date
 
 **Decision engine and web interface. No change to the dataset or the schema.**

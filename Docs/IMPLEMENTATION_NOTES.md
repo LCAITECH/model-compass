@@ -2883,3 +2883,22 @@ ratings' doing, not the tie-break's. Also noted in the same review and left
 for the owner: `language_quality` never enters the ranking (in 34 exact ties
 another tied model has a better rating in the chosen language), and the
 four-level scale still saturates at `very_high` (Iteration #27).
+
+## Iteration #59
+
+**Observation**
+OpenAI retired GPT-5.6 Sol and Terra in ChatGPT and Codex on 2026-12-23,
+while the plan comparison table on `chatgpt.com/pricing`, the source of their
+ChatGPT routes, still listed both on Plus and Pro on 2026-12-25. A route can
+end before the plan table changes.
+
+**Current decision**
+The owner chose the release notes. The two ChatGPT route files are deleted,
+as for `gemini-4-argon`'s app routes (Iteration #49): the schema has no
+retired state for a route. Both models keep their API routes and stay
+`active`. The Codex successors are not written as `lifecycle.replacement`,
+which is for a model's shutdown.
+
+**Status**
+Closed. 51 models, 128 routes. No result changes over 1,836 contexts.
+381 pass.

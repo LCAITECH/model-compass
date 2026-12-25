@@ -81,6 +81,31 @@ announcement (Terra reduced to this rate).
 Standard OpenAI API. **Free access:** `false` (Free tier Not
 supported on the model page).
 
+**ChatGPT route removed, 2026-12-25.** OpenAI's Model Release Notes
+([help.openai.com](https://help.openai.com/en/articles/9624314-model-release-notes)),
+entry of December 23, 2026, "Retiring GPT-5.6 Sol and Terra in ChatGPT and
+Codex": "We’ve retired GPT-5.6 Sol in Chat and GPT-5.6 Sol and Terra in Work
+for eligible paid users." and "If you’re signed in with ChatGPT and have
+access to a supported replacement, Codex switches models when you send your
+next message in an affected thread." The same entry adds: "Daybreak Blue
+users and workspaces keep their existing access to GPT-5.6 Sol and GPT-5.6
+Terra. Workspaces with UAE inference residency keep GPT-5.6 Terra for now."
+and "This change doesn’t affect the OpenAI API." The retirement was
+announced on November 23, 2026 ("We’re targeting December 23 (starting at
+10 AM PT) to retire GPT-5.6 Sol in Chat and GPT-5.6 Sol and Terra in ChatGPT
+Work and Codex."). The [Codex changelog](https://developers.openai.com/codex/changelog),
+entry of 2026-12-02, says Codex removed GPT-5.6 Sol and GPT-5.6 Terra from
+the model picker for most users on December 2, 2026, and that from
+December 23 Codex switches GPT-5.6 Sol to GPT-6.2 Sol and GPT-5.6 Terra to
+GPT-6.1 Terra. The `gpt-5-6-terra-chatgpt-subscription` route is removed; the
+model and its direct API route stay, `lifecycle` unchanged. Daybreak Blue
+and the UAE-residency workspaces are not plans in this catalog.
+Contradiction, re-read 2026-12-25: the plan comparison table on
+[chatgpt.com/pricing](https://chatgpt.com/pricing/) still marks GPT-5.6
+Terra as "Yes" on Plus and "Unlimited*" on Pro, the source this route was
+built on (consulted 2026-10-14). The owner chose to follow the release
+notes.
+
 ## Sources
 
 - [GPT-5.6 Terra model page](https://developers.openai.com/api/docs/models/gpt-5.6-terra)
