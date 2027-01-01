@@ -85,8 +85,8 @@ Flash and the rest of the Gemini 3 family.
 
 | Field                    | Value  |
 |----------------------------|--------|
-| `input_per_million`         | $0.75  |
-| `output_per_million`        | $3.75  |
+| `input_per_million`         | $1.50  |
+| `output_per_million`        | $7.50  |
 
 **Introductory price, with a confirmed expiration date** — same
 pattern as Gemini 3.6 Flash (see that model's own entry, corrected in
@@ -96,6 +96,8 @@ expires on December 31, 2026. Starting January 1, 2027, $1.50/1M input
 tokens and $7.50/1M output tokens will apply."* This entry's `cost.*`
 will need the same follow-up correction on 2027-01-01 that
 `gemini-3.6-flash.yaml` now needs a re-check for.
+
+**Price now in force (checked 2027-01-01).** The introductory price ended on 2026-12-31. The [Gemini 3.7 Flash model card](https://deepmind.google/models/model-cards/gemini-3-7-flash/) still says: *"For 3.6 and 3.7 Flash, introductory price expires on December 31, 2026. Starting January 1, 2027, $1.50/1M input tokens and $7.50/1M output tokens will apply."* Google's [deprecations page](https://aistudio.google.com/docs/deprecations) says "`gemini-3.7-flash` is no longer available in Google AI Studio; the endpoint is not shutting down and automatically routes API requests to `gemini-3.8-flash`". The dataset now stores $1.50 / $7.50 and no longer carries `effective_until` or `reverts_to`. Lifecycle is unchanged.
 
 ## Ecosystem `[Editorial]`
 

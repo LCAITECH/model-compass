@@ -82,8 +82,8 @@ Gemini 3 Flash family.
 
 | Field                    | Value  |
 |----------------------------|--------|
-| `input_per_million`         | $0.75  |
-| `output_per_million`        | $3.75  |
+| `input_per_million`         | $1.50  |
+| `output_per_million`        | $7.50  |
 
 **Introductory price, with a confirmed expiration date** — same
 pattern and same exact footnote text as `gemini-3.6-flash`/`gemini-3.7-flash`.
@@ -102,6 +102,8 @@ The blog post's own footnote is used as the source instead, the same
 first-party-but-not-the-generic-pricing-page pattern already
 established for `gemini-3.7-flash` (whose price came from its model
 card, not this same pricing page either).
+
+**Price now in force (checked 2027-01-01).** The introductory price ended on 2026-12-31. Google's pricing page, [Gemini Developer API pricing](https://aistudio.google.com/docs/pricing), lists for Gemini 3.8 Flash Standard: input "$1.50 starting January 1, 2027." and output "$7.50 starting January 1, 2027." The dataset now stores $1.50 / $7.50 and no longer carries `effective_until` or `reverts_to`.
 
 ## Ecosystem `[Editorial]`
 

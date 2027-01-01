@@ -70,8 +70,8 @@ Gemini 2.5 Flash/Pro.
 
 | Field                    | Value  |
 |----------------------------|--------|
-| `input_per_million`         | $0.75  |
-| `output_per_million`        | $3.75  |
+| `input_per_million`         | $1.50  |
+| `output_per_million`        | $7.50  |
 
 **Introductory price, with a confirmed expiration date.** The
 [Gemini 3.7 Flash model card](https://deepmind.google/models/model-cards/gemini-3-7-flash/)
@@ -93,6 +93,8 @@ from Iteration #5's per-request-type granularity) since `SCHEMA.md`
 has no field for an expiration date — the schema stores one number,
 and the expiry nuance lives here in prose, same convention as every
 other pricing wrinkle in this file.
+
+**Price now in force (checked 2027-01-01).** The introductory price ended on 2026-12-31. Google's pricing page, [Gemini Developer API pricing](https://aistudio.google.com/docs/pricing), lists for Gemini 3.6 Flash Standard: input "$1.50 starting January 1, 2027." and output "$7.50 starting January 1, 2027." The dataset now stores $1.50 / $7.50 and no longer carries `effective_until` or `reverts_to`.
 
 ## Ecosystem `[Editorial]`
 
