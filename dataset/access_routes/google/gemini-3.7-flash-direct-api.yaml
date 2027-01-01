@@ -16,6 +16,6 @@ economics:
   production_allowed: true
 evidence:
   source_url: https://deepmind.google/models/model-cards/gemini-3-7-flash/
-  consulted_at: "2026-08-13"
+  consulted_at: "2027-01-01"
   status: confirmed
-  caveat: "Available through the Gemini API, per its model card. The paid tier needs Cloud Billing linked to the project, and a rate-limited free tier exists outside the paid path. Introductory price until 2026-12-31."
+  caveat: "Available through the Gemini API, per its model card. The paid tier needs Cloud Billing linked to the project, and a rate-limited free tier exists outside the paid path."

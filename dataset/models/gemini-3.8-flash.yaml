@@ -38,13 +38,13 @@ operational:
 # Introductory price, same footnote as gemini-3.6-flash/gemini-3.7-flash.
 # Expires 2026-12-31, reverts to $1.50/$7.50. Source (direct quote):
 # https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
+# Introductory price ended 2026-12-31. From 2027-01-01 the standard price is
+# $1.50 input and $7.50 output per 1M tokens.
+# Source: https://aistudio.google.com/docs/pricing (checked 2027-01-01):
+# "$1.50 starting January 1, 2027." and "$7.50 starting January 1, 2027."
 cost:
-  input_per_million: 0.75
-  output_per_million: 3.75
-  effective_until: "2026-12-31"
-  reverts_to:
-    input_per_million: 1.50
-    output_per_million: 7.50
+  input_per_million: 1.50
+  output_per_million: 7.50
 
 ecosystem:
   integration_ease: high
